@@ -1,0 +1,12 @@
+# virtualenv (5 GB — torch/playwright/etc.)
+.venv/
+
+# working files: logs, locks, status snapshots, screenshots, watermarks
+scratch/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
