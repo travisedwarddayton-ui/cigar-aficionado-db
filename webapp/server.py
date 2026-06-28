@@ -57,6 +57,29 @@ def api_post(key: str):
     return d
 
 
+class CommentIn(BaseModel):
+    key: str
+    text: str
+    author: str | None = None
+
+
+@app.get("/api/comments")
+def api_comments(key: str):
+    from forum_etl import comments
+    return {"comments": comments.get_comments(key)}
+
+
+@app.post("/api/comment")
+def api_comment(c: CommentIn):
+    from forum_etl import comments
+    try:
+        saved = comments.add_comment(c.key, c.text, c.author)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"ok": True, "comment": saved,
+            "note": "saved to MongoDB; will be folded into this post's embedding on the next ETL cycle"}
+
+
 @app.get("/api/cigar/{ca_id}")
 def api_cigar(ca_id: int):
     d = queries.detail(ca_id)

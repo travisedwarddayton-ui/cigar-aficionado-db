@@ -2,6 +2,36 @@
 
 Resumable state. Chat is scratch; this + DESIGN.md are truth.
 
+## Phase: P9 VISION (VLM → RAG → AI SUMMARY) + SWAPPING GPU SERVER (2026-06-28 ~22:50) — live
+
+Post photos read by a VLM, the cigar RAG'd against the CA DB, an AI summary on each post.
+
+- **Swapping GPU model-server** (`graphsync/embed_service.py`, :8078): single GPU owner holding
+  EITHER Qwen3-Embedding-8B OR Qwen2.5-VL-7B, swap on demand (threading.Lock serializes; clients
+  batch). Endpoints `/embed`, `/vision` (image batch), `/health`. `embedder.unload_model()` +
+  `vision.unload_vlm()` (del+empty_cache). Validated swap both ways; one model resident at a time.
+- **`graphsync/vision.py`**: Qwen2.5-VL-7B-Instruct (fp16, ~16GB; weights downloaded; deps torchvision
+  + qwen-vl-utils + accelerate). `read_image()` → JSON (brand/line/vitola/wrapper/setting/confidence/
+  summary). `vision_remote()` client + `identity_string()` (prefers the app's Cigar tag, else VLM read).
+  **VALIDATED:** reads clear bands accurately, hallucinates blurry ones → so RAG-gate, don't trust blindly.
+- **`forum_etl/rag.py`**: RAG the identity against the CA DB. Accent-fold (`PADRÓN`→`padron`,
+  `name_ascii` on every Cigar) + brand-anchored token-overlap (name STARTS WITH the marca) → precise;
+  vector fallback (sim≥0.58). Honest NO-MATCH when we lack the cigar (e.g. modern "New World"). Tested
+  6/6 known cigars correct, false-positive "New World→Te-Amo" eliminated.
+- **`forum_etl/vision_etl.py`**: VLM read batch → embed identities → RAG match → store
+  `ai_summary` + `vlm_*` meta + `(:Post)-[:SMOKES {confidence,source}]->(:Cigar)`. Idempotent (`vlm_done`).
+  Wired into `forum_etl/daemon.py`: vision pass every `CA_VISION_EVERY=4` cycles, batch `CA_VISION_BATCH=60`.
+- **UI:** ✨AI summary section at the bottom of each post card (gold box). cigar tag links to matched product.
+- **AI summary = GROUNDED CIGAR PROFILE** (fixed 2026-06-28 ~23:30): `vision_etl.cigar_profile()` builds
+  the summary from the MATCHED CA record + exploded taxonomy — make/model, type (vitola/RG), blend
+  (wrapper/binder/filler), origin, CA rating + year, price, and CA's tasting note. NO image description,
+  NO fabrication. No-match → honest "not in our DB". The VLM is used only to IDENTIFY (band read); the
+  background comes from our data. (Restart the forum daemon after editing vision_etl — it caches the import.)
+- **Honest TODOs:** (1) RAG DB is ~7.9k *valid* cigars (graphsync near-caught-up),
+  not 20k (that's terminal ids incl 404/blocked). (3) AWQ VLM would swap faster than fp16 (needs autoawq).
+- **GPU:** the 2nd 4090 would let VLM live on card 2 + embedder on card 1 — no swaps, vision + embedding
+  fully concurrent. On one card the swap (batched every 4th cycle) is the working compromise.
+
 ## Phase: P8 RICH PRODUCT-CONNECTED POSTS (2026-06-28 ~21:55) — live
 
 Posts are now photo + comment + connected CA product facts (was: text + loose brand chip).

@@ -19,7 +19,7 @@ from typing import TypedDict
 from langgraph.graph import StateGraph, END
 
 from graphsync.embedder import embed_texts
-from forum_etl import parse_smf, parse_social, store_qual
+from forum_etl import parse_smf, parse_social, store_qual, comments as C
 
 SOURCES = [
     {"name": "cigargeeks", "dir": "/home/deathstar/cigargeeks-mirror/pages",
@@ -118,13 +118,44 @@ def embed_upsert(state: ETLState) -> ETLState:
     return {"files_done": files_done, "posts_done": posts_done}
 
 
+def reembed_commented(state: ETLState) -> ETLState:
+    """Re-embed posts that gained comments since their last embedding (comments folded in)."""
+    dirty = C.dirty_posts()
+    if not dirty:
+        return {}
+    graph = store_qual.get_graph()
+    done = 0
+    for d in dirty:
+        key = d["_id"]
+        row = graph.query("MATCH (p:Post {key:$k}) RETURN p.text, p.cigar_hint",
+                          params={"k": key}).result_set
+        if not row:
+            continue
+        text, hint = row[0]
+        cms = d.get("comments", [])
+        parts = [hint, text] + [c.get("text") for c in cms]
+        embed_text = " . ".join(x for x in parts if x).strip()
+        if not embed_text:
+            continue
+        vec = embed_texts([embed_text])[0]
+        graph.query("MATCH (p:Post {key:$k}) SET p.embedding = vecf32($v), p.comment_count = $n",
+                    params={"k": key, "v": vec, "n": len(cms)})
+        C.mark_embedded(key, len(cms))
+        done += 1
+    if done:
+        print(f"[etl] re-embedded {done} post(s) with new comments")
+    return {}
+
+
 def build_graph():
     g = StateGraph(ETLState)
     g.add_node("discover", discover)
     g.add_node("embed_upsert", embed_upsert)
+    g.add_node("reembed_comments", reembed_commented)
     g.set_entry_point("discover")
     g.add_edge("discover", "embed_upsert")
-    g.add_edge("embed_upsert", END)
+    g.add_edge("embed_upsert", "reembed_comments")
+    g.add_edge("reembed_comments", END)
     return g.compile()
 
 

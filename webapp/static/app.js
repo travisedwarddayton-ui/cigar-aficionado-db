@@ -23,14 +23,34 @@ function renderBody(text){
     ? `<span class="quote">${esc(l)}</span>` : esc(l)).join("\n");
 }
 
+function aiBlock(p){
+  if(p.prof_name){
+    const row=(k,v)=> v?`<div class="ai-row"><span class="ai-k">${k}</span><span class="ai-v">${esc(v)}</span></div>`:"";
+    const rating=[p.prof_rating,p.prof_year?"’"+String(p.prof_year).slice(2):""].filter(Boolean).join(" ");
+    return `<div class="aisum">
+      <div class="ai-head"><span class="ai-tag">✨ AI</span><b>${esc(p.prof_name)}</b>
+        ${p.prof_rating?`<span class="ai-rating">${esc(rating)}</span>`:""}</div>
+      <div class="ai-grid">
+        ${row("Type",p.prof_type)}
+        ${row("Wrapper",p.prof_wrapper)}
+        ${row("Binder",p.prof_binder)}
+        ${row("Filler",p.prof_filler)}
+        ${row("Price",p.prof_price)}
+      </div>
+      ${p.prof_notes?`<div class="ai-notes">“${esc(p.prof_notes)}”</div>`:""}
+    </div>`;
+  }
+  if(p.ai_summary) return `<div class="aisum"><span class="ai-tag">✨ AI</span> ${esc(p.ai_summary)}</div>`;
+  return "";
+}
+
 function postCard(p, fresh){
   const brands = (p.brands||[]).filter(Boolean);
   const ctx = [p.board, p.thread, p.location].filter(Boolean).map(esc).join(" · ");
   const long = (p.text||"").length > 600;
   // product anchor: explicit Cigar field (social) shown as a tag; brand chips are filterable
-  const cigarTag = p.cigar_hint ? `<span class="pchip cigar" title="tagged cigar">🚬 ${esc(p.cigar_hint)}</span>` : "";
+  const cigarTag = p.cigar_hint ? `<span class="pchip cigar"${p.smoked_id!=null?` data-id="${p.smoked_id}"`:""} title="${p.smoked_id!=null?'matched in our database — view product':'tagged cigar'}">🚬 ${esc(p.cigar_hint)}</span>` : "";
   const brandChips = brands.map(b=>`<span class="pchip" data-brand="${esc(b)}">${esc(b)}</span>`).join("");
-  const foot = (cigarTag||brandChips) ? `<div class="foot">${cigarTag}${brandChips}</div>` : "";
   const img = p.image ? `<div class="photo"><img loading="lazy" src="/media/${esc(p.image)}" alt=""></div>` : "";
   const likes = (p.likes!=null && p.likes!=="") ? `<span class="when">♥ ${esc(p.likes)}</span>` : "";
   const bodyHtml = (p.text||"").trim() ? `<div class="body${long?' clamp':''}">${renderBody(p.text)}</div>${long?`<div class="expand" data-expand>show more ▾</div>`:""}` : "";
@@ -39,11 +59,13 @@ function postCard(p, fresh){
       <span class="src ${p.source==='cigarscanner-social'?'social':''}">${p.source==='cigarscanner-social'?'social':'forum'}</span>
       <span class="who">${esc(p.author||'anon')}</span>
       ${ctx?`<span class="ctx">· ${ctx}</span>`:""}
-      ${likes}<span class="when">${esc(fmtWhen(p))}</span>
+      ${likes}
     </div>
     ${img}
     ${bodyHtml}
-    ${foot}
+    <div class="foot">${cigarTag}${brandChips}<button class="cbtn" data-ctoggle="${esc(p.key)}">💬 Comment</button></div>
+    ${aiBlock(p)}
+    <div class="cdrop" data-cd="${esc(p.key)}" hidden></div>
   </div>`;
 }
 
@@ -146,25 +168,44 @@ async function openDetail(id){
 }
 function closeDrawer(){ $("#drawerbg").classList.remove("show"); $("#drawer").classList.remove("show"); }
 
-async function openPost(key){
-  const d=await api("/api/post/"+encodeURIComponent(key));
-  const rel=d.related_products||[], bc=d.brand_cigars||[];
-  const simRow=c=>`<div class="sim" data-id="${c.ca_id}"><span>${esc(c.name)}</span><span class="d">${c.score!=null?"CA "+c.score:""}${c.dist!=null?"  ·  "+(1-c.dist).toFixed(3):""}</span></div>`;
-  $("#drawer").innerHTML=`<button class="close" data-close>×</button>
-    <div class="marca">${esc(d.source)}${d.location?" · "+esc(d.location):""}</div>
-    <h2 style="font-size:26px">${esc(d.author||"anon")}</h2>
-    <div class="sub">${[d.posted_at,(d.likes!=null&&d.likes!=="")?"♥ "+d.likes:null].filter(Boolean).map(esc).join("  ·  ")}</div>
-    ${d.image?`<img class="pdimg" src="/media/${esc(d.image)}" alt="">`:""}
-    ${d.cigar_hint?`<div style="margin:12px 0 4px"><span class="pchip cigar">🚬 ${esc(d.cigar_hint)}</span></div>`:""}
-    ${(d.text||"").trim()?`<div class="note" style="font-style:normal">${esc(d.text)}</div>`:""}
-    ${d.smokes?`<div class="sectit">🚬 Smoking — matched in our database</div>
-      <div class="sim" data-id="${d.smokes.ca_id}" style="border-color:var(--gold-dim)">
-        <span>${esc(d.smokes.name)}</span>
-        <span class="d">${d.smokes.score!=null?"CA "+d.smokes.score:""}${d.smokes.vitola?"  ·  "+esc(d.smokes.vitola):""}${d.smokes.price_usd!=null?"  ·  $"+d.smokes.price_usd:""}</span></div>`:""}
-    <div class="sectit">Products this connects to <span class="honest">Qwen-4096 vector</span></div>
-    ${rel.length?rel.map(simRow).join(""):'<div class="sub">No semantic product match (image-only / untagged post).</div>'}
-    ${bc.length?`<div class="sectit">Product history — from the tagged brand</div>${bc.map(simRow).join("")}`:""}`;
-  $("#drawerbg").classList.add("show"); $("#drawer").classList.add("show");
+function cdrop(key){ return document.querySelector('.cdrop[data-cd="'+key+'"]'); }
+
+function renderComments(cms){
+  if(!cms.length) return '<div class="sub">No comments yet — be the first.</div>';
+  return cms.map(c=>`<div class="cmt"><div class="cmt-h"><b>${esc(c.author||"me")}</b>
+    <span>${esc((c.ts||"").slice(0,16).replace("T"," "))}</span></div>
+    <div>${esc(c.text)}</div></div>`).join("");
+}
+
+function commentSection(key,cms){
+  return `<div class="clist">${renderComments(cms)}</div>
+    <div class="cbox">
+      <textarea placeholder="Add a comment… (folds into this post's embedding next cycle)"></textarea>
+      <button class="btn" data-comment="${esc(key)}">Comment</button>
+    </div>`;
+}
+
+async function toggleComments(key){
+  const box=cdrop(key); if(!box) return;
+  if(box.hasAttribute("hidden")){
+    if(!box.dataset.loaded){
+      const d=await api("/api/comments?key="+encodeURIComponent(key));
+      box.innerHTML=commentSection(key,d.comments||[]);
+      box.dataset.loaded="1";
+    }
+    box.removeAttribute("hidden");
+  } else box.setAttribute("hidden","");
+}
+
+async function submitComment(key){
+  const box=cdrop(key); const ta=box.querySelector("textarea");
+  const text=(ta.value||"").trim(); if(!text) return;
+  const btn=box.querySelector("[data-comment]"); btn.disabled=true; btn.textContent="Saving…";
+  await fetch("/api/comment",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key,text})});
+  ta.value="";
+  const d=await api("/api/comments?key="+encodeURIComponent(key));
+  box.querySelector(".clist").innerHTML=renderComments(d.comments||[]);
+  btn.disabled=false; btn.textContent="Comment";
 }
 
 async function loadHumidor(){
@@ -199,8 +240,11 @@ document.addEventListener("click", async (e)=>{
   const opt=t.closest(".opt"); if(opt){ const k=opt.dataset.fk; state.filters[k]=state.filters[k]===opt.dataset.fv?null:opt.dataset.fv; renderFacets(); loadGrid(); return; }
   if(t.dataset.exp){ state.expanded[t.dataset.exp]=!state.expanded[t.dataset.exp]; renderFacets(); return; }
   if(t.dataset.clear){ state.filters[t.dataset.clear]=null; renderFacets(); loadGrid(); return; }
+  if(t.dataset.ctoggle){ return toggleComments(t.dataset.ctoggle); }
   const sim=t.closest(".sim"); if(sim) return openDetail(sim.dataset.id);
-  const postEl=t.closest(".post"); if(postEl) return openPost(postEl.dataset.key);
+  const pc=t.closest(".pchip.cigar[data-id]"); if(pc) return openDetail(pc.dataset.id);
+  // clicking a post no longer opens a drawer (comments live inline)
+  if(t.dataset.comment){ return submitComment(t.dataset.comment); }
   if(t.dataset.add){ await fetch("/api/humidor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ca_id:+t.dataset.add})}); t.textContent="✓ Added"; t.disabled=true; return; }
   if(t.dataset.rm){ await fetch("/api/humidor/"+t.dataset.rm,{method:"DELETE"}); return loadHumidor(); }
   const card=t.closest(".card"); if(card) return openDetail(card.dataset.id);

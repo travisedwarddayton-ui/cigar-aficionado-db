@@ -130,11 +130,17 @@ def detail(ca_id: int) -> dict | None:
 # ── culture feed (Reddit-style, product-anchored, ingestion-recency) ─────────────
 _FEED_TAIL = (
     "OPTIONAL MATCH (p)-[:IN_THREAD]->(t:Thread) "
+    "OPTIONAL MATCH (p)-[:SMOKES]->(sc:Cigar) "
     "OPTIONAL MATCH (p)-[:MENTIONS]->(b:Brand) "
     "RETURN p.key AS key, p.source AS source, p.author AS author, "
     "p.posted_at AS posted_at, p.ingested_at AS ingested_at, p.text AS text, "
     "p.cigar_hint AS cigar_hint, p.location AS location, p.image AS image, "
-    "p.likes AS likes, t.title AS thread, t.board AS board, "
+    "p.likes AS likes, p.comment_count AS comment_count, p.ai_summary AS ai_summary, "
+    "p.prof_name AS prof_name, p.prof_type AS prof_type, p.prof_wrapper AS prof_wrapper, "
+    "p.prof_binder AS prof_binder, p.prof_filler AS prof_filler, p.prof_rating AS prof_rating, "
+    "p.prof_year AS prof_year, p.prof_price AS prof_price, p.prof_notes AS prof_notes, "
+    "sc.ca_id AS smoked_id, sc.name AS smoked_name, "
+    "t.title AS thread, t.board AS board, "
     "collect(DISTINCT b.name) AS brands ORDER BY ingested_at DESC"
 )
 
@@ -174,6 +180,9 @@ def post_detail(key: str) -> dict | None:
         "RETURN DISTINCT c.ca_id AS ca_id, c.name AS name, c.score AS score "
         "ORDER BY c.score DESC LIMIT 5", params={"k": key})
     d["brand_cigars"] = _rows(bc)
+    # user comments (Mongo) — also shows whether they've been folded into the embedding yet
+    from forum_etl import comments
+    d["comments"] = comments.get_comments(key)
     return d
 
 

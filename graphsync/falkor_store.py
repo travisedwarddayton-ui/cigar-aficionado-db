@@ -79,6 +79,10 @@ def upsert_cigar(graph, doc: dict, document: str, vec: list[float], graphed_at: 
     ca_id = int(doc["_id"])
     props = {k: doc.get(k) for k in _SCALAR_FIELDS if doc.get(k) is not None}
     props["document"] = document
+    if doc.get("name"):  # accent-folded name for robust RAG matching from photos/tags
+        import unicodedata
+        props["name_ascii"] = unicodedata.normalize(
+            "NFKD", doc["name"]).encode("ascii", "ignore").decode().lower()
 
     graph.query(
         "MERGE (c:Cigar {ca_id:$id}) "

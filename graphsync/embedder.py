@@ -56,6 +56,17 @@ def get_model():
     return _model
 
 
+def unload_model():
+    """Free the embedder from GPU so a VLM can take the card (model-swap)."""
+    global _model
+    import gc
+    import torch
+    _model = None
+    gc.collect()
+    torch.cuda.empty_cache()
+    print("[embedder] unloaded, GPU freed")
+
+
 def build_document(doc: dict) -> str:
     """Compose the retrievable text for one cigar record. Skips missing fields."""
     name = (doc.get("name") or "").strip()
