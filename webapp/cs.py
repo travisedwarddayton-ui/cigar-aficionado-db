@@ -71,7 +71,15 @@ def feed(offset: int = 0, limit: int = 20) -> dict:
     """
     g = _g()
     res = g.query(
+        # ONE card per product: pick the most-recent post, count the rest.
         "MATCH (sp:SocialPost)-[:ABOUT]->(p:Product) "
+        "WITH p, sp ORDER BY sp.posted_at DESC "
+        "WITH p, collect(sp.key) AS ks, collect(sp.author) AS au, "
+        "  collect(sp.text) AS tx, collect(sp.image) AS im, "
+        "  collect(sp.source) AS sr, collect(sp.posted_at) AS dt, count(sp) AS np "
+        "WITH p, au[0] AS author, tx[0] AS text, im[0] AS image, sr[0] AS source, "
+        "  dt[0] AS posted, np AS nposts "
+        "ORDER BY posted DESC SKIP $off LIMIT $lim "
         "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
         "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
         "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
@@ -79,13 +87,14 @@ def feed(offset: int = 0, limit: int = 20) -> dict:
         "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
         "OPTIONAL MATCH (p)-[:TASTES_OF]->(fn:FlavorNote) "
         "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(pi:Image {downloaded:true}) "
-        "WITH sp, p, b, c, s, w, v, collect(DISTINCT fn.name)[0..4] AS flavors, "
+        "WITH p, author, text, image, source, posted, nposts, b, c, s, w, v, "
+        "  collect(DISTINCT fn.name)[0..4] AS flavors, "
         "  collect(DISTINCT pi.local_path) AS pimgs "
-        "RETURN sp.key, sp.author, sp.text, sp.image, sp.source, sp.posted_at, "
+        "RETURN p.ProductId AS _k, author, text, image, source, posted, "
         "  p.ProductId, p.Name, b.Name, c.Name, s.Name, w.Name, v.Name, "
         "  p.RingGauge, p.SinglePriceMin, p.AvgRating, p.RatingCount, "
-        "  p.ca_score, flavors, pimgs "
-        "ORDER BY sp.posted_at DESC SKIP $off LIMIT $lim",
+        "  p.ca_score, flavors, pimgs, nposts "
+        "ORDER BY posted DESC",
         {"off": offset, "lim": limit}).result_set
 
     def best_prod_img(paths):
@@ -102,7 +111,7 @@ def feed(offset: int = 0, limit: int = 20) -> dict:
               "strength": r[10], "wrapper": r[11], "vitola": r[12],
               "ring_gauge": r[13], "price": r[14], "rating": r[15],
               "rating_count": r[16], "ca_score": r[17], "flavors": r[18] or [],
-              "product_img": best_prod_img(r[19])}
+              "product_img": best_prod_img(r[19]), "nposts": r[20]}
              for r in res]
     return {"items": items, "offset": offset, "count": len(items)}
 

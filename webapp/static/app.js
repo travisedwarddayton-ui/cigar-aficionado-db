@@ -92,7 +92,8 @@ function csPostCard(c){
   ].filter(Boolean).join("  ·  ");
   return `<div class="post cs" data-csid="${c.id}" data-key="cs:${c.id}">
     <div class="top"><span class="src social">smoked</span>
-      <span class="who">${esc(c.author||'someone')}</span></div>
+      <span class="who">${esc(c.author||'someone')}</span>
+      ${c.nposts>1?`<span class="when">+${c.nposts-1} more posted this</span>`:""}</div>
     ${c.image?`<div class="photo"><img loading="lazy" src="${murl}" alt=""></div>`:""}
     <div class="csprod">
       ${c.product_img?`<img class="csband" loading="lazy" src="${c.product_img}" alt="">`:""}
