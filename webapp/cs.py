@@ -290,6 +290,20 @@ def cigar_detail(pid: int) -> dict | None:
                    "thread": f.get("thread")} for f in d.get("reviews", {}).get("forum", [])],
         "in_humidor": in_humidor(pid),
     }
+    # Cigars Daily commentary (YouTube transcript segments + comments + discussion themes)
+    cm = d.get("commentary") or {}
+    # community sentiment analytic (distilled from forum + YouTube comments — replaces raw dump)
+    if cm.get("analytics"):
+        out["analytics"] = cm["analytics"]
+    if cm.get("transcript") or cm.get("themes"):
+        out["commentary"] = {
+            "n_videos": cm.get("n_videos"),
+            "themes": [{"label": t.get("label"), "summary": t.get("summary"), "n": t.get("n")}
+                       for t in (cm.get("themes") or [])[:8]],
+            "transcript": [{"title": t.get("title"), "url": t.get("url"),
+                            "text": (t.get("text") or "")[:500]}
+                           for t in (cm.get("transcript") or [])[:6]],
+        }
     # vision (aggregate over this cigar's images)
     motifs, colors, types, verified = set(), set(), set(), False
     for im in d.get("images", []):

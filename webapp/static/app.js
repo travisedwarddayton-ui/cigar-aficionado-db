@@ -294,6 +294,20 @@ function csCard(c, extra=""){
     <div class="meta">${meta}</div>${extra}</div>`;
 }
 
+// generic spider chart for arbitrary axes (community-sentiment radar: 6 review aspects, 0-100)
+function spiderSVG(items, color){
+  const AX=items.map(i=>i.axis); const N=AX.length; if(!N) return "";
+  const map=Object.fromEntries(items.map(i=>[i.axis,i.value/100]));
+  const cx=120,cy=108,R=74,col=color||"#c9a35a";
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let rings="";for(const f of [0.34,0.67,1]){rings+=`<polygon class="rk" points="${AX.map((_,i)=>pt(i,R*f).join(",")).join(" ")}"/>`;}
+  const spokes=AX.map((_,i)=>{const[x,y]=pt(i,R);return`<line class="rk" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;}).join("");
+  const val=a=>Math.max(0.12,map[a]||0.12);
+  const poly=AX.map((a,i)=>pt(i,R*val(a)).join(",")).join(" ");
+  const dots=AX.map((a,i)=>{const[x,y]=pt(i,R*val(a));return`<circle cx="${x}" cy="${y}" r="3.4" fill="${col}"/>`;}).join("");
+  const labels=AX.map((a,i)=>{const[x,y]=pt(i,R+13);return`<text x="${x}" y="${y}" class="rl" fill="#9a8053" text-anchor="${x<cx-6?'end':x>cx+6?'start':'middle'}">${a}</text>`;}).join("");
+  return `<svg viewBox="-26 0 292 214" class="radar"><style>.rfill2{fill:${col}22;stroke:${col};stroke-width:2}</style>${rings}${spokes}<polygon class="rfill2" points="${poly}"/>${dots}${labels}</svg>`;
+}
 function radarSVG(radar){
   // 7 flavor families on fixed axes -> spider chart
   const AX=["Sweet/Dessert","Nutty","Spice","Earth/Wood","Coffee/Roast","Floral/Citrus","Barrel"];
@@ -347,8 +361,13 @@ async function openCsDetail(pid){
         (d.vision.colors||[]).map(x=>`<span class="chip region">${esc(x)} band</span>`),
         (d.vision.motifs||[]).map(x=>`<span class="chip leaf">${esc(x)}</span>`)
       ).join("")||'<span class="chip">—</span>'}</div>`:""}
-    ${(d.forum&&d.forum.length)?`<div class="sectit">From the forums <span class="honest">cigargeeks</span></div>
-      ${d.forum.map(f=>`<div class="fpost"><b>${esc(f.author||'anon')}</b>${f.thread?` · <span class="sub">${esc(f.thread)}</span>`:''}<div>${esc(f.text)}</div></div>`).join("")}`:""}
+    ${d.analytics?`<div class="sectit">Community Sentiment <span class="honest">${esc(d.analytics.n_comments)} comments · forum + YouTube</span></div>
+      <div class="radarwrap">${spiderSVG(d.analytics.radar,"#b9863f")}</div>
+      <div class="csentline"><span class="bigscore">${esc(d.analytics.overall)}</span><span class="sub">/100 overall</span></div>
+      ${d.analytics.consensus?`<div class="consensus">${esc(d.analytics.consensus)}</div>`:""}`:""}
+    ${(d.commentary&&d.commentary.transcript&&d.commentary.transcript.length)?`<div class="sectit">From Cigars Daily <span class="honest">${esc(d.commentary.n_videos||0)} videos · YouTube</span></div>
+      ${(d.commentary.themes&&d.commentary.themes.length)?`<div class="chips" style="margin:2px 0 8px">${d.commentary.themes.map(t=>`<span class="chip leaf" title="${esc(t.summary||'')}">${esc(t.label||'')}${t.n?` ·${t.n}`:''}</span>`).join("")}</div>`:""}
+      ${d.commentary.transcript.map(t=>`<div class="fpost"><b>📺 ${esc(t.title||'Cigars Daily')}</b>${t.url?` · <a href="${t.url}" target="_blank" class="sub">watch</a>`:''}<div>${esc(t.text)}</div></div>`).join("")}`:""}
     <div class="sectit">Similar cigars</div>
     <div class="simrow">${(d.similar||[]).map(s=>`
       <div class="simc" data-csid="${s.id}">

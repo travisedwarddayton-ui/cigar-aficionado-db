@@ -1,0 +1,150 @@
+"""LangGraph: turn raw comments (cigargeeks forum + Cigars Daily YouTube) into an ANALYTIC —
+a community-sentiment spider-web that mirrors the taste radar, instead of a raw comment dump.
+
+Per cigar with enough comments, Qwen3-30B (:8000) reads them and scores community sentiment
+0-100 on six review aspects (Flavor, Construction, Draw, Burn, Aroma, Value) + an overall
+sentiment and a one-sentence consensus. Stored on cigar_master.cigars.commentary.analytics.
+
+  load → analyze (batch loop, LLM) → report
+
+Idempotent/resumable: skips cigars already analyzed (unless --force).
+Run:  .venv/bin/python -m youtube.comment_analytics   (needs vLLM :8000 up)
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from typing import TypedDict
+
+import requests
+from langgraph.graph import StateGraph, END
+from pymongo import MongoClient, UpdateOne
+
+DB = MongoClient("mongodb://127.0.0.1:27017").cigar_master
+LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8000/v1/chat/completions")
+LLM_MODEL = os.environ.get("LLM_MODEL", "qwen3-30b")
+MIN_COMMENTS = int(os.environ.get("CA_MIN_COMMENTS", "4"))
+MAX_COMMENTS = int(os.environ.get("CA_MAX_COMMENTS", "45"))
+BATCH = int(os.environ.get("CA_BATCH", "8"))
+AXES = ["Flavor", "Construction", "Draw", "Burn", "Aroma", "Value"]
+FORCE = "--force" in sys.argv
+
+
+def _comments(d):
+    out = []
+    for f in d.get("reviews", {}).get("forum", []):
+        if f.get("text"):
+            out.append(("forum", f["text"]))
+    for cs in d.get("commentary", {}).get("comments", []):
+        for c in cs.get("comments", []):
+            if c.get("text"):
+                out.append(("youtube", c["text"]))
+    return out
+
+
+def _analyze(d):
+    name = d.get("name")
+    coms = _comments(d)[:MAX_COMMENTS]
+    if len(coms) < MIN_COMMENTS:
+        return None   # grounding guard: never fabricate an analytic from too few/zero comments
+    numbered = "\n".join(f"- {t[:240]}" for _, t in coms)
+    prompt = (
+        f"Community comments & reviews about the cigar \"{name}\" (cigar forum + YouTube):\n"
+        f"{numbered}\n\n"
+        f"Rate how the COMMUNITY feels on each aspect from 0-100 (50 = mixed/neutral, "
+        f"higher = more positive). Only judge from what's actually said; if an aspect isn't "
+        f"discussed, use 50. Aspects: {', '.join(AXES)}. Also give overall sentiment 0-100 and "
+        f"a one-sentence consensus. Output JSON only:\n"
+        f'{{"Flavor":n,"Construction":n,"Draw":n,"Burn":n,"Aroma":n,"Value":n,'
+        f'"overall":n,"consensus":"..."}}')
+    body = {"model": LLM_MODEL, "temperature": 0, "max_tokens": 250,
+            "messages": [{"role": "user", "content": prompt}]}
+    for _ in range(3):
+        try:
+            r = requests.post(LLM_URL, json=body, timeout=120)
+            m = re.search(r"\{.*\}", r.json()["choices"][0]["message"]["content"], re.S)
+            j = json.loads(m.group(0))
+            radar = [{"axis": a, "value": max(0, min(100, int(j.get(a, 50))))} for a in AXES]
+            return {"_id": d["_id"], "analytics": {
+                "radar": radar, "overall": max(0, min(100, int(j.get("overall", 50)))),
+                "consensus": (j.get("consensus") or "")[:300],
+                "n_comments": len(coms), "built_at": datetime.now(timezone.utc).isoformat()}}
+        except Exception:
+            continue
+    return None
+
+
+class S(TypedDict, total=False):
+    _todo: list
+    done: int
+    rounds: int
+
+
+def load(state: S) -> S:
+    print(f"[analytics] MIN_COMMENTS={MIN_COMMENTS} force={FORCE}", flush=True)
+    return {"done": 0, "rounds": 0}
+
+
+def _eligible(limit):
+    q = {"$or": [{"reviews.forum.0": {"$exists": True}},
+                 {"commentary.comments.0": {"$exists": True}}]}
+    if not FORCE:
+        q["commentary.analytics"] = {"$exists": False}
+    out = []
+    for d in DB.cigars.find(q, {"name": 1, "reviews.forum": 1, "commentary.comments": 1}):
+        if len(_comments(d)) >= MIN_COMMENTS:
+            out.append(d)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def analyze(state: S) -> S:
+    todo = _eligible(BATCH)
+    if not todo:
+        return {"_todo": []}
+    with ThreadPoolExecutor(max_workers=BATCH) as ex:
+        res = [r for r in ex.map(_analyze, todo) if r]
+    if res:
+        DB.cigars.bulk_write(
+            [UpdateOne({"_id": r["_id"]}, {"$set": {"commentary.analytics": r["analytics"]}})
+             for r in res], ordered=False)
+    n = state["done"] + len(res)
+    print(f"[analytics] round {state['rounds']+1}: +{len(res)} analyzed (total {n})", flush=True)
+    return {"_todo": todo, "done": n, "rounds": state["rounds"] + 1}
+
+
+def report(state: S) -> S:
+    n = DB.cigars.count_documents({"commentary.analytics": {"$exists": True}})
+    print(f"[analytics] ===== {n} cigars have a community-sentiment radar =====", flush=True)
+    for d in DB.cigars.find({"commentary.analytics.n_comments": {"$gte": 20}}).sort(
+            "commentary.analytics.n_comments", -1).limit(5):
+        a = d["commentary"]["analytics"]
+        rad = ", ".join(f"{x['axis']} {x['value']}" for x in a["radar"])
+        print(f"   {d['name']} (n={a['n_comments']}, overall {a['overall']}): {rad}", flush=True)
+        print(f"      \"{a['consensus']}\"", flush=True)
+    return {}
+
+
+def _route(state: S) -> str:
+    return "more" if state.get("_todo") else "report"
+
+
+def build():
+    g = StateGraph(S)
+    g.add_node("load", load)
+    g.add_node("analyze", analyze)
+    g.add_node("report", report)
+    g.set_entry_point("load")
+    g.add_edge("load", "analyze")
+    g.add_conditional_edges("analyze", _route, {"more": "analyze", "report": "report"})
+    g.add_edge("report", END)
+    return g.compile()
+
+
+if __name__ == "__main__":
+    build().invoke({}, {"recursion_limit": 5000})
