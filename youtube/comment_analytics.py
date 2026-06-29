@@ -34,15 +34,61 @@ AXES = ["Flavor", "Construction", "Draw", "Burn", "Aroma", "Value"]
 FORCE = "--force" in sys.argv
 
 
+NEP = MongoClient("mongodb://127.0.0.1:27017").neptune
+SOCIAL_POOL = {}   # cigar_id -> [social-post texts]  (built once in load())
+
+
+def build_social_pool():
+    """Attribute Neptune social-post texts (the real community opinions; the Comments arrays are
+    empty) to cigars: ProductId→variant sku (exact), else LineId→catalog line_id (covers posts
+    whose ProductId isn't a catalog SKU)."""
+    from collections import defaultdict
+    sku2cig, line2cigs = {}, defaultdict(list)
+    for c in DB.cigars.find({}, {"variants.sku": 1, "line_id": 1}):
+        for v in c.get("variants") or []:
+            if v.get("sku") is not None:
+                sku2cig[v["sku"]] = c["_id"]
+        if c.get("line_id") is not None:
+            line2cigs[c["line_id"]].append(c["_id"])
+    pool = defaultdict(list)
+    for sp in NEP.social_posts.find(
+            {"Text": {"$nin": [None, ""]},
+             "$or": [{"ProductId": {"$ne": None}}, {"LineId": {"$ne": None}}]},
+            {"ProductId": 1, "LineId": 1, "Text": 1}):
+        cid = sku2cig.get(sp.get("ProductId"))
+        if cid is not None:
+            pool[cid].append(sp["Text"])
+        else:
+            for c in line2cigs.get(sp.get("LineId"), []):
+                pool[c].append(sp["Text"])
+    SOCIAL_POOL.clear()
+    SOCIAL_POOL.update(pool)
+    print(f"[analytics] social pool: {sum(len(v) for v in pool.values())} texts on "
+          f"{len(pool)} cigars (ProductId + LineId)", flush=True)
+
+
 def _comments(d):
-    out = []
+    """ALL comment sources for a cigar, deduped: cigargeeks forum + YouTube comments + the
+    cigar's social posts + Neptune social-post texts."""
+    raw = []
     for f in d.get("reviews", {}).get("forum", []):
         if f.get("text"):
-            out.append(("forum", f["text"]))
+            raw.append(("forum", f["text"]))
     for cs in d.get("commentary", {}).get("comments", []):
         for c in cs.get("comments", []):
             if c.get("text"):
-                out.append(("youtube", c["text"]))
+                raw.append(("youtube", c["text"]))
+    for sp in d.get("social_posts", []) or []:
+        if sp.get("text"):
+            raw.append(("social", sp["text"]))
+    for t in SOCIAL_POOL.get(d["_id"], []):
+        raw.append(("social", t))
+    seen, out = set(), []
+    for src, t in raw:
+        k = (t or "").strip().lower()[:120]
+        if k and k not in seen:
+            seen.add(k)
+            out.append((src, t))
     return out
 
 
@@ -86,17 +132,28 @@ class S(TypedDict, total=False):
 
 def load(state: S) -> S:
     print(f"[analytics] MIN_COMMENTS={MIN_COMMENTS} force={FORCE}", flush=True)
+    build_social_pool()
+    if FORCE:
+        n = DB.cigars.update_many({"commentary.analytics": {"$exists": True}},
+                                  {"$unset": {"commentary.analytics": ""}}).modified_count
+        print(f"[analytics] force: cleared {n} existing analytics", flush=True)
     return {"done": 0, "rounds": 0}
 
 
 def _eligible(limit):
-    q = {"$or": [{"reviews.forum.0": {"$exists": True}},
-                 {"commentary.comments.0": {"$exists": True}}]}
-    if not FORCE:
-        q["commentary.analytics"] = {"$exists": False}
+    """Candidate cigars = ANY comment source (forum / YouTube / social posts / Neptune social
+    pool), not yet analyzed, with >= MIN_COMMENTS total."""
+    done = {c["_id"] for c in DB.cigars.find({"commentary.analytics": {"$exists": True}}, {"_id": 1})}
+    cand = set(SOCIAL_POOL.keys())
+    for c in DB.cigars.find({"$or": [{"reviews.forum.0": {"$exists": True}},
+                                     {"commentary.comments.0": {"$exists": True}},
+                                     {"social_posts.0": {"$exists": True}}]}, {"_id": 1}):
+        cand.add(c["_id"])
     out = []
-    for d in DB.cigars.find(q, {"name": 1, "reviews.forum": 1, "commentary.comments": 1}):
-        if len(_comments(d)) >= MIN_COMMENTS:
+    for cid in cand - done:
+        d = DB.cigars.find_one({"_id": cid},
+                               {"name": 1, "reviews.forum": 1, "commentary": 1, "social_posts": 1})
+        if d and len(_comments(d)) >= MIN_COMMENTS:
             out.append(d)
             if len(out) >= limit:
                 break
