@@ -171,4 +171,28 @@ def cigar_detail(pid: int) -> dict | None:
         "ORDER BY score LIMIT 8", {"id": pid}).result_set
     d["similar"] = [{"id": x[0], "name": x[1], "brand": x[2], "img": _img(x[3]),
                      "dist": x[4]} for x in sim]
+
+    # vision structured data (Qwen2.5-VL) aggregated over this product's images
+    vis = g.query(
+        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(i:Image) "
+        "OPTIONAL MATCH (i)-[:HAS_MOTIF]->(m:BandMotif) "
+        "OPTIONAL MATCH (i)-[:HAS_BAND_COLOR]->(bc:BandColor) "
+        "OPTIONAL MATCH (i)-[:IS_TYPE]->(it:ImageType) "
+        "RETURN collect(DISTINCT m.name), collect(DISTINCT bc.name), "
+        "collect(DISTINCT it.name)", {"id": pid}).result_set
+    pv = g.query(
+        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(:Image)"
+        "-[:READS_BAND]->(b:Brand)<-[:MADE_BY]-(p) RETURN count(*)",
+        {"id": pid}).result_set
+    if vis and any(vis[0]):
+        d["vision"] = {"motifs": vis[0][0], "colors": vis[0][1],
+                       "types": vis[0][2],
+                       "photo_verified": bool(pv and pv[0][0])}
+    # forum culture (cigargeeks) discussing this cigar's brand
+    forum = g.query(
+        "MATCH (p:Product {ProductId:$id})-[:MADE_BY]->(b:Brand)"
+        "<-[:MENTIONS_BRAND]-(cp:CulturePost) "
+        "RETURN cp.author, cp.text, cp.thread LIMIT 4", {"id": pid}).result_set
+    d["forum"] = [{"author": x[0], "text": (x[1] or "")[:400], "thread": x[2]}
+                  for x in forum]
     return d

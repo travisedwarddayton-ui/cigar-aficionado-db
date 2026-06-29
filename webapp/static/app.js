@@ -337,6 +337,14 @@ async function openCsDetail(pid){
       <div class="slot"><div class="lbl">Shade</div><div class="chips">${chip(d.shade)||'<span class="chip">—</span>'}</div></div>
       <div class="slot"><div class="lbl">Strength</div><div class="chips">${chip(d.strength)||'<span class="chip">—</span>'}</div></div>
     </div>
+    ${d.vision?`<div class="sectit">Seen in photos <span class="honest">Qwen2.5‑VL</span>${d.vision.photo_verified?' <span class="verified">📷 band verified</span>':''}</div>
+      <div class="chips">${[].concat(
+        (d.vision.types||[]).map(x=>`<span class="chip">${esc(x)}</span>`),
+        (d.vision.colors||[]).map(x=>`<span class="chip region">${esc(x)} band</span>`),
+        (d.vision.motifs||[]).map(x=>`<span class="chip leaf">${esc(x)}</span>`)
+      ).join("")||'<span class="chip">—</span>'}</div>`:""}
+    ${(d.forum&&d.forum.length)?`<div class="sectit">From the forums <span class="honest">cigargeeks</span></div>
+      ${d.forum.map(f=>`<div class="fpost"><b>${esc(f.author||'anon')}</b>${f.thread?` · <span class="sub">${esc(f.thread)}</span>`:''}<div>${esc(f.text)}</div></div>`).join("")}`:""}
     <div class="sectit">Similar cigars <span class="honest">Qwen‑4096 vector</span></div>
     <div class="simrow">${(d.similar||[]).map(s=>`
       <div class="simc" data-csid="${s.id}">
