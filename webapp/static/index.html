@@ -15,9 +15,29 @@
   <div class="tabs">
     <button data-view="feed" class="active">Feed</button>
     <button data-view="browse">Browse</button>
+    <button data-view="flavors">Flavors</button>
     <button data-view="humidor">Humidor</button>
+    <button id="createBtn" class="create">＋ Post</button>
   </div>
 </header>
+
+<!-- COMPOSER -->
+<div class="modal-bg" id="composerbg"></div>
+<div class="composer" id="composer">
+  <button class="close" data-cclose>×</button>
+  <h3 class="serif">Create a post</h3>
+  <textarea id="cap" placeholder="Say something about this smoke…"></textarea>
+  <div class="mchoices">
+    <label class="mbtn">📷 Upload photo / video<input type="file" id="fileIn" accept="image/*,video/*" hidden></label>
+    <button class="mbtn" id="recBtn">⏺ Record</button>
+  </div>
+  <div id="recArea" class="recArea" style="display:none">
+    <video id="livecam" class="livecam" autoplay muted playsinline></video>
+    <button class="btn ghost" id="recToggle">● Start recording</button>
+  </div>
+  <div id="preview" class="preview"></div>
+  <button class="btn" id="postBtn" disabled>Post</button>
+</div>
 
 <!-- FEED (primary) -->
 <div id="feedview" class="view">
@@ -50,6 +70,18 @@
       <div class="grid" id="grid"></div>
     </section>
   </main>
+</div>
+
+<!-- FLAVORS (discover — powered by the connected cigarscanner taxonomy graph) -->
+<div id="flavorsview" class="view" style="display:none">
+  <div class="flavwrap">
+    <div class="flavhead">
+      <h2 class="serif">The Flavor Wheel</h2>
+      <p class="sub">19,872 cigars, mapped to a controlled flavor taxonomy from community tasting notes. Pick a note to discover cigars — every result links to its taxonomy and live Qwen‑4096 look‑alikes.</p>
+    </div>
+    <div id="wheel" class="wheel"></div>
+    <div id="flavresult" class="flavresult"></div>
+  </div>
 </div>
 
 <!-- HUMIDOR -->

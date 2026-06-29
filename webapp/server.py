@@ -8,7 +8,11 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException
+import subprocess
+import uuid
+from datetime import datetime, timezone
+
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -17,8 +21,43 @@ from webapp import queries
 
 HERE = os.path.dirname(__file__)
 STATIC = os.path.join(HERE, "static")
+UPLOADS = os.path.join(os.path.dirname(HERE), "uploads")
+os.makedirs(UPLOADS, exist_ok=True)
+IMG_EXT = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}
+VID_EXT = {"video/mp4": ".mp4", "video/webm": ".webm", "video/quicktime": ".mov"}
 
 app = FastAPI(title="Personal Cigar Base")
+
+
+@app.post("/api/post")
+async def api_create_post(text: str = Form(""), author: str = Form("me"),
+                          file: UploadFile = File(...)):
+    ct = (file.content_type or "").lower()
+    is_video = ct in VID_EXT
+    is_image = ct in IMG_EXT
+    if not (is_video or is_image):
+        raise HTTPException(400, f"unsupported media type: {ct}")
+    ext = (VID_EXT if is_video else IMG_EXT)[ct]
+    uid = uuid.uuid4().hex[:12]
+    fname = f"user_{uid}{ext}"
+    path = os.path.join(UPLOADS, fname)
+    with open(path, "wb") as out:
+        out.write(await file.read())
+
+    poster = None
+    if is_video:  # grab a poster frame so the feed has a thumbnail
+        poster = f"user_{uid}.jpg"
+        try:
+            subprocess.run(["ffmpeg", "-y", "-i", path, "-ss", "0", "-vframes", "1",
+                            os.path.join(UPLOADS, poster)], capture_output=True, timeout=30)
+        except Exception:
+            poster = None
+
+    queries.create_user_post(
+        key=f"user:{uid}", text=text.strip(), author=author.strip() or "me",
+        media_type="video" if is_video else "image", media=fname, poster=poster,
+        ingested_at=datetime.now(timezone.utc).isoformat())
+    return {"ok": True, "key": f"user:{uid}", "media": fname, "media_type": "video" if is_video else "image"}
 
 
 @app.get("/api/facets")
@@ -80,6 +119,16 @@ def api_comment(c: CommentIn):
             "note": "saved to MongoDB; will be folded into this post's embedding on the next ETL cycle"}
 
 
+class LikeIn(BaseModel):
+    key: str
+
+
+@app.post("/api/like")
+def api_like(body: LikeIn):
+    """Swipe-right: like the post (+ add the matched cigar to the humidor if there is one)."""
+    return {"ok": True, **queries.like_post(body.key)}
+
+
 @app.get("/api/cigar/{ca_id}")
 def api_cigar(ca_id: int):
     d = queries.detail(ca_id)
@@ -115,6 +164,35 @@ def api_humidor_del(ca_id: int):
     return {"ok": True}
 
 
+# ── Flavors / Discover — powered by the connected cigarscanner taxonomy graph ──
+from webapp import cs as _cs
+
+CS_IMAGES = "/mnt/projects/dev/cigarscanner-db/data/images"
+
+
+@app.get("/api/cs/feed")
+def api_cs_feed(offset: int = 0, limit: int = 20):
+    return _cs.feed(offset=offset, limit=min(limit, 40))
+
+
+@app.get("/api/cs/flavorwheel")
+def api_cs_flavorwheel():
+    return _cs.flavor_wheel()
+
+
+@app.get("/api/cs/flavor/{note}")
+def api_cs_flavor(note: str, limit: int = 30):
+    return _cs.cigars_for_flavor(note, limit=min(limit, 60))
+
+
+@app.get("/api/cs/cigar/{pid}")
+def api_cs_cigar(pid: int):
+    d = _cs.cigar_detail(pid)
+    if d is None:
+        raise HTTPException(404, "cigar not found")
+    return d
+
+
 @app.get("/")
 def index():
     return FileResponse(os.path.join(STATIC, "index.html"))
@@ -124,5 +202,10 @@ def index():
 SOCIAL_MEDIA = "/home/deathstar/cigarscanner-social"
 if os.path.isdir(SOCIAL_MEDIA):
     app.mount("/media", StaticFiles(directory=SOCIAL_MEDIA), name="media")
+# serve user-uploaded/recorded media
+app.mount("/uploads", StaticFiles(directory=UPLOADS), name="uploads")
+# serve the cigarscanner image mirror (hero/band photos for the Flavors tab)
+if os.path.isdir(CS_IMAGES):
+    app.mount("/csimg", StaticFiles(directory=CS_IMAGES), name="csimg")
 
 app.mount("/", StaticFiles(directory=STATIC), name="static")

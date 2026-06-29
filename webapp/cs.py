@@ -1,0 +1,152 @@
+"""Read queries over the cigarscanner FalkorDB graph (the connected taxonomy
+graph built in /mnt/projects/dev/cigarscanner-db).
+
+Powers the "Flavors" discover tab: flavor wheel -> cigars (hero images) ->
+detail with a flavor radar, controlled-taxonomy chips and a live Qwen-4096
+"similar cigars" rail. Read-only; separate graph from cigar_knowledge.
+"""
+from __future__ import annotations
+
+import os
+
+from falkordb import FalkorDB
+
+CS_HOST = os.environ.get("CS_FALKOR_HOST", "127.0.0.1")
+CS_PORT = int(os.environ.get("CS_FALKOR_PORT", "6385"))
+CS_GRAPH = os.environ.get("CS_FALKOR_GRAPH", "cigarscanner")
+IMG_BASE = "/csimg/"  # mounted to cigarscanner-db/data/images
+
+# family -> accent colour (shared by wheel + radar)
+FAMILY_COLOR = {
+    "Sweet/Dessert": "#d98a8a", "Nutty": "#c79a5c", "Spice": "#cf6f4a",
+    "Earth/Wood": "#9a8053", "Coffee/Roast": "#7a5638",
+    "Floral/Citrus": "#c9b15a", "Barrel": "#9a6b4f",
+}
+
+
+def _g():
+    return FalkorDB(host=CS_HOST, port=CS_PORT).select_graph(CS_GRAPH)
+
+
+def _img(path):
+    return (IMG_BASE + path) if path else None
+
+
+def flavor_wheel() -> dict:
+    g = _g()
+    res = g.query(
+        "MATCH (fn:FlavorNote)-[:IN_FAMILY]->(f:FlavorFamily) "
+        "OPTIONAL MATCH (:Product)-[:TASTES_OF]->(fn) "
+        "RETURN f.name AS fam, fn.name AS note, count(*) AS n "
+        "ORDER BY fam, n DESC").result_set
+    fams: dict[str, dict] = {}
+    for fam, note, n in res:
+        fams.setdefault(fam, {"family": fam, "color": FAMILY_COLOR.get(fam, "#c9a35a"),
+                              "notes": []})
+        fams[fam]["notes"].append({"name": note, "n": n})
+    return {"families": list(fams.values())}
+
+
+def cigars_for_flavor(note: str, limit: int = 30) -> dict:
+    g = _g()
+    res = g.query(
+        "MATCH (p:Product)-[r:TASTES_OF]->(:FlavorNote {name:$n}) "
+        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "WITH p, b, s, r, collect(i.local_path) AS imgs "
+        "RETURN p.ProductId AS id, p.Name AS name, b.Name AS brand, "
+        "s.Name AS strength, imgs[0] AS img, r.weight AS weight "
+        "ORDER BY weight DESC, p.RatingCount DESC LIMIT $lim",
+        {"n": note, "lim": limit}).result_set
+    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
+              "img": _img(r[4]), "weight": r[5]} for r in res]
+    return {"note": note, "count": len(items), "items": items}
+
+
+def feed(offset: int = 0, limit: int = 20) -> dict:
+    """Visual product feed: only cigars that have a downloaded image AND a
+    vLLM-refined caption (the 'refined product post'). Grows as the vision pass
+    captions more images."""
+    g = _g()
+    res = g.query(
+        "MATCH (p:Product)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "WHERE i.caption IS NOT NULL AND i.caption <> '' "
+        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
+        "OPTIONAL MATCH (p)-[t:TASTES_OF]->(fn:FlavorNote) "
+        "WITH p, b, s, c, "
+        "  head(collect({path:i.local_path, cap:i.caption, kind:i.kind, "
+        "    rank:CASE i.kind WHEN 'single' THEN 0 WHEN 'product_photo' THEN 1 "
+        "    WHEN 'line_band' THEN 2 ELSE 3 END})) AS img0, "
+        "  collect(DISTINCT fn.name)[0..3] AS flavors "
+        "RETURN p.ProductId AS id, p.Name AS name, b.Name AS brand, "
+        "  s.Name AS strength, c.Name AS origin, img0.path AS img, "
+        "  img0.cap AS caption, flavors AS flavors, p.AvgRating AS rating, "
+        "  p.RatingCount AS rc "
+        "ORDER BY p.RatingCount DESC, p.ProductId SKIP $off LIMIT $lim",
+        {"off": offset, "lim": limit}).result_set
+    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
+              "origin": r[4], "img": _img(r[5]), "caption": r[6],
+              "flavors": r[7] or [], "rating": r[8], "rating_count": r[9]}
+             for r in res]
+    return {"items": items, "offset": offset, "count": len(items)}
+
+
+def cigar_detail(pid: int) -> dict | None:
+    g = _g()
+    base = g.query(
+        "MATCH (p:Product {ProductId:$id}) "
+        "OPTIONAL MATCH (p)-[:IN_LINE]->(l:Line) "
+        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
+        "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
+        "OPTIONAL MATCH (p)-[:HAS_WRAPPER]->(w:Wrapper) "
+        "OPTIONAL MATCH (p)-[:HAS_SHADE]->(sh:WrapperColor) "
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
+        "RETURN p.Name, p.Description, b.Name, l.Name, c.Name, w.Name, sh.Name, "
+        "sh.rank, s.Name, s.rank, v.Name, p.RingGauge, p.SinglePriceMin, "
+        "p.AvgRating, p.RatingCount, p.CARating",
+        {"id": pid}).result_set
+    if not base:
+        return None
+    r = base[0]
+    d = {"id": pid, "name": r[0], "description": r[1], "brand": r[2], "line": r[3],
+         "origin": r[4], "wrapper": r[5], "shade": r[6], "shade_rank": r[7],
+         "strength": r[8], "strength_rank": r[9], "vitola": r[10],
+         "ring_gauge": r[11], "price": r[12], "rating": r[13],
+         "rating_count": r[14], "ca_rating": r[15]}
+    # flavor profile (weighted) grouped by family -> for the radar
+    fl = g.query(
+        "MATCH (p:Product {ProductId:$id})-[t:TASTES_OF]->(fn:FlavorNote)"
+        "-[:IN_FAMILY]->(f:FlavorFamily) "
+        "RETURN fn.name AS note, f.name AS fam, t.weight AS w ORDER BY w DESC",
+        {"id": pid}).result_set
+    d["flavors"] = [{"note": x[0], "family": x[1], "weight": x[2]} for x in fl]
+    # radar: max weight per family
+    radar: dict[str, float] = {}
+    for x in fl:
+        radar[x[1]] = max(radar.get(x[1], 0), x[2] or 0)
+    d["radar"] = [{"family": f, "value": v, "color": FAMILY_COLOR.get(f, "#c9a35a")}
+                  for f, v in radar.items()]
+    # images
+    imgs = g.query(
+        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "RETURN i.local_path, i.kind, i.caption "
+        "ORDER BY CASE i.kind WHEN 'line_band' THEN 0 WHEN 'single' THEN 1 ELSE 2 END",
+        {"id": pid}).result_set
+    d["images"] = [{"url": _img(x[0]), "kind": x[1], "caption": x[2]} for x in imgs]
+    # live Qwen-4096 nearest neighbours (uses stored embeddings; no GPU needed)
+    sim = g.query(
+        "MATCH (p:Product {ProductId:$id}) WHERE p.embedding IS NOT NULL "
+        "CALL db.idx.vector.queryNodes('Product','embedding',9,p.embedding) "
+        "YIELD node, score WHERE node.ProductId <> $id "
+        "OPTIONAL MATCH (node)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "OPTIONAL MATCH (node)-[:MADE_BY]->(b:Brand) "
+        "WITH node, score, b, collect(i.local_path) AS imgs "
+        "RETURN node.ProductId, node.Name, b.Name, imgs[0], score "
+        "ORDER BY score LIMIT 8", {"id": pid}).result_set
+    d["similar"] = [{"id": x[0], "name": x[1], "brand": x[2], "img": _img(x[3]),
+                     "dist": x[4]} for x in sim]
+    return d

@@ -51,14 +51,21 @@ function postCard(p, fresh){
   // product anchor: explicit Cigar field (social) shown as a tag; brand chips are filterable
   const cigarTag = p.cigar_hint ? `<span class="pchip cigar"${p.smoked_id!=null?` data-id="${p.smoked_id}"`:""} title="${p.smoked_id!=null?'matched in our database — view product':'tagged cigar'}">🚬 ${esc(p.cigar_hint)}</span>` : "";
   const brandChips = brands.map(b=>`<span class="pchip" data-brand="${esc(b)}">${esc(b)}</span>`).join("");
-  const img = p.image ? `<div class="photo"><img loading="lazy" src="/media/${esc(p.image)}" alt=""></div>` : "";
+  const murl=(f)=> (p.source==='user'?'/uploads/':'/media/')+encodeURIComponent(f);
+  let img="";
+  if(p.media_type==='video' && p.video){
+    img=`<div class="photo"><video controls preload="metadata"${p.poster?` poster="${murl(p.poster)}"`:""} src="${murl(p.video)}"></video></div>`;
+  } else if(p.image){
+    img=`<div class="photo"><img loading="lazy" src="${murl(p.image)}" alt=""></div>`;
+  }
   const likes = (p.likes!=null && p.likes!=="") ? `<span class="when">♥ ${esc(p.likes)}</span>` : "";
   const bodyHtml = (p.text||"").trim() ? `<div class="body${long?' clamp':''}">${renderBody(p.text)}</div>${long?`<div class="expand" data-expand>show more ▾</div>`:""}` : "";
   return `<div class="post${fresh?" fresh":""}" data-key="${esc(p.key)}">
     <div class="top">
-      <span class="src ${p.source==='cigarscanner-social'?'social':''}">${p.source==='cigarscanner-social'?'social':'forum'}</span>
+      <span class="src ${p.source==='cigarscanner-social'?'social':p.source==='user'?'mine':''}">${p.source==='cigarscanner-social'?'social':p.source==='user'?'you':'forum'}</span>
       <span class="who">${esc(p.author||'anon')}</span>
       ${ctx?`<span class="ctx">· ${ctx}</span>`:""}
+      ${p.liked?`<span class="likedbadge">♥ saved</span>`:""}
       ${likes}
     </div>
     ${img}
@@ -69,22 +76,38 @@ function postCard(p, fresh){
   </div>`;
 }
 
+// Visual product feed — only cigars with an image + a vLLM-refined caption,
+// straight from the cigarscanner master catalog.
+function csPostCard(c){
+  const flav=(c.flavors||[]).map(x=>`<span class="pchip">${esc(x)}</span>`).join("");
+  const meta=[c.brand,c.origin,c.strength].filter(Boolean).map(esc).join(" · ");
+  return `<div class="post cs" data-csid="${c.id}" data-key="cs:${c.id}">
+    <div class="top"><span class="src social">product</span>
+      <span class="who">${esc(c.brand||'')}</span>
+      ${c.rating?`<span class="when">★ ${esc(c.rating)}</span>`:""}</div>
+    ${c.img?`<div class="photo"><img loading="lazy" src="${c.img}" alt=""></div>`:""}
+    <div class="csname serif">${esc(c.name)}</div>
+    ${c.caption?`<div class="aisum"><span class="ai-tag">✨ vLLM</span> ${esc(c.caption)}</div>`:""}
+    <div class="foot">${flav}</div>
+  </div>`;
+}
+
 async function loadFeed(reset){
   const f = state.feed;
   if (f.loading || (f.done && !reset)) return;
   f.loading = true;
-  if (reset){ f.items=[]; f.cursor=null; f.done=false; $("#feedlist").innerHTML=""; }
+  if (reset){ f.items=[]; f.offset=0; f.done=false; $("#feedlist").innerHTML=""; }
   $("#feedmore").textContent = "loading…";
-  const p = new URLSearchParams({limit:25});
-  if (f.cursor) p.set("before", f.cursor);
-  if (f.brand) p.set("brand", f.brand);
-  const items = await api("/api/feed?"+p);
-  if (reset && items.length && !f.brand) f.newest = items[0].ingested_at;
+  const d = await api("/api/cs/feed?offset="+(f.offset||0)+"&limit=20");
+  const items = d.items || [];
   f.items.push(...items);
-  $("#feedlist").insertAdjacentHTML("beforeend", items.map(x=>postCard(x,false)).join(""));
-  if (items.length) f.cursor = items[items.length-1].ingested_at;
-  if (items.length < 25) f.done = true;
-  $("#feedmore").textContent = f.done ? (f.items.length?"— end of feed —":"No posts yet. The ingestion loop will fill this as the crawler reaches threads.") : "";
+  $("#feedlist").insertAdjacentHTML("beforeend", items.map(csPostCard).join(""));
+  f.offset = (f.offset||0) + items.length;
+  if (items.length < 20) f.done = true;
+  $("#feedmore").textContent = f.done
+    ? (f.items.length ? "— end of feed —"
+       : "No vision-captioned cigars yet — the vLLM pass is still running.")
+    : "";
   f.loading = false;
 }
 
@@ -218,13 +241,94 @@ async function loadHumidor(){
 function setView(v){
   state.view=v;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
-  for(const id of ["feedview","browseview","humidorview"]) $("#"+id).style.display = (id===v+"view")?"":"none";
+  for(const id of ["feedview","browseview","flavorsview","humidorview"]) $("#"+id).style.display = (id===v+"view")?"":"none";
   if(v==="feed" && !state.feed.items.length) loadFeed(true);
   if(v==="browse" && !state.facets){ initBrowse(); }
+  if(v==="flavors" && !state.wheelLoaded) loadWheel();
   if(v==="humidor") loadHumidor();
 }
 
 async function initBrowse(){ state.facets=await api("/api/facets"); renderFacets(); loadGrid(); }
+
+/* ───────────── FLAVORS (cigarscanner taxonomy graph) ───────────── */
+async function loadWheel(){
+  state.wheelLoaded=true;
+  const d=await api("/api/cs/flavorwheel");
+  $("#wheel").innerHTML=d.families.map(f=>`
+    <div class="fam" style="--fc:${f.color}">
+      <div class="fam-h">${esc(f.family)}</div>
+      <div class="fam-notes">${f.notes.map(n=>
+        `<button class="fnote" data-flavor="${esc(n.name)}">${esc(n.name)}<span class="fn-n">${n.n}</span></button>`
+      ).join("")}</div>
+    </div>`).join("");
+}
+async function selectFlavor(note){
+  document.querySelectorAll(".fnote").forEach(b=>b.classList.toggle("on",b.dataset.flavor===note));
+  $("#flavresult").innerHTML=`<div class="sub" style="padding:8px 2px">loading “${esc(note)}” cigars…</div>`;
+  const d=await api("/api/cs/flavor/"+encodeURIComponent(note));
+  $("#flavresult").innerHTML=`<div class="count">${d.count} cigars tasting of “${esc(note)}”</div>
+    <div class="grid">${d.items.map(csCard).join("")}</div>`;
+}
+function csCard(c){
+  const img=c.img?`<div class="cs-thumb"><img loading="lazy" src="${c.img}" alt=""></div>`
+                  :`<div class="cs-thumb noimg">🚬</div>`;
+  const meta=[c.brand,c.strength].filter(Boolean).map(esc).join(" · ");
+  return `<div class="card cs" data-csid="${c.id}">${img}<div class="nm">${esc(c.name)}</div>
+    <div class="meta">${meta}</div></div>`;
+}
+
+function radarSVG(radar){
+  // 7 flavor families on fixed axes -> spider chart
+  const AX=["Sweet/Dessert","Nutty","Spice","Earth/Wood","Coffee/Roast","Floral/Citrus","Barrel"];
+  const map=Object.fromEntries((radar||[]).map(r=>[r.family,r]));
+  const cx=110,cy=104,R=78,N=AX.length;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let rings="";
+  for(const f of [0.34,0.67,1]){rings+=`<polygon class="rk" points="${AX.map((_,i)=>pt(i,R*f).join(",")).join(" ")}"/>`;}
+  const spokes=AX.map((_,i)=>{const[x,y]=pt(i,R);return`<line class="rk" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;}).join("");
+  const poly=AX.map((f,i)=>{const v=map[f]?Math.max(0.06,map[f].value):0;return pt(i,R*v).join(",");}).join(" ");
+  const labels=AX.map((f,i)=>{const[x,y]=pt(i,R+15);const c=map[f]?map[f].color:"#6b5b44";
+    return`<text x="${x}" y="${y}" class="rl" fill="${map[f]?c:'#5d4f3c'}" text-anchor="${x<cx-5?'end':x>cx+5?'start':'middle'}">${f.split('/')[0]}</text>`;}).join("");
+  const dots=AX.map((f,i)=>{if(!map[f])return"";const[x,y]=pt(i,R*Math.max(0.06,map[f].value));
+    return`<circle cx="${x}" cy="${y}" r="3" fill="${map[f].color}"/>`;}).join("");
+  return `<svg viewBox="0 0 220 208" class="radar">${rings}${spokes}
+    <polygon class="rfill" points="${poly}"/>${dots}${labels}</svg>`;
+}
+
+async function openCsDetail(pid){
+  $("#drawer").innerHTML=`<div class="sub" style="padding:30px">loading…</div>`;
+  $("#drawerbg").classList.add("show"); $("#drawer").classList.add("show");
+  const d=await api("/api/cs/cigar/"+pid);
+  const chip=(v,cls)=> v?`<span class="chip ${cls||''}">${esc(v)}</span>`:"";
+  const hero=d.images&&d.images[0]
+    ? `<div class="cs-hero"><img src="${d.images[0].url}" alt="">${d.images[0].caption?`<div class="cap">✨ ${esc(d.images[0].caption)}</div>`:""}</div>`
+    : "";
+  const sub=[d.vitola,d.ring_gauge?d.ring_gauge+" ring":null,d.price!=null?"$"+d.price:null,
+             d.rating!=null&&d.rating>0?"★ "+d.rating:null,d.ca_rating?"CA "+d.ca_rating:null].filter(Boolean).join("  ·  ");
+  const top=(d.flavors||[]).slice(0,8).map(f=>`<span class="chip leaf" title="${esc(f.family)} · weight ${(f.weight||0).toFixed(2)}">${esc(f.note)}</span>`).join("");
+  $("#drawer").innerHTML=`<button class="close" data-close>×</button>
+    <div class="marca">${esc(d.brand||"—")}</div>
+    <h2>${esc(d.name)}</h2>
+    <div class="sub">${sub}</div>
+    ${hero}
+    ${d.radar&&d.radar.length?`<div class="sectit">Flavor profile <span class="honest">community tasting notes</span></div>
+      <div class="radarwrap">${radarSVG(d.radar)}</div>`:""}
+    ${top?`<div class="chips" style="margin:4px 0 8px">${top}</div>`:""}
+    <div class="sectit">Taxonomy</div>
+    <div class="bom">
+      <div class="slot"><div class="lbl">Origin</div><div class="chips">${chip(d.origin,"region")||'<span class="chip">—</span>'}</div></div>
+      <div class="slot"><div class="lbl">Wrapper</div><div class="chips">${chip(d.wrapper,"leaf")||'<span class="chip">—</span>'}</div></div>
+      <div class="slot"><div class="lbl">Shade</div><div class="chips">${chip(d.shade)||'<span class="chip">—</span>'}</div></div>
+      <div class="slot"><div class="lbl">Strength</div><div class="chips">${chip(d.strength)||'<span class="chip">—</span>'}</div></div>
+    </div>
+    <div class="sectit">Similar cigars <span class="honest">Qwen‑4096 vector</span></div>
+    <div class="simrow">${(d.similar||[]).map(s=>`
+      <div class="simc" data-csid="${s.id}">
+        ${s.img?`<img loading="lazy" src="${s.img}" alt="">`:`<div class="noimg">🚬</div>`}
+        <div class="simnm">${esc(s.name)}</div>
+        <div class="d">${(1-s.dist).toFixed(3)}</div>
+      </div>`).join("")||'<div class="sub">no neighbours</div>'}</div>`;
+}
 
 /* ───────────── events ───────────── */
 document.addEventListener("click", async (e)=>{
@@ -241,6 +345,8 @@ document.addEventListener("click", async (e)=>{
   if(t.dataset.exp){ state.expanded[t.dataset.exp]=!state.expanded[t.dataset.exp]; renderFacets(); return; }
   if(t.dataset.clear){ state.filters[t.dataset.clear]=null; renderFacets(); loadGrid(); return; }
   if(t.dataset.ctoggle){ return toggleComments(t.dataset.ctoggle); }
+  if(t.dataset.flavor){ return selectFlavor(t.dataset.flavor); }
+  const csc=t.closest("[data-csid]"); if(csc) return openCsDetail(csc.dataset.csid);
   const sim=t.closest(".sim"); if(sim) return openDetail(sim.dataset.id);
   const pc=t.closest(".pchip.cigar[data-id]"); if(pc) return openDetail(pc.dataset.id);
   // clicking a post no longer opens a drawer (comments live inline)
@@ -253,7 +359,7 @@ document.addEventListener("click", async (e)=>{
 $("#q").addEventListener("input",debounce(e=>{ state.q=e.target.value.trim(); if(state.view!=="browse")setView("browse"); loadGrid(); },300));
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; loadGrid(); });
 $("#minscore").addEventListener("input",e=>{ state.min_score=+e.target.value; $("#minscoreval").textContent=e.target.value; loadGrid(); });
-document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view) setView(b.dataset.view); }));
 
 // infinite scroll for the feed
 window.addEventListener("scroll",()=>{
@@ -262,5 +368,123 @@ window.addEventListener("scroll",()=>{
 });
 // live new-posts loop
 setInterval(pollNew, 15000);
+
+/* ─────────── composer (create post: upload / record) ─────────── */
+const composer={file:null,stream:null,recorder:null,chunks:[]};
+function openComposer(){ $("#composerbg").classList.add("show"); $("#composer").classList.add("show"); }
+function closeComposer(){
+  stopCam(); composer.file=null;
+  $("#composerbg").classList.remove("show"); $("#composer").classList.remove("show");
+  $("#cap").value=""; $("#preview").innerHTML=""; $("#postBtn").disabled=true;
+}
+function setMedia(file){
+  composer.file=file; $("#postBtn").disabled=!file;
+  const url=URL.createObjectURL(file);
+  $("#preview").innerHTML = file.type.startsWith("video")
+    ? `<video src="${url}" controls></video>` : `<img src="${url}">`;
+}
+function stopCam(){
+  if(composer.stream){ composer.stream.getTracks().forEach(t=>t.stop()); composer.stream=null; }
+  $("#recArea").style.display="none";
+}
+async function startCam(){
+  try{
+    composer.stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    $("#livecam").srcObject=composer.stream;
+    $("#recArea").style.display="block";
+    $("#recToggle").textContent="● Start recording"; $("#recToggle").classList.remove("rec");
+  }catch(e){ alert("Camera/mic unavailable: "+e.message); }
+}
+function toggleRecord(){
+  if(!composer.stream) return;
+  const t=$("#recToggle");
+  if(composer.recorder && composer.recorder.state==="recording"){ composer.recorder.stop(); return; }
+  composer.chunks=[];
+  const mime = MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "";
+  const rec=new MediaRecorder(composer.stream, mime?{mimeType:mime}:undefined);
+  composer.recorder=rec;
+  rec.ondataavailable=e=>{ if(e.data && e.data.size) composer.chunks.push(e.data); };
+  rec.onstop=()=>{ const blob=new Blob(composer.chunks,{type:"video/webm"});
+    stopCam(); setMedia(new File([blob],"recording.webm",{type:"video/webm"})); };
+  rec.start();
+  t.textContent="■ Stop"; t.classList.add("rec");
+}
+async function submitPost(){
+  if(!composer.file) return;
+  const btn=$("#postBtn"); btn.disabled=true; btn.textContent="Posting…";
+  const fd=new FormData(); fd.append("text",$("#cap").value.trim()); fd.append("file",composer.file);
+  try{ await fetch("/api/post",{method:"POST",body:fd}); }
+  catch(e){ alert("Post failed: "+e.message); btn.textContent="Post"; btn.disabled=false; return; }
+  btn.textContent="Post"; closeComposer();
+  state.feed.items=[]; state.feed.cursor=null; state.feed.done=false; state.feed.newest=null;
+  setView("feed"); loadFeed(true);
+}
+$("#createBtn").addEventListener("click",openComposer);
+$("#composerbg").addEventListener("click",closeComposer);
+document.querySelector("[data-cclose]").addEventListener("click",closeComposer);
+$("#fileIn").addEventListener("change",e=>{ if(e.target.files[0]) setMedia(e.target.files[0]); });
+$("#recBtn").addEventListener("click",startCam);
+$("#recToggle").addEventListener("click",toggleRecord);
+$("#postBtn").addEventListener("click",submitPost);
+
+/* ─────────── mobile swipe deck — full-screen cards, swipe to dismiss ───────────
+   right = like/save (green) → /api/like ;  left = pass.  Vertical drags fall through
+   to native scroll/snap so the deck still pages one card at a time. */
+async function likePost(key){
+  if(!key || key.startsWith("cs:")) return;   // product posts have no forum like
+  try{ await fetch("/api/like",{method:"POST",headers:{"content-type":"application/json"},
+       body:JSON.stringify({key})}); }catch(e){ /* optimistic — UI already moved on */ }
+}
+function dropCard(el){
+  const key=el.dataset.key;
+  el.remove();
+  const i=state.feed.items.findIndex(p=>p.key===key);
+  if(i>=0) state.feed.items.splice(i,1);
+}
+(function initSwipe(){
+  const list=$("#feedlist"); if(!list) return;
+  let card=null, x0=0, y0=0, dir=null, w=0;
+  list.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1) return;
+    const c=e.target.closest(".post"); if(!c) return;
+    card=c; dir=null; x0=e.touches[0].clientX; y0=e.touches[0].clientY;
+    w=c.offsetWidth||window.innerWidth; card.style.transition="none";
+  },{passive:true});
+  list.addEventListener("touchmove",e=>{
+    if(!card) return;
+    const dx=e.touches[0].clientX-x0, dy=e.touches[0].clientY-y0;
+    if(dir===null){
+      if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
+      dir = Math.abs(dx)>Math.abs(dy)*1.2 ? "h" : "v";
+    }
+    if(dir!=="h"){ card=null; return; }          // vertical → native scroll/snap
+    e.preventDefault();
+    card.style.transform=`translateX(${dx}px) rotate(${dx*0.04}deg)`;
+    card.style.opacity=String(1-Math.min(Math.abs(dx)/(w*1.3),0.55));
+    card.classList.toggle("swipe-like", dx>28);
+    card.classList.toggle("swipe-pass", dx<-28);
+  },{passive:false});
+  function settle(e){
+    if(!card){ return; }
+    const c=card; card=null;
+    if(dir!=="h"){ return; }
+    const dx=(e.changedTouches?e.changedTouches[0].clientX:x0)-x0;
+    const thresh=Math.max(90, w*0.28);
+    if(Math.abs(dx)>thresh){
+      const right=dx>0;
+      if(right) likePost(c.dataset.key);
+      c.style.transition="transform .28s ease, opacity .28s ease";
+      c.style.transform=`translateX(${right?120:-120}vw) rotate(${right?12:-12}deg)`;
+      c.style.opacity="0";
+      setTimeout(()=>dropCard(c), 280);
+    } else {                                       // not far enough → snap back
+      c.style.transition="transform .22s ease, opacity .22s ease";
+      c.style.transform=""; c.style.opacity="";
+      c.classList.remove("swipe-like","swipe-pass");
+    }
+  }
+  list.addEventListener("touchend",settle);
+  list.addEventListener("touchcancel",settle);
+})();
 
 setView("feed");

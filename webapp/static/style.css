@@ -96,6 +96,30 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .btn.ghost{background:none;border:1px solid var(--gold-dim);color:var(--gold)}
 .empty{padding:80px 24px;text-align:center;color:var(--muted)}
 
+/* create button + composer */
+.tabs .create{background:var(--gold);color:#1a130b;border:none;border-radius:20px;font-weight:600;padding:8px 16px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none}
+.modal-bg.show{display:block}
+.composer{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:70;width:min(560px,94vw);
+  max-height:92vh;overflow:auto;background:linear-gradient(180deg,var(--bg2),var(--bg));
+  border:1px solid var(--gold-dim);border-radius:16px;box-shadow:var(--shadow);padding:24px;display:none}
+.composer.show{display:block}
+.composer h3{margin:0 0 14px;font-size:26px;color:var(--gold)}
+.composer textarea{width:100%;min-height:80px;background:var(--surf);border:1px solid var(--line);
+  border-radius:10px;color:var(--cream);font-family:inherit;font-size:15px;padding:12px;resize:vertical;outline:none}
+.composer textarea:focus{border-color:var(--gold-dim)}
+.mchoices{display:flex;gap:10px;margin:14px 0}
+.mbtn{flex:1;text-align:center;background:var(--surf);border:1px solid var(--line);color:var(--cream);
+  border-radius:10px;padding:13px;font-size:14px;cursor:pointer}
+.mbtn:hover{border-color:var(--gold-dim);color:var(--gold)}
+.recArea{margin-bottom:14px;text-align:center}
+.livecam{width:100%;max-height:340px;border-radius:10px;background:#000;margin-bottom:10px;transform:scaleX(-1)}
+.recToggle.rec{background:var(--red);color:#fff;border-color:var(--red)}
+.preview{margin-bottom:14px}
+.preview img,.preview video{width:100%;max-height:380px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#0d0a07}
+.composer .btn:disabled{opacity:.4;cursor:not-allowed}
+.post .photo video{width:100%;max-height:520px;display:block;background:#000}
+
 /* ── feed (Reddit-style vertical column) ── */
 .view{min-height:calc(100% - 67px)}
 .feedcol{max-width:680px;margin:0 auto;padding:20px 16px 80px}
@@ -113,6 +137,7 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .src{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:10px;
   border:1px solid var(--gold-dim);color:var(--gold)}
 .src.social{border-color:var(--leaf);color:var(--leaf)}
+.src.mine{border-color:var(--gold);color:var(--gold);background:rgba(201,163,90,.12)}
 .post .ctx{color:var(--cream)}
 .post .when{margin-left:auto;color:var(--gold-dim)}
 .post .who{color:var(--cream);font-weight:600}
@@ -162,3 +187,84 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .cbox .btn{margin-top:8px;width:auto;padding:9px 22px}
 .honest{font-size:11px;color:var(--gold-dim);border:1px dashed var(--gold-dim);
   border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* ── swipe affordances (shared) ── */
+.post{transition:border-color .15s ease,box-shadow .15s ease;will-change:transform}
+.post.swipe-like{border-color:var(--leaf);
+  box-shadow:0 0 0 2px var(--leaf),0 0 30px rgba(127,174,116,.4)}
+.post.swipe-pass{border-color:var(--muted);box-shadow:0 0 0 2px var(--muted)}
+.likedbadge{color:var(--leaf);border:1px solid var(--leaf);border-radius:10px;
+  padding:1px 7px;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── mobile: full-screen swipeable post deck (one card per screen) ── */
+@media (max-width:640px){
+  header{gap:12px;padding:11px 14px}
+  .brand{font-size:22px}
+  .brand small{display:none}
+  .search{display:none}
+  .tabs{flex:1;justify-content:flex-end}
+  .tabs button{padding:7px 11px;font-size:12px}
+  .feedcol{max-width:none;margin:0;padding:0}
+  #feedlist{scroll-snap-type:y proximity}
+  .post{min-height:calc(100dvh - 58px);margin:0;border-radius:0;
+    border-left:none;border-right:none;
+    scroll-snap-align:start;touch-action:pan-y;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:18px 16px 86px}
+  .post .photo img{max-height:46vh}
+  .post .photo video{max-height:46vh}
+  .post .body.clamp{-webkit-line-clamp:8}
+  .feedfilter{padding:10px 16px;margin:0}
+  .newpill{top:66px}
+}
+
+/* ───────── Flavors / Discover (cigarscanner taxonomy graph) ───────── */
+.flavwrap{max-width:1100px;margin:0 auto;padding:26px 22px 60px}
+.flavhead h2{font-size:34px;margin:0 0 4px;color:var(--gold)}
+.flavhead .sub{max-width:680px;margin:0 0 22px}
+.wheel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fam{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surf);
+  border-top:3px solid var(--fc)}
+.fam-h{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--fc);margin-bottom:9px}
+.fam-notes{display:flex;flex-wrap:wrap;gap:6px}
+.fnote{display:inline-flex;align-items:center;gap:6px;background:var(--surf2);
+  border:1px solid var(--line);color:var(--cream);padding:5px 10px;border-radius:16px;font-size:12.5px}
+.fnote:hover{border-color:var(--fc)}
+.fnote.on{background:var(--fc);color:#1a130c;border-color:var(--fc);font-weight:600}
+.fnote .fn-n{font-size:10.5px;color:var(--muted)}
+.fnote.on .fn-n{color:#1a130c}
+.flavresult{margin-top:26px}
+.flavresult .count{color:var(--gold);font-size:14px;margin:0 0 12px}
+
+/* cigar cards with hero thumbs */
+.card.cs{padding:0;overflow:hidden}
+.cs-thumb{aspect-ratio:1/1;background:#0e0a07;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cs-thumb img{width:100%;height:100%;object-fit:cover}
+.cs-thumb.noimg{font-size:34px;opacity:.5}
+.card.cs .nm{padding:10px 12px 2px}
+.card.cs .meta{padding:0 12px 12px}
+
+/* detail: hero + radar + similar */
+.cs-hero{position:relative;border-radius:12px;overflow:hidden;margin:6px 0 14px;background:#0e0a07}
+.cs-hero img{width:100%;max-height:300px;object-fit:contain;display:block}
+.cs-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font-size:12px;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));color:var(--cream)}
+.radarwrap{display:flex;justify-content:center;margin:6px 0 10px}
+.radar{width:100%;max-width:300px}
+.radar .rk{fill:none;stroke:var(--line);stroke-width:1}
+.radar .rfill{fill:rgba(201,163,90,.22);stroke:var(--gold);stroke-width:1.6}
+.radar .rl{font-size:9.5px;font-family:Inter,sans-serif}
+.simrow{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px}
+.simc{flex:0 0 96px;cursor:pointer}
+.simc img,.simc .noimg{width:96px;height:96px;object-fit:cover;border-radius:9px;
+  background:#0e0a07;display:flex;align-items:center;justify-content:center;font-size:26px}
+.simc .simnm{font-size:11px;margin-top:5px;line-height:1.25;color:var(--cream);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.simc .d{font-size:10px;color:var(--gold-dim)}
+
+/* product feed (vLLM-refined posts) */
+.post.cs{cursor:pointer}
+.post.cs .csname{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);
+  padding:10px 2px 0;line-height:1.2}
+.post.cs .photo img{max-height:420px;object-fit:cover;width:100%}
+.post.cs .foot{gap:6px}
