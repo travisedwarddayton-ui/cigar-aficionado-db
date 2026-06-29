@@ -190,6 +190,25 @@ def api_cs_browse(q: str = "", brand: str | None = None, origin: str | None = No
                       page_size=min(page_size, 60))
 
 
+@app.get("/api/cs/humidor")
+def api_cs_humidor():
+    return _cs.humidor_list()
+
+
+class CsHumidorItem(BaseModel):
+    id: int
+
+
+@app.post("/api/cs/humidor")
+def api_cs_humidor_add(item: CsHumidorItem):
+    return _cs.humidor_add(item.id)
+
+
+@app.delete("/api/cs/humidor/{pid}")
+def api_cs_humidor_del(pid: int):
+    return _cs.humidor_remove(pid)
+
+
 @app.get("/api/cs/flavorwheel")
 def api_cs_flavorwheel():
     return _cs.flavor_wheel()

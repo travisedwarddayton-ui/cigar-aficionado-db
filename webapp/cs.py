@@ -175,6 +175,49 @@ def browse(q="", brand=None, origin=None, wrapper=None, strength=None,
     return {"items": items, "total": total, "page": page}
 
 
+def humidor_list() -> dict:
+    g = _g()
+    rows = g.query(
+        "MATCH (:Humidor {user:'me'})-[h:HOLDS]->(p:Product) "
+        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "WITH p, b, s, h, collect(i.local_path) AS imgs "
+        "RETURN p.ProductId, p.Name, b.Name, s.Name, imgs, h.added "
+        "ORDER BY h.added DESC").result_set
+
+    def band(paths):
+        paths = [x for x in (paths or []) if x]
+        return _img(next((x for x in paths if "cigarlineimgopt" in x), paths[0])) if paths else None
+
+    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
+              "img": band(r[4])} for r in rows]
+    return {"items": items, "count": len(items)}
+
+
+def humidor_add(pid: int) -> dict:
+    g = _g()
+    g.query(
+        "MATCH (p:Product {ProductId:$id}) MERGE (h:Humidor {user:'me'}) "
+        "MERGE (h)-[r:HOLDS]->(p) ON CREATE SET r.added=timestamp(), r.qty=1",
+        {"id": pid})
+    return {"ok": True}
+
+
+def humidor_remove(pid: int) -> dict:
+    g = _g()
+    g.query("MATCH (:Humidor {user:'me'})-[r:HOLDS]->(:Product {ProductId:$id}) "
+            "DELETE r", {"id": pid})
+    return {"ok": True}
+
+
+def in_humidor(pid: int) -> bool:
+    g = _g()
+    r = g.query("MATCH (:Humidor {user:'me'})-[:HOLDS]->(:Product {ProductId:$id}) "
+                "RETURN count(*)", {"id": pid}).result_set
+    return bool(r and r[0][0])
+
+
 def cigar_detail(pid: int) -> dict | None:
     g = _g()
     base = g.query(
@@ -254,4 +297,7 @@ def cigar_detail(pid: int) -> dict | None:
         "RETURN cp.author, cp.text, cp.thread LIMIT 4", {"id": pid}).result_set
     d["forum"] = [{"author": x[0], "text": (x[1] or "")[:400], "thread": x[2]}
                   for x in forum]
+    d["in_humidor"] = bool(g.query(
+        "MATCH (:Humidor {user:'me'})-[:HOLDS]->(:Product {ProductId:$id}) "
+        "RETURN count(*)", {"id": pid}).result_set[0][0])
     return d

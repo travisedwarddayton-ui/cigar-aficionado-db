@@ -248,9 +248,11 @@ async function submitComment(key){
 }
 
 async function loadHumidor(){
-  const items=await api("/api/humidor");
-  $("#humcount").textContent=items.length+" in your humidor";
-  $("#humgrid").innerHTML=items.length?items.map(c=>`<div class="card" data-id="${c.ca_id}">${c.score!=null?`<div class="score">${c.score}</div>`:""}<div class="nm">${esc(c.name)}</div><div class="meta">qty ${c.qty||1}${c.note?" · "+esc(c.note):""}</div><button class="btn ghost" style="margin-top:8px" data-rm="${c.ca_id}">Remove</button></div>`).join(""):`<div class="empty">Your humidor is empty.</div>`;
+  const d=await api("/api/cs/humidor");
+  $("#humcount").textContent=(d.count||0)+" in your humidor";
+  $("#humgrid").innerHTML=d.items.length
+    ? d.items.map(c=>csCard(c,`<button class="btn ghost" style="margin:8px" data-csrm="${c.id}">Remove</button>`)).join("")
+    : `<div class="empty">Your humidor is empty. Add cigars from any detail page.</div>`;
 }
 
 /* ───────────── view switching ───────────── */
@@ -285,12 +287,12 @@ async function selectFlavor(note){
   $("#flavresult").innerHTML=`<div class="count">${d.count} cigars tasting of “${esc(note)}”</div>
     <div class="grid">${d.items.map(csCard).join("")}</div>`;
 }
-function csCard(c){
+function csCard(c, extra=""){
   const img=c.img?`<div class="cs-thumb"><img loading="lazy" src="${c.img}" alt=""></div>`
                   :`<div class="cs-thumb noimg">🚬</div>`;
   const meta=[c.brand,c.strength].filter(Boolean).map(esc).join(" · ");
   return `<div class="card cs" data-csid="${c.id}">${img}<div class="nm">${esc(c.name)}</div>
-    <div class="meta">${meta}</div></div>`;
+    <div class="meta">${meta}</div>${extra}</div>`;
 }
 
 function radarSVG(radar){
@@ -328,6 +330,7 @@ async function openCsDetail(pid){
     <div class="marca">${esc(d.brand||"—")}</div>
     <h2>${esc(d.name)}</h2>
     <div class="sub">${sub}</div>
+    <button class="btn ${d.in_humidor?'ghost':''}" data-cshum="${d.id}" data-in="${d.in_humidor?1:0}">${d.in_humidor?'✓ In humidor — remove':'＋ Add to humidor'}</button>
     ${hero}
     ${d.radar&&d.radar.length?`<div class="sectit">Flavor profile <span class="honest">community tasting notes</span></div>
       <div class="radarwrap">${radarSVG(d.radar)}</div>`:""}
@@ -372,6 +375,12 @@ document.addEventListener("click", async (e)=>{
   if(t.dataset.clear){ state.filters[t.dataset.clear]=null; renderFacets(); loadGrid(); return; }
   if(t.dataset.ctoggle){ return toggleComments(t.dataset.ctoggle); }
   if(t.dataset.flavor){ return selectFlavor(t.dataset.flavor); }
+  if(t.dataset.csrm){ await fetch("/api/cs/humidor/"+t.dataset.csrm,{method:"DELETE"}); return loadHumidor(); }
+  if(t.dataset.cshum){ const id=t.dataset.cshum, inh=t.dataset.in==="1";
+    if(inh) await fetch("/api/cs/humidor/"+id,{method:"DELETE"});
+    else await fetch("/api/cs/humidor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:+id})});
+    t.dataset.in=inh?"0":"1"; t.classList.toggle("ghost",!inh);
+    t.textContent=inh?"＋ Add to humidor":"✓ In humidor — remove"; return; }
   const csc=t.closest("[data-csid]"); if(csc) return openCsDetail(csc.dataset.csid);
   const sim=t.closest(".sim"); if(sim) return openDetail(sim.dataset.id);
   const pc=t.closest(".pchip.cigar[data-id]"); if(pc) return openDetail(pc.dataset.id);
