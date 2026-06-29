@@ -78,19 +78,31 @@ def feed(offset: int = 0, limit: int = 20) -> dict:
         "OPTIONAL MATCH (p)-[:HAS_WRAPPER]->(w:Wrapper) "
         "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
         "OPTIONAL MATCH (p)-[:TASTES_OF]->(fn:FlavorNote) "
-        "WITH sp, p, b, c, s, w, v, collect(DISTINCT fn.name)[0..4] AS flavors "
+        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(pi:Image {downloaded:true}) "
+        "WITH sp, p, b, c, s, w, v, collect(DISTINCT fn.name)[0..4] AS flavors, "
+        "  collect(DISTINCT pi.local_path) AS pimgs "
         "RETURN sp.key, sp.author, sp.text, sp.image, sp.source, sp.posted_at, "
         "  p.ProductId, p.Name, b.Name, c.Name, s.Name, w.Name, v.Name, "
         "  p.RingGauge, p.SinglePriceMin, p.AvgRating, p.RatingCount, "
-        "  p.ca_score, flavors "
+        "  p.ca_score, flavors, pimgs "
         "ORDER BY sp.posted_at DESC SKIP $off LIMIT $lim",
         {"off": offset, "lim": limit}).result_set
+
+    def best_prod_img(paths):
+        # prefer the official line-band shot, else any downloaded product image
+        paths = [p for p in (paths or []) if p]
+        if not paths:
+            return None
+        band = next((p for p in paths if "cigarlineimgopt" in p), None)
+        return _img(band or paths[0])
+
     items = [{"key": r[0], "author": r[1], "text": r[2], "image": r[3],
               "source": r[4], "posted_at": r[5],
               "id": r[6], "name": r[7], "brand": r[8], "origin": r[9],
               "strength": r[10], "wrapper": r[11], "vitola": r[12],
               "ring_gauge": r[13], "price": r[14], "rating": r[15],
-              "rating_count": r[16], "ca_score": r[17], "flavors": r[18] or []}
+              "rating_count": r[16], "ca_score": r[17], "flavors": r[18] or [],
+              "product_img": best_prod_img(r[19])}
              for r in res]
     return {"items": items, "offset": offset, "count": len(items)}
 

@@ -274,3 +274,10 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .post.cs .csrate{padding:3px 2px 0;color:var(--gold);font-size:13px;font-weight:600}
 .post.cs .csrate .ca{color:var(--leaf)}
 .post.cs .body{padding:6px 2px 0}
+
+/* feed: official product band thumbnail beside the social moment */
+.post.cs .csprod{display:flex;gap:12px;align-items:flex-start;padding-top:6px}
+.post.cs .csband{width:64px;height:64px;flex:0 0 64px;object-fit:contain;
+  background:#0e0a07;border:1px solid var(--line);border-radius:8px;padding:3px}
+.post.cs .csprodtext{flex:1;min-width:0}
+.post.cs .csprod .csname{padding-top:0}

@@ -94,9 +94,14 @@ function csPostCard(c){
     <div class="top"><span class="src social">smoked</span>
       <span class="who">${esc(c.author||'someone')}</span></div>
     ${c.image?`<div class="photo"><img loading="lazy" src="${murl}" alt=""></div>`:""}
-    <div class="csname serif">${esc(c.name)}</div>
-    <div class="csfacts">${facts}</div>
-    ${ratings?`<div class="csrate">${ratings}</div>`:""}
+    <div class="csprod">
+      ${c.product_img?`<img class="csband" loading="lazy" src="${c.product_img}" alt="">`:""}
+      <div class="csprodtext">
+        <div class="csname serif">${esc(c.name)}</div>
+        <div class="csfacts">${facts}</div>
+        ${ratings?`<div class="csrate">${ratings}</div>`:""}
+      </div>
+    </div>
     ${(c.text||"").trim()?`<div class="body">${esc(c.text)}</div>`:""}
     <div class="foot">${flav}</div>
   </div>`;
