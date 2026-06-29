@@ -4,14 +4,14 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","
 function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
 
 const FACET_DEFS = [
-  ["brand","Brand"],["origin","Country of Origin"],
-  ["wrapper_region","Wrapper Region"],["wrapper_type","Wrapper Type"],["filler_region","Filler Region"],
+  ["brand","Brand"],["origin","Origin"],["wrapper","Wrapper"],
+  ["strength","Strength"],["vitola","Vitola"],
 ];
 
 const state = {
   view:"feed",
   feed:{items:[], cursor:null, newest:null, brand:null, loading:false, done:false, stash:[]},
-  q:"", sort:"score_desc", min_score:0, filters:{}, facets:null, expanded:{},
+  q:"", sort:"rating", min_score:0, filters:{}, facets:null, expanded:{},
 };
 
 /* ───────────── FEED ───────────── */
@@ -178,9 +178,9 @@ function renderFacets(){
   }).join("");
 }
 async function loadGrid(){
-  const d=await api("/api/cigars?"+qs());
-  $("#count").textContent=d.total.toLocaleString()+" cigars";
-  $("#grid").innerHTML=d.items.length?d.items.map(card).join(""):`<div class="empty">No cigars match these filters.</div>`;
+  const d=await api("/api/cs/browse?"+qs());
+  $("#count").textContent=(d.total||0).toLocaleString()+" cigars";
+  $("#grid").innerHTML=d.items.length?d.items.map(csCard).join(""):`<div class="empty">No cigars match these filters.</div>`;
   $("#activechips").innerHTML=Object.entries(state.filters).filter(([,v])=>v).map(([k,v])=>`<span class="chip-x" data-clear="${k}">${esc(v)} ✕</span>`).join("");
 }
 function card(c){
@@ -264,7 +264,7 @@ function setView(v){
   if(v==="humidor") loadHumidor();
 }
 
-async function initBrowse(){ state.facets=await api("/api/facets"); renderFacets(); loadGrid(); }
+async function initBrowse(){ state.facets=await api("/api/cs/facets"); renderFacets(); loadGrid(); }
 
 /* ───────────── FLAVORS (cigarscanner taxonomy graph) ───────────── */
 async function loadWheel(){
@@ -297,17 +297,19 @@ function radarSVG(radar){
   // 7 flavor families on fixed axes -> spider chart
   const AX=["Sweet/Dessert","Nutty","Spice","Earth/Wood","Coffee/Roast","Floral/Citrus","Barrel"];
   const map=Object.fromEntries((radar||[]).map(r=>[r.family,r]));
-  const cx=110,cy=104,R=78,N=AX.length;
+  const cx=120,cy=108,R=74,N=AX.length;
   const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
   let rings="";
   for(const f of [0.34,0.67,1]){rings+=`<polygon class="rk" points="${AX.map((_,i)=>pt(i,R*f).join(",")).join(" ")}"/>`;}
   const spokes=AX.map((_,i)=>{const[x,y]=pt(i,R);return`<line class="rk" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;}).join("");
-  const poly=AX.map((f,i)=>{const v=map[f]?Math.max(0.06,map[f].value):0;return pt(i,R*v).join(",");}).join(" ");
-  const labels=AX.map((f,i)=>{const[x,y]=pt(i,R+15);const c=map[f]?map[f].color:"#6b5b44";
-    return`<text x="${x}" y="${y}" class="rl" fill="${map[f]?c:'#5d4f3c'}" text-anchor="${x<cx-5?'end':x>cx+5?'start':'middle'}">${f.split('/')[0]}</text>`;}).join("");
-  const dots=AX.map((f,i)=>{if(!map[f])return"";const[x,y]=pt(i,R*Math.max(0.06,map[f].value));
-    return`<circle cx="${x}" cy="${y}" r="3" fill="${map[f].color}"/>`;}).join("");
-  return `<svg viewBox="0 0 220 208" class="radar">${rings}${spokes}
+  // small floor so the shape always reads (never collapses to a spike at center)
+  const val=f=>map[f]?Math.max(0.18,map[f].value):0.08;
+  const poly=AX.map((f,i)=>pt(i,R*val(f)).join(",")).join(" ");
+  const labels=AX.map((f,i)=>{const[x,y]=pt(i,R+13);const c=map[f]?map[f].color:"#6b5b44";
+    return`<text x="${x}" y="${y}" class="rl" fill="${map[f]?c:'#6b5b44'}" text-anchor="${x<cx-6?'end':x>cx+6?'start':'middle'}">${f.split('/')[0]}</text>`;}).join("");
+  const dots=AX.map((f,i)=>{if(!map[f])return"";const[x,y]=pt(i,R*Math.max(0.18,map[f].value));
+    return`<circle cx="${x}" cy="${y}" r="3.4" fill="${map[f].color}"/>`;}).join("");
+  return `<svg viewBox="-26 0 292 214" class="radar">${rings}${spokes}
     <polygon class="rfill" points="${poly}"/>${dots}${labels}</svg>`;
 }
 
@@ -382,7 +384,6 @@ document.addEventListener("click", async (e)=>{
 
 $("#q").addEventListener("input",debounce(e=>{ state.q=e.target.value.trim(); if(state.view!=="browse")setView("browse"); loadGrid(); },300));
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; loadGrid(); });
-$("#minscore").addEventListener("input",e=>{ state.min_score=+e.target.value; $("#minscoreval").textContent=e.target.value; loadGrid(); });
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view) setView(b.dataset.view); }));
 
 // infinite scroll for the feed

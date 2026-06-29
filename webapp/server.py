@@ -175,6 +175,21 @@ def api_cs_feed(offset: int = 0, limit: int = 20):
     return _cs.feed(offset=offset, limit=min(limit, 40))
 
 
+@app.get("/api/cs/facets")
+def api_cs_facets():
+    return _cs.facets()
+
+
+@app.get("/api/cs/browse")
+def api_cs_browse(q: str = "", brand: str | None = None, origin: str | None = None,
+                  wrapper: str | None = None, strength: str | None = None,
+                  vitola: str | None = None, sort: str = "rating",
+                  page: int = 1, page_size: int = 24):
+    return _cs.browse(q=q, brand=brand, origin=origin, wrapper=wrapper,
+                      strength=strength, vitola=vitola, sort=sort, page=page,
+                      page_size=min(page_size, 60))
+
+
 @app.get("/api/cs/flavorwheel")
 def api_cs_flavorwheel():
     return _cs.flavor_wheel()

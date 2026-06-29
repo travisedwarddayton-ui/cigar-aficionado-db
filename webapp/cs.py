@@ -116,6 +116,65 @@ def feed(offset: int = 0, limit: int = 20) -> dict:
     return {"items": items, "offset": offset, "count": len(items)}
 
 
+_FACETS = [("brand", "MADE_BY", "Brand"), ("origin", "FROM_ORIGIN", "Country"),
+           ("wrapper", "HAS_WRAPPER", "Wrapper"), ("strength", "HAS_STRENGTH", "Strength"),
+           ("vitola", "HAS_SHAPE", "Vitola")]
+
+
+def facets(top: int = 30) -> dict:
+    g = _g()
+    out = {}
+    for key, rel, lbl in _FACETS:
+        rows = g.query(
+            f"MATCH (p:Product)-[:{rel}]->(x:{lbl}) "
+            f"RETURN x.Name AS name, count(p) AS n ORDER BY n DESC LIMIT {top}"
+        ).result_set
+        out[key] = [{"name": r[0], "n": r[1]} for r in rows if r[0]]
+    return out
+
+
+def browse(q="", brand=None, origin=None, wrapper=None, strength=None,
+           vitola=None, sort="rating", page=1, page_size=24) -> dict:
+    g = _g()
+    params = {}
+    parts = ["(p:Product)"]
+    for key, val, rel, lbl in [("brand", brand, "MADE_BY", "Brand"),
+                               ("origin", origin, "FROM_ORIGIN", "Country"),
+                               ("wrapper", wrapper, "HAS_WRAPPER", "Wrapper"),
+                               ("strength", strength, "HAS_STRENGTH", "Strength"),
+                               ("vitola", vitola, "HAS_SHAPE", "Vitola")]:
+        if val:
+            parts.append(f"(p)-[:{rel}]->(:{lbl} {{Name:${key}}})")
+            params[key] = val
+    match = "MATCH " + ", ".join(parts)
+    if q:
+        match += " WHERE toLower(p.Name) CONTAINS toLower($q)"
+        params["q"] = q
+    total = g.query(match + " RETURN count(p)", params).result_set[0][0]
+    order = {"rating": "p.AvgRating DESC", "price_asc": "p.SinglePriceMin ASC",
+             "price_desc": "p.SinglePriceMin DESC", "name": "p.Name ASC",
+             "ca": "p.ca_score DESC"}.get(sort, "p.AvgRating DESC")
+    params["sk"] = (page - 1) * page_size
+    params["lm"] = page_size
+    rows = g.query(
+        match + " WITH p ORDER BY " + order + " SKIP $sk LIMIT $lm "
+        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
+        "WITH p, b, s, collect(i.local_path) AS imgs "
+        "RETURN p.ProductId, p.Name, b.Name, s.Name, imgs, p.AvgRating, "
+        "p.SinglePriceMin, p.ca_score", params).result_set
+
+    def band(paths):
+        paths = [x for x in (paths or []) if x]
+        return _img(next((x for x in paths if "cigarlineimgopt" in x), paths[0])) if paths else None
+
+    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
+              "img": band(r[4]), "rating": r[5], "price": r[6], "ca_score": r[7]}
+             for r in rows]
+    return {"items": items, "total": total, "page": page}
+
+
 def cigar_detail(pid: int) -> dict | None:
     g = _g()
     base = g.query(

@@ -252,7 +252,7 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .radarwrap{display:flex;justify-content:center;margin:6px 0 10px}
 .radar{width:100%;max-width:300px}
 .radar .rk{fill:none;stroke:var(--line);stroke-width:1}
-.radar .rfill{fill:rgba(201,163,90,.22);stroke:var(--gold);stroke-width:1.6}
+.radar .rfill{fill:rgba(201,163,90,.30);stroke:var(--gold);stroke-width:2}
 .radar .rl{font-size:9.5px;font-family:Inter,sans-serif}
 .simrow{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px}
 .simc{flex:0 0 96px;cursor:pointer}

@@ -56,14 +56,12 @@
     <section style="position:relative">
       <div class="controls" id="controls">
         <select id="sort">
-          <option value="score_desc">Top rated</option>
-          <option value="score_asc">Lowest rated</option>
+          <option value="rating">Top rated</option>
+          <option value="ca">Top CA score</option>
           <option value="name">Name A–Z</option>
           <option value="price_asc">Price ↑</option>
           <option value="price_desc">Price ↓</option>
-          <option value="year_desc">Newest</option>
         </select>
-        <label class="slider">Min score <input type="range" id="minscore" min="0" max="100" value="0" style="vertical-align:middle"> <span id="minscoreval">0</span></label>
         <span class="count" id="count"></span>
       </div>
       <div class="chips-active" id="activechips"></div>
