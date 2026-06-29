@@ -79,15 +79,25 @@ function postCard(p, fresh){
 // Visual product feed — only cigars with an image + a vLLM-refined caption,
 // straight from the cigarscanner master catalog.
 function csPostCard(c){
+  const murl = (c.source==='user'?'/uploads/':'/media/')+encodeURIComponent(c.image||"");
   const flav=(c.flavors||[]).map(x=>`<span class="pchip">${esc(x)}</span>`).join("");
-  const meta=[c.brand,c.origin,c.strength].filter(Boolean).map(esc).join(" · ");
+  // RICH technical facts pulled from the taxonomy (not a caption)
+  const facts=[c.brand,c.origin,c.strength,c.wrapper,c.vitola,
+               c.ring_gauge?c.ring_gauge+" RG":null].filter(Boolean)
+              .map(esc).join(" · ");
+  const ratings=[
+    (c.rating&&c.rating>0)?`★ ${esc(c.rating)}${c.rating_count?` (${esc(c.rating_count)})`:""}`:"",
+    c.ca_score?`<span class="ca">CA ${esc(c.ca_score)}</span>`:"",
+    c.price!=null?`$${esc(c.price)}`:"",
+  ].filter(Boolean).join("  ·  ");
   return `<div class="post cs" data-csid="${c.id}" data-key="cs:${c.id}">
-    <div class="top"><span class="src social">product</span>
-      <span class="who">${esc(c.brand||'')}</span>
-      ${c.rating?`<span class="when">★ ${esc(c.rating)}</span>`:""}</div>
-    ${c.img?`<div class="photo"><img loading="lazy" src="${c.img}" alt=""></div>`:""}
+    <div class="top"><span class="src social">smoked</span>
+      <span class="who">${esc(c.author||'someone')}</span></div>
+    ${c.image?`<div class="photo"><img loading="lazy" src="${murl}" alt=""></div>`:""}
     <div class="csname serif">${esc(c.name)}</div>
-    ${c.caption?`<div class="aisum"><span class="ai-tag">✨ vLLM</span> ${esc(c.caption)}</div>`:""}
+    <div class="csfacts">${facts}</div>
+    ${ratings?`<div class="csrate">${ratings}</div>`:""}
+    ${(c.text||"").trim()?`<div class="body">${esc(c.text)}</div>`:""}
     <div class="foot">${flav}</div>
   </div>`;
 }

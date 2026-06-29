@@ -268,3 +268,9 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
   padding:10px 2px 0;line-height:1.2}
 .post.cs .photo img{max-height:420px;object-fit:cover;width:100%}
 .post.cs .foot{gap:6px}
+
+/* fused social+product post: rich taxonomy facts */
+.post.cs .csfacts{padding:4px 2px 0;color:var(--region);font-size:13px;letter-spacing:.2px}
+.post.cs .csrate{padding:3px 2px 0;color:var(--gold);font-size:13px;font-weight:600}
+.post.cs .csrate .ca{color:var(--leaf)}
+.post.cs .body{padding:6px 2px 0}

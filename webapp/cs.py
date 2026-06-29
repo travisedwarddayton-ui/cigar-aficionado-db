@@ -65,31 +65,32 @@ def cigars_for_flavor(note: str, limit: int = 30) -> dict:
 
 
 def feed(offset: int = 0, limit: int = 20) -> dict:
-    """Visual product feed: only cigars that have a downloaded image AND a
-    vLLM-refined caption (the 'refined product post'). Grows as the vision pass
-    captions more images."""
+    """Fused social feed: each post is a community photo (cigarscanner-social)
+    JOINED to the master Product it's about, surfaced with RICH taxonomy facts
+    (brand, origin, strength, wrapper, vitola, ratings, flavor) — not a caption.
+    """
     g = _g()
     res = g.query(
-        "MATCH (p:Product)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "WHERE i.caption IS NOT NULL AND i.caption <> '' "
+        "MATCH (sp:SocialPost)-[:ABOUT]->(p:Product) "
         "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
         "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
-        "OPTIONAL MATCH (p)-[t:TASTES_OF]->(fn:FlavorNote) "
-        "WITH p, b, s, c, "
-        "  head(collect({path:i.local_path, cap:i.caption, kind:i.kind, "
-        "    rank:CASE i.kind WHEN 'single' THEN 0 WHEN 'product_photo' THEN 1 "
-        "    WHEN 'line_band' THEN 2 ELSE 3 END})) AS img0, "
-        "  collect(DISTINCT fn.name)[0..3] AS flavors "
-        "RETURN p.ProductId AS id, p.Name AS name, b.Name AS brand, "
-        "  s.Name AS strength, c.Name AS origin, img0.path AS img, "
-        "  img0.cap AS caption, flavors AS flavors, p.AvgRating AS rating, "
-        "  p.RatingCount AS rc "
-        "ORDER BY p.RatingCount DESC, p.ProductId SKIP $off LIMIT $lim",
+        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
+        "OPTIONAL MATCH (p)-[:HAS_WRAPPER]->(w:Wrapper) "
+        "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
+        "OPTIONAL MATCH (p)-[:TASTES_OF]->(fn:FlavorNote) "
+        "WITH sp, p, b, c, s, w, v, collect(DISTINCT fn.name)[0..4] AS flavors "
+        "RETURN sp.key, sp.author, sp.text, sp.image, sp.source, sp.posted_at, "
+        "  p.ProductId, p.Name, b.Name, c.Name, s.Name, w.Name, v.Name, "
+        "  p.RingGauge, p.SinglePriceMin, p.AvgRating, p.RatingCount, "
+        "  p.ca_score, flavors "
+        "ORDER BY sp.posted_at DESC SKIP $off LIMIT $lim",
         {"off": offset, "lim": limit}).result_set
-    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
-              "origin": r[4], "img": _img(r[5]), "caption": r[6],
-              "flavors": r[7] or [], "rating": r[8], "rating_count": r[9]}
+    items = [{"key": r[0], "author": r[1], "text": r[2], "image": r[3],
+              "source": r[4], "posted_at": r[5],
+              "id": r[6], "name": r[7], "brand": r[8], "origin": r[9],
+              "strength": r[10], "wrapper": r[11], "vitola": r[12],
+              "ring_gauge": r[13], "price": r[14], "rating": r[15],
+              "rating_count": r[16], "ca_score": r[17], "flavors": r[18] or []}
              for r in res]
     return {"items": items, "offset": offset, "count": len(items)}
 
