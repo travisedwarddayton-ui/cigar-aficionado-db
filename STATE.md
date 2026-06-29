@@ -2,6 +2,26 @@
 
 Resumable state. Chat is scratch; this + DESIGN.md are truth.
 
+## Phase: P10 CREATE-POST (upload + record) (2026-06-29 ~00:00) — live
+
+User-generated posts with image/video upload and in-browser recording.
+
+- **Backend** (`webapp/server.py`): `POST /api/post` (multipart caption + image/video file).
+  Saves to `uploads/` (served at `/uploads`), ffmpeg poster frame for video, creates
+  `(:Post {source:'user', media_type, image|video, poster, ingested_at, vlm_done:false})`,
+  embeds the caption via the model-server (`run_web.sh` now exports CA_EMBED_CLIENT=1).
+  `python-multipart` installed. `queries.create_user_post()`.
+- **Composer UI** (`static/`): ＋Post button → modal: caption + **Upload photo/video** OR
+  **Record** (getUserMedia + MediaRecorder → webm, "hit record/stop/post"). Works over the
+  HTTPS tunnel/localhost (camera needs secure context). Feed renders `<video controls>` for
+  video posts, source-aware media URLs (`/uploads/` for user, `/media/` for social). User
+  posts badged "you" (gold).
+- **Vision enrichment of user posts:** `vision_etl.MEDIA_DIRS` resolves path by source, so
+  uploaded photos (and video poster frames) get the same VLM→RAG→AI-profile treatment.
+- **NOTE:** cleaned up 114 future-dated `ingested_at` values left by screenshot-surfacing during
+  dev — feed now orders by real ingestion time. Video VLM = poster-frame only (full video
+  understanding = TODO). Auth still single-user ("me"); public tunnel is unauthenticated.
+
 ## Phase: P9 VISION (VLM → RAG → AI SUMMARY) + SWAPPING GPU SERVER (2026-06-28 ~22:50) — live
 
 Post photos read by a VLM, the cigar RAG'd against the CA DB, an AI summary on each post.

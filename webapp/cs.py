@@ -1,22 +1,24 @@
-"""Read queries over the cigarscanner FalkorDB graph (the connected taxonomy
-graph built in /mnt/projects/dev/cigarscanner-db).
+"""Read queries for the cigar app, served from the UNIFIED layer:
+  - facts  : MongoDB `cigar_master.cigars` (one doc per unique cigar / blend)
+  - vectors: FalkorDB `cigar` graph (4096-d Qwen embeddings, vector index)
 
-Powers the "Flavors" discover tab: flavor wheel -> cigars (hero images) ->
-detail with a flavor radar, controlled-taxonomy chips and a live Qwen-4096
-"similar cigars" rail. Read-only; separate graph from cigar_knowledge.
+Replaces the old per-SKU `cigarscanner` FalkorDB graph. The frontend addresses cigars by a
+numeric id; we expose each catalog blend's representative variant `sku` (a real ProductId
+retained in the Mongo doc) so the existing UI keeps working unchanged. Personal state
+(humidor) lives in Mongo so it survives graph rebuilds.
 """
 from __future__ import annotations
 
 import os
 
 from falkordb import FalkorDB
+from pymongo import MongoClient
 
-CS_HOST = os.environ.get("CS_FALKOR_HOST", "127.0.0.1")
-CS_PORT = int(os.environ.get("CS_FALKOR_PORT", "6385"))
-CS_GRAPH = os.environ.get("CS_FALKOR_GRAPH", "cigarscanner")
-IMG_BASE = "/csimg/"  # mounted to cigarscanner-db/data/images
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://127.0.0.1:27017")
+GRAPH_HOST = os.environ.get("CIGAR_GRAPH_HOST", "127.0.0.1")
+GRAPH_PORT = int(os.environ.get("CIGAR_GRAPH_PORT", "6379"))
+GRAPH_NAME = os.environ.get("CIGAR_GRAPH_NAME", "cigar")
 
-# family -> accent colour (shared by wheel + radar)
 FAMILY_COLOR = {
     "Sweet/Dessert": "#d98a8a", "Nutty": "#c79a5c", "Spice": "#cf6f4a",
     "Earth/Wood": "#9a8053", "Coffee/Roast": "#7a5638",
@@ -24,280 +26,299 @@ FAMILY_COLOR = {
 }
 
 
-def _g():
-    return FalkorDB(host=CS_HOST, port=CS_PORT).select_graph(CS_GRAPH)
+def _db():
+    return MongoClient(MONGO_URI, serverSelectionTimeoutMS=8000).cigar_master
 
 
-def _img(path):
-    return (IMG_BASE + path) if path else None
+def _cigars():
+    return _db().cigars
 
 
+def _graph():
+    return FalkorDB(host=GRAPH_HOST, port=GRAPH_PORT).select_graph(GRAPH_NAME)
+
+
+# ---- a catalog blend is addressed by its representative variant sku (a real ProductId) ----
+def _rep_sku(doc) -> int | None:
+    for v in doc.get("variants") or []:
+        if v.get("ca_id") is not None and v.get("sku") is not None:
+            return v["sku"]
+    for v in doc.get("variants") or []:
+        if v.get("sku") is not None:
+            return v["sku"]
+    return None
+
+
+def _doc_by_sku(sku: int):
+    return _cigars().find_one({"variants.sku": sku})
+
+
+def _img_rank(u: str) -> int:
+    """Lower = better primary. Real product photos first; the band/hero ("wrapper") shot LAST
+    so it never leads a card."""
+    u = u or ""
+    if "prodimgonowm" in u:        # cleanest: no watermark
+        return 0
+    if "/prodimgo/" in u:          # single-stick photo
+        return 1
+    if "/prodimgl/" in u:          # large pack/box shot
+        return 2
+    if "cigarlineimgoptsm" in u:   # small band/hero
+        return 9
+    if "cigarlineimgopt" in u:     # band/hero ("wrapper")
+        return 8
+    return 5
+
+
+def _ordered_images(images) -> list:
+    """De-duped image dicts ordered product-first, band last."""
+    seen, items = set(), []
+    for im in (images or []):
+        u = im.get("url")
+        if u and u not in seen:
+            seen.add(u)
+            items.append(im)
+    return sorted(items, key=lambda im: _img_rank(im.get("url") or ""))
+
+
+def _gallery_urls(images) -> list:
+    return [im["url"] for im in _ordered_images(images)]
+
+
+def _primary_img(images):
+    o = _ordered_images(images)
+    return o[0]["url"] if o else None
+
+
+def _card(doc) -> dict:
+    ca = (doc.get("ratings") or {}).get("ca") or []
+    scores = [c.get("score") for c in ca if isinstance(c.get("score"), (int, float))]
+    users = (doc.get("ratings") or {}).get("users") or {}
+    return {
+        "id": _rep_sku(doc), "name": doc.get("name"), "brand": doc.get("brand"),
+        "strength": doc.get("strength"), "img": _primary_img(doc.get("images")),
+        "rating": users.get("avg"),
+        "price": next((v.get("price_single") for v in (doc.get("variants") or [])
+                       if v.get("price_single") is not None), None),
+        "ca_score": max(scores) if scores else None,
+    }
+
+
+# ---------------------------------------------------------------- flavors
 def flavor_wheel() -> dict:
-    g = _g()
-    res = g.query(
-        "MATCH (fn:FlavorNote)-[:IN_FAMILY]->(f:FlavorFamily) "
-        "OPTIONAL MATCH (:Product)-[:TASTES_OF]->(fn) "
-        "RETURN f.name AS fam, fn.name AS note, count(*) AS n "
-        "ORDER BY fam, n DESC").result_set
     fams: dict[str, dict] = {}
-    for fam, note, n in res:
+    pipe = [
+        {"$match": {"taste_profile.notes.0": {"$exists": True}}},
+        {"$unwind": "$taste_profile.notes"},
+        {"$group": {"_id": {"fam": "$taste_profile.notes.family",
+                            "note": "$taste_profile.notes.note"}, "n": {"$sum": 1}}},
+        {"$sort": {"n": -1}},
+    ]
+    for r in _cigars().aggregate(pipe):
+        fam, note = r["_id"].get("fam"), r["_id"].get("note")
+        if not fam or not note:
+            continue
         fams.setdefault(fam, {"family": fam, "color": FAMILY_COLOR.get(fam, "#c9a35a"),
                               "notes": []})
-        fams[fam]["notes"].append({"name": note, "n": n})
+        fams[fam]["notes"].append({"name": note, "n": r["n"]})
     return {"families": list(fams.values())}
 
 
 def cigars_for_flavor(note: str, limit: int = 30) -> dict:
-    g = _g()
-    res = g.query(
-        "MATCH (p:Product)-[r:TASTES_OF]->(:FlavorNote {name:$n}) "
-        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
-        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "WITH p, b, s, r, collect(i.local_path) AS imgs "
-        "RETURN p.ProductId AS id, p.Name AS name, b.Name AS brand, "
-        "s.Name AS strength, imgs[0] AS img, r.weight AS weight "
-        "ORDER BY weight DESC, p.RatingCount DESC LIMIT $lim",
-        {"n": note, "lim": limit}).result_set
-    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
-              "img": _img(r[4]), "weight": r[5]} for r in res]
+    cur = _cigars().find({"taste_profile.notes.note": note}).limit(limit)
+    items = []
+    for d in cur:
+        w = next((n.get("weight") for n in d["taste_profile"]["notes"]
+                  if n.get("note") == note), None)
+        items.append({"id": _rep_sku(d), "name": d.get("name"), "brand": d.get("brand"),
+                      "strength": d.get("strength"),
+                      "img": _primary_img(d.get("images")), "weight": w})
+    items = [i for i in items if i["id"] is not None]
+    items.sort(key=lambda x: -(x["weight"] or 0))
     return {"note": note, "count": len(items), "items": items}
 
 
-def feed(offset: int = 0, limit: int = 20) -> dict:
-    """Fused social feed: each post is a community photo (cigarscanner-social)
-    JOINED to the master Product it's about, surfaced with RICH taxonomy facts
-    (brand, origin, strength, wrapper, vitola, ratings, flavor) — not a caption.
-    """
-    g = _g()
-    res = g.query(
-        # ONE card per product: pick the most-recent post, count the rest.
-        "MATCH (sp:SocialPost)-[:ABOUT]->(p:Product) "
-        "WITH p, sp ORDER BY sp.posted_at DESC "
-        "WITH p, collect(sp.key) AS ks, collect(sp.author) AS au, "
-        "  collect(sp.text) AS tx, collect(sp.image) AS im, "
-        "  collect(sp.source) AS sr, collect(sp.posted_at) AS dt, count(sp) AS np "
-        "WITH p, au[0] AS author, tx[0] AS text, im[0] AS image, sr[0] AS source, "
-        "  dt[0] AS posted, np AS nposts "
-        "ORDER BY posted DESC SKIP $off LIMIT $lim "
-        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
-        "OPTIONAL MATCH (p)-[:HAS_WRAPPER]->(w:Wrapper) "
-        "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
-        "OPTIONAL MATCH (p)-[:TASTES_OF]->(fn:FlavorNote) "
-        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(pi:Image {downloaded:true}) "
-        "WITH p, author, text, image, source, posted, nposts, b, c, s, w, v, "
-        "  collect(DISTINCT fn.name)[0..4] AS flavors, "
-        "  collect(DISTINCT pi.local_path) AS pimgs "
-        "RETURN p.ProductId AS _k, author, text, image, source, posted, "
-        "  p.ProductId, p.Name, b.Name, c.Name, s.Name, w.Name, v.Name, "
-        "  p.RingGauge, p.SinglePriceMin, p.AvgRating, p.RatingCount, "
-        "  p.ca_score, flavors, pimgs, nposts "
-        "ORDER BY posted DESC",
-        {"off": offset, "lim": limit}).result_set
-
-    def best_prod_img(paths):
-        # prefer the official line-band shot, else any downloaded product image
-        paths = [p for p in (paths or []) if p]
-        if not paths:
-            return None
-        band = next((p for p in paths if "cigarlineimgopt" in p), None)
-        return _img(band or paths[0])
-
-    items = [{"key": r[0], "author": r[1], "text": r[2], "image": r[3],
-              "source": r[4], "posted_at": r[5],
-              "id": r[6], "name": r[7], "brand": r[8], "origin": r[9],
-              "strength": r[10], "wrapper": r[11], "vitola": r[12],
-              "ring_gauge": r[13], "price": r[14], "rating": r[15],
-              "rating_count": r[16], "ca_score": r[17], "flavors": r[18] or [],
-              "product_img": best_prod_img(r[19]), "nposts": r[20]}
-             for r in res]
-    return {"items": items, "offset": offset, "count": len(items)}
-
-
-_FACETS = [("brand", "MADE_BY", "Brand"), ("origin", "FROM_ORIGIN", "Country"),
-           ("wrapper", "HAS_WRAPPER", "Wrapper"), ("strength", "HAS_STRENGTH", "Strength"),
-           ("vitola", "HAS_SHAPE", "Vitola")]
+# ---------------------------------------------------------------- facets
+_FACETS = [("brand", "$brand"), ("origin", "$origin"), ("wrapper", "$wrapper"),
+           ("strength", "$strength")]
 
 
 def facets(top: int = 30) -> dict:
-    g = _g()
+    c = _cigars()
     out = {}
-    for key, rel, lbl in _FACETS:
-        rows = g.query(
-            f"MATCH (p:Product)-[:{rel}]->(x:{lbl}) "
-            f"RETURN x.Name AS name, count(p) AS n ORDER BY n DESC LIMIT {top}"
-        ).result_set
-        out[key] = [{"name": r[0], "n": r[1]} for r in rows if r[0]]
+    for key, field in _FACETS:
+        rows = c.aggregate([{"$match": {"kind": "catalog", field[1:]: {"$ne": None}}},
+                            {"$group": {"_id": field, "n": {"$sum": 1}}},
+                            {"$sort": {"n": -1}}, {"$limit": top}])
+        out[key] = [{"name": r["_id"], "n": r["n"]} for r in rows if r["_id"]]
+    rows = c.aggregate([{"$match": {"kind": "catalog"}}, {"$unwind": "$variants"},
+                        {"$match": {"variants.vitola": {"$ne": None}}},
+                        {"$group": {"_id": "$variants.vitola", "n": {"$sum": 1}}},
+                        {"$sort": {"n": -1}}, {"$limit": top}])
+    out["vitola"] = [{"name": r["_id"], "n": r["n"]} for r in rows if r["_id"]]
     return out
 
 
+# ---------------------------------------------------------------- browse
 def browse(q="", brand=None, origin=None, wrapper=None, strength=None,
            vitola=None, sort="rating", page=1, page_size=24) -> dict:
-    g = _g()
-    params = {}
-    parts = ["(p:Product)"]
-    for key, val, rel, lbl in [("brand", brand, "MADE_BY", "Brand"),
-                               ("origin", origin, "FROM_ORIGIN", "Country"),
-                               ("wrapper", wrapper, "HAS_WRAPPER", "Wrapper"),
-                               ("strength", strength, "HAS_STRENGTH", "Strength"),
-                               ("vitola", vitola, "HAS_SHAPE", "Vitola")]:
-        if val:
-            parts.append(f"(p)-[:{rel}]->(:{lbl} {{Name:${key}}})")
-            params[key] = val
-    match = "MATCH " + ", ".join(parts)
+    flt = {"kind": "catalog"}
     if q:
-        match += " WHERE toLower(p.Name) CONTAINS toLower($q)"
-        params["q"] = q
-    total = g.query(match + " RETURN count(p)", params).result_set[0][0]
-    order = {"rating": "p.AvgRating DESC", "price_asc": "p.SinglePriceMin ASC",
-             "price_desc": "p.SinglePriceMin DESC", "name": "p.Name ASC",
-             "ca": "p.ca_score DESC"}.get(sort, "p.AvgRating DESC")
-    params["sk"] = (page - 1) * page_size
-    params["lm"] = page_size
-    rows = g.query(
-        match + " WITH p ORDER BY " + order + " SKIP $sk LIMIT $lm "
-        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
-        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "WITH p, b, s, collect(i.local_path) AS imgs "
-        "RETURN p.ProductId, p.Name, b.Name, s.Name, imgs, p.AvgRating, "
-        "p.SinglePriceMin, p.ca_score", params).result_set
-
-    def band(paths):
-        paths = [x for x in (paths or []) if x]
-        return _img(next((x for x in paths if "cigarlineimgopt" in x), paths[0])) if paths else None
-
-    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
-              "img": band(r[4]), "rating": r[5], "price": r[6], "ca_score": r[7]}
-             for r in rows]
+        flt["name"] = {"$regex": q, "$options": "i"}
+    if brand:
+        flt["brand"] = brand
+    if origin:
+        flt["origin"] = origin
+    if wrapper:
+        flt["wrapper"] = wrapper
+    if strength:
+        flt["strength"] = strength
+    if vitola:
+        flt["variants.vitola"] = vitola
+    c = _cigars()
+    total = c.count_documents(flt)
+    sort_key = {"rating": [("ratings.users.avg", -1)],
+                "price_asc": [("variants.0.price_single", 1)],
+                "price_desc": [("variants.0.price_single", -1)],
+                "name": [("name", 1)],
+                "ca": [("ratings.users.avg", -1)]}.get(sort, [("ratings.users.avg", -1)])
+    cur = c.find(flt).sort(sort_key).skip((max(page, 1) - 1) * page_size).limit(page_size)
+    items = [_card(d) for d in cur]
+    items = [i for i in items if i["id"] is not None]
     return {"items": items, "total": total, "page": page}
 
 
+# ---------------------------------------------------------------- feed
+def feed(offset: int = 0, limit: int = 20) -> dict:
+    """One card per catalog cigar that has community posts, newest post first."""
+    pipe = [
+        {"$match": {"kind": "catalog", "social_posts.0": {"$exists": True}}},
+        {"$addFields": {"_latest": {"$max": "$social_posts.posted_at"}}},
+        {"$sort": {"_latest": -1}}, {"$skip": offset}, {"$limit": limit},
+    ]
+    items = []
+    for d in _cigars().aggregate(pipe):
+        posts = sorted(d.get("social_posts", []), key=lambda p: p.get("posted_at") or "",
+                       reverse=True)
+        sp = posts[0] if posts else {}
+        ca = (d.get("ratings") or {}).get("ca") or []
+        scores = [c.get("score") for c in ca if isinstance(c.get("score"), (int, float))]
+        users = (d.get("ratings") or {}).get("users") or {}
+        v0 = (d.get("variants") or [{}])[0]
+        items.append({
+            "key": sp.get("key"), "author": sp.get("author"), "text": sp.get("text"),
+            "image": sp.get("image"), "source": sp.get("source"),
+            "posted_at": sp.get("posted_at"),
+            "id": _rep_sku(d), "name": d.get("name"), "brand": d.get("brand"),
+            "origin": d.get("origin"), "strength": d.get("strength"),
+            "wrapper": d.get("wrapper"), "vitola": v0.get("vitola"),
+            "ring_gauge": v0.get("ring_gauge"), "price": v0.get("price_single"),
+            "rating": users.get("avg"), "rating_count": users.get("count"),
+            "ca_score": max(scores) if scores else None,
+            "flavors": [n["note"] for n in d.get("taste_profile", {}).get("notes", [])[:4]],
+            "product_img": _primary_img(d.get("images")),
+            "images": _gallery_urls(d.get("images")),  # ALL pics, product-first, band last
+            "nposts": len(posts),
+        })
+    return {"items": [i for i in items if i["id"] is not None], "offset": offset,
+            "count": len(items)}
+
+
+# ---------------------------------------------------------------- humidor (Mongo state)
+def _humidor():
+    return _db().humidor
+
+
 def humidor_list() -> dict:
-    g = _g()
-    rows = g.query(
-        "MATCH (:Humidor {user:'me'})-[h:HOLDS]->(p:Product) "
-        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
-        "OPTIONAL MATCH (p)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "WITH p, b, s, h, collect(i.local_path) AS imgs "
-        "RETURN p.ProductId, p.Name, b.Name, s.Name, imgs, h.added "
-        "ORDER BY h.added DESC").result_set
-
-    def band(paths):
-        paths = [x for x in (paths or []) if x]
-        return _img(next((x for x in paths if "cigarlineimgopt" in x), paths[0])) if paths else None
-
-    items = [{"id": r[0], "name": r[1], "brand": r[2], "strength": r[3],
-              "img": band(r[4])} for r in rows]
+    items = []
+    for h in _humidor().find({"user": "me"}):
+        d = _doc_by_sku(h["sku"])
+        if d:
+            items.append({"id": h["sku"], "name": d.get("name"), "brand": d.get("brand"),
+                          "strength": d.get("strength"), "img": _primary_img(d.get("images"))})
     return {"items": items, "count": len(items)}
 
 
 def humidor_add(pid: int) -> dict:
-    g = _g()
-    g.query(
-        "MATCH (p:Product {ProductId:$id}) MERGE (h:Humidor {user:'me'}) "
-        "MERGE (h)-[r:HOLDS]->(p) ON CREATE SET r.added=timestamp(), r.qty=1",
-        {"id": pid})
+    _humidor().update_one({"user": "me", "sku": pid}, {"$set": {"user": "me", "sku": pid}},
+                          upsert=True)
     return {"ok": True}
 
 
 def humidor_remove(pid: int) -> dict:
-    g = _g()
-    g.query("MATCH (:Humidor {user:'me'})-[r:HOLDS]->(:Product {ProductId:$id}) "
-            "DELETE r", {"id": pid})
+    _humidor().delete_one({"user": "me", "sku": pid})
     return {"ok": True}
 
 
 def in_humidor(pid: int) -> bool:
-    g = _g()
-    r = g.query("MATCH (:Humidor {user:'me'})-[:HOLDS]->(:Product {ProductId:$id}) "
-                "RETURN count(*)", {"id": pid}).result_set
-    return bool(r and r[0][0])
+    return _humidor().count_documents({"user": "me", "sku": pid}) > 0
 
 
+# ---------------------------------------------------------------- detail
 def cigar_detail(pid: int) -> dict | None:
-    g = _g()
-    base = g.query(
-        "MATCH (p:Product {ProductId:$id}) "
-        "OPTIONAL MATCH (p)-[:IN_LINE]->(l:Line) "
-        "OPTIONAL MATCH (p)-[:MADE_BY]->(b:Brand) "
-        "OPTIONAL MATCH (p)-[:FROM_ORIGIN]->(c:Country) "
-        "OPTIONAL MATCH (p)-[:HAS_WRAPPER]->(w:Wrapper) "
-        "OPTIONAL MATCH (p)-[:HAS_SHADE]->(sh:WrapperColor) "
-        "OPTIONAL MATCH (p)-[:HAS_STRENGTH]->(s:Strength) "
-        "OPTIONAL MATCH (p)-[:HAS_SHAPE]->(v:Vitola) "
-        "RETURN p.Name, p.Description, b.Name, l.Name, c.Name, w.Name, sh.Name, "
-        "sh.rank, s.Name, s.rank, v.Name, p.RingGauge, p.SinglePriceMin, "
-        "p.AvgRating, p.RatingCount, p.CARating",
-        {"id": pid}).result_set
-    if not base:
+    d = _doc_by_sku(pid)
+    if not d:
         return None
-    r = base[0]
-    d = {"id": pid, "name": r[0], "description": r[1], "brand": r[2], "line": r[3],
-         "origin": r[4], "wrapper": r[5], "shade": r[6], "shade_rank": r[7],
-         "strength": r[8], "strength_rank": r[9], "vitola": r[10],
-         "ring_gauge": r[11], "price": r[12], "rating": r[13],
-         "rating_count": r[14], "ca_rating": r[15]}
-    # flavor profile (weighted) grouped by family -> for the radar
-    fl = g.query(
-        "MATCH (p:Product {ProductId:$id})-[t:TASTES_OF]->(fn:FlavorNote)"
-        "-[:IN_FAMILY]->(f:FlavorFamily) "
-        "RETURN fn.name AS note, f.name AS fam, t.weight AS w ORDER BY w DESC",
-        {"id": pid}).result_set
-    d["flavors"] = [{"note": x[0], "family": x[1], "weight": x[2]} for x in fl]
-    # radar: max weight per family
-    radar: dict[str, float] = {}
-    for x in fl:
-        radar[x[1]] = max(radar.get(x[1], 0), x[2] or 0)
-    d["radar"] = [{"family": f, "value": v, "color": FAMILY_COLOR.get(f, "#c9a35a")}
-                  for f, v in radar.items()]
-    # images
-    imgs = g.query(
-        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "RETURN i.local_path, i.kind, i.caption "
-        "ORDER BY CASE i.kind WHEN 'line_band' THEN 0 WHEN 'single' THEN 1 ELSE 2 END",
-        {"id": pid}).result_set
-    d["images"] = [{"url": _img(x[0]), "kind": x[1], "caption": x[2]} for x in imgs]
-    # live Qwen-4096 nearest neighbours (uses stored embeddings; no GPU needed)
-    sim = g.query(
-        "MATCH (p:Product {ProductId:$id}) WHERE p.embedding IS NOT NULL "
-        "CALL db.idx.vector.queryNodes('Product','embedding',9,p.embedding) "
-        "YIELD node, score WHERE node.ProductId <> $id "
-        "OPTIONAL MATCH (node)-[:HAS_IMAGE]->(i:Image {downloaded:true}) "
-        "OPTIONAL MATCH (node)-[:MADE_BY]->(b:Brand) "
-        "WITH node, score, b, collect(i.local_path) AS imgs "
-        "RETURN node.ProductId, node.Name, b.Name, imgs[0], score "
-        "ORDER BY score LIMIT 8", {"id": pid}).result_set
-    d["similar"] = [{"id": x[0], "name": x[1], "brand": x[2], "img": _img(x[3]),
-                     "dist": x[4]} for x in sim]
-
-    # vision structured data (Qwen2.5-VL) aggregated over this product's images
-    vis = g.query(
-        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(i:Image) "
-        "OPTIONAL MATCH (i)-[:HAS_MOTIF]->(m:BandMotif) "
-        "OPTIONAL MATCH (i)-[:HAS_BAND_COLOR]->(bc:BandColor) "
-        "OPTIONAL MATCH (i)-[:IS_TYPE]->(it:ImageType) "
-        "RETURN collect(DISTINCT m.name), collect(DISTINCT bc.name), "
-        "collect(DISTINCT it.name)", {"id": pid}).result_set
-    pv = g.query(
-        "MATCH (p:Product {ProductId:$id})-[:HAS_IMAGE]->(:Image)"
-        "-[:READS_BAND]->(b:Brand)<-[:MADE_BY]-(p) RETURN count(*)",
-        {"id": pid}).result_set
-    if vis and any(vis[0]):
-        d["vision"] = {"motifs": vis[0][0], "colors": vis[0][1],
-                       "types": vis[0][2],
-                       "photo_verified": bool(pv and pv[0][0])}
-    # forum culture (cigargeeks) discussing this cigar's brand
-    forum = g.query(
-        "MATCH (p:Product {ProductId:$id})-[:MADE_BY]->(b:Brand)"
-        "<-[:MENTIONS_BRAND]-(cp:CulturePost) "
-        "RETURN cp.author, cp.text, cp.thread LIMIT 4", {"id": pid}).result_set
-    d["forum"] = [{"author": x[0], "text": (x[1] or "")[:400], "thread": x[2]}
-                  for x in forum]
-    d["in_humidor"] = bool(g.query(
-        "MATCH (:Humidor {user:'me'})-[:HOLDS]->(:Product {ProductId:$id}) "
-        "RETURN count(*)", {"id": pid}).result_set[0][0])
-    return d
+    ca = (d.get("ratings") or {}).get("ca") or []
+    scores = [c.get("score") for c in ca if isinstance(c.get("score"), (int, float))]
+    users = (d.get("ratings") or {}).get("users") or {}
+    v0 = (d.get("variants") or [{}])[0]
+    notes = d.get("taste_profile", {}).get("notes", [])
+    radar_src = d.get("taste_profile", {}).get("radar", [])
+    out = {
+        "id": pid, "name": d.get("name"),
+        "description": (v0.get("name") and next((v.get("name") for v in d["variants"]), None)),
+        "brand": d.get("brand"), "line": None, "origin": d.get("origin"),
+        "wrapper": d.get("wrapper"), "shade": None, "shade_rank": None,
+        "strength": d.get("strength"), "strength_rank": None, "vitola": v0.get("vitola"),
+        "ring_gauge": v0.get("ring_gauge"), "price": v0.get("price_single"),
+        "rating": users.get("avg"), "rating_count": users.get("count"),
+        "ca_rating": max(scores) if scores else None,
+        "flavors": [{"note": n["note"], "family": n.get("family"), "weight": n.get("weight")}
+                    for n in notes],
+        "radar": [{"family": r["family"], "value": r["value"],
+                   "color": FAMILY_COLOR.get(r["family"], "#c9a35a")} for r in radar_src],
+        "images": [{"url": im.get("url"), "kind": im.get("kind"), "caption": None}
+                   for im in _ordered_images(d.get("images"))],  # product-first, band last
+        "variants": [{"vitola": v.get("vitola"), "ring_gauge": v.get("ring_gauge"),
+                      "ca_score": v.get("ca_score"), "price": v.get("price_single")}
+                     for v in d.get("variants", [])],
+        "ca_reviews": [{"score": c.get("score"), "note": c.get("tasting_note"),
+                        "issue": c.get("issue_date"), "publication": c.get("publication"),
+                        "vitola": c.get("vitola")} for c in ca],
+        "forum": [{"author": f.get("author"), "text": (f.get("text") or "")[:400],
+                   "thread": f.get("thread")} for f in d.get("reviews", {}).get("forum", [])],
+        "in_humidor": in_humidor(pid),
+    }
+    # vision (aggregate over this cigar's images)
+    motifs, colors, types, verified = set(), set(), set(), False
+    for im in d.get("images", []):
+        vis = im.get("vision") or {}
+        motifs.update(vis.get("motifs") or [])
+        colors.update(vis.get("colors") or [])
+        types.update(vis.get("types") or [])
+        verified = verified or bool(vis.get("reads_band"))
+    if motifs or colors or types:
+        out["vision"] = {"motifs": list(motifs), "colors": list(colors),
+                         "types": list(types), "photo_verified": verified}
+    # similar — vector kNN over the cigar graph, mapped back to representative skus
+    try:
+        g = _graph()
+        rows = g.query(
+            "MATCH (s:Cigar {id:$id}) "
+            "CALL db.idx.vector.queryNodes('Cigar','embedding',9,s.embedding) "
+            "YIELD node, score WHERE node.id <> $id "
+            "RETURN node.id, node.name, node.brand, score ORDER BY score LIMIT 8",
+            {"id": d["_id"]}).result_set
+        sims = []
+        for nid, nname, nbrand, sc in rows:
+            nd = _cigars().find_one({"_id": nid}, {"variants": 1, "images": 1})
+            rep = _rep_sku(nd) if nd else None
+            if rep is None:
+                continue
+            sims.append({"id": rep, "name": nname, "brand": nbrand,
+                         "img": _primary_img((nd or {}).get("images")), "dist": sc})
+        out["similar"] = sims
+    except Exception:
+        out["similar"] = []
+    return out

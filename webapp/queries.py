@@ -1,246 +1,337 @@
-"""Read/write queries for the personal cigar app, over the FalkorDB cigar_knowledge graph.
+"""Read/write queries for the cigar app — served from the UNIFIED layer:
+  - facts  : MongoDB `cigar_master` (cigars / posts / humidor)
+  - vectors: FalkorDB `cigar` graph (4096-d embeddings, vector index)
 
-All cigar facts + the exploded ingredient taxonomy (Region/LeafType/Brand) come from the
-shared graph built by graphsync. The personal humidor lives as (:Owned) nodes in the same
-graph (single-user, local app).
+Replaces the old `cigar_knowledge` FalkorDB graph. Cigars are addressed by CA rating id
+(`ca_id`), retained inside each blend doc's variants/ratings; posts live in Mongo
+(migrated from the graph); personal humidor lives in Mongo so it survives rebuilds.
 """
 from __future__ import annotations
 
-from graphsync.falkor_store import get_graph
+import os
+from datetime import datetime, timezone
 
-# facet key -> (relationship, target label)
-FACET_RELS = {
-    "brand": ("MADE_BY", "Brand"),
-    "origin": ("ORIGIN_REGION", "Region"),
-    "wrapper_region": ("WRAPPER_REGION", "Region"),
-    "wrapper_type": ("WRAPPER_TYPE", "LeafType"),
-    "filler_region": ("FILLER_REGION", "Region"),
-}
+from falkordb import FalkorDB
+from pymongo import MongoClient
 
-SORTS = {
-    "score_desc": "c.score DESC, c.name ASC",
-    "score_asc": "c.score ASC, c.name ASC",
-    "name": "c.name ASC",
-    "price_asc": "c.price_usd ASC",
-    "price_desc": "c.price_usd DESC",
-    "year_desc": "c.issue_date DESC",
-}
-
-_CIGAR_COLS = (
-    "c.ca_id AS ca_id, c.name AS name, c.score AS score, c.vitola AS vitola, "
-    "c.ring_gauge AS ring_gauge, c.price_usd AS price_usd, c.issue_date AS issue_date"
-)
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://127.0.0.1:27017")
+GRAPH_HOST = os.environ.get("CIGAR_GRAPH_HOST", "127.0.0.1")
+GRAPH_PORT = int(os.environ.get("CIGAR_GRAPH_PORT", "6379"))
+GRAPH_NAME = os.environ.get("CIGAR_GRAPH_NAME", "cigar")
 
 
-def _rows(res):
-    """Turn a FalkorDB result into list[dict] keyed by the RETURN aliases."""
-    hdr = [h[1] if isinstance(h, (list, tuple)) else h for h in res.header]
-    return [dict(zip(hdr, row)) for row in res.result_set]
+def _db():
+    return MongoClient(MONGO_URI, serverSelectionTimeoutMS=8000).cigar_master
 
 
+def _cigars():
+    return _db().cigars
+
+
+def _posts():
+    return _db().posts
+
+
+def _humidor():
+    return _db().humidor
+
+
+def _graph():
+    return FalkorDB(host=GRAPH_HOST, port=GRAPH_PORT).select_graph(GRAPH_NAME)
+
+
+# ── a cigar doc → its representative CA review (highest score) ───────────────────
+def _rep_ca(doc) -> dict | None:
+    ca = (doc.get("ratings") or {}).get("ca") or []
+    ca = [c for c in ca if c.get("ca_id") is not None]
+    return max(ca, key=lambda c: (c.get("score") or 0)) if ca else None
+
+
+def _doc_by_ca(ca_id: int):
+    return _cigars().find_one({"$or": [{"variants.ca_id": ca_id},
+                                       {"ratings.ca.ca_id": ca_id}]})
+
+
+def _card_from_doc(doc) -> dict:
+    """CA-cigar-shaped browse/list item."""
+    rep = _rep_ca(doc) or {}
+    v0 = (doc.get("variants") or [{}])[0]
+    return {"ca_id": rep.get("ca_id"), "name": doc.get("name"),
+            "score": rep.get("score"), "vitola": rep.get("vitola") or v0.get("vitola"),
+            "ring_gauge": v0.get("ring_gauge"),
+            "price_usd": rep.get("price_usd") or v0.get("price_single"),
+            "issue_date": rep.get("issue_date")}
+
+
+# ── facets / browse (cigar catalogue) ───────────────────────────────────────────
 def facets(top_brands: int = 40) -> dict:
-    g = get_graph()
-    out: dict = {}
-    for key, (rel, label) in FACET_RELS.items():
-        limit = top_brands if key == "brand" else 100
-        # Brand facet: only curated marcas (heuristic first-token fallbacks aren't real brands)
-        where = "WHERE e.curated = true " if key == "brand" else ""
-        res = g.query(
-            f"MATCH (:Cigar)-[:{rel}]->(e:{label}) {where}"
-            f"RETURN e.name AS name, count(*) AS n ORDER BY n DESC LIMIT {limit}"
-        )
-        out[key] = _rows(res)
-    sc = g.query("MATCH (c:Cigar) WHERE c.score IS NOT NULL "
-                 "RETURN min(c.score), max(c.score)").result_set[0]
-    out["score_range"] = {"min": sc[0], "max": sc[1]}
-    out["total"] = g.query("MATCH (c:Cigar) RETURN count(c)").result_set[0][0]
+    c = _cigars()
+    def top(field, lim):
+        rows = c.aggregate([{"$match": {field[1:]: {"$ne": None}}},
+                            {"$group": {"_id": field, "n": {"$sum": 1}}},
+                            {"$sort": {"n": -1}}, {"$limit": lim}])
+        return [{"name": r["_id"], "n": r["n"]} for r in rows if r["_id"]]
+    out = {"brand": top("$brand", top_brands), "origin": top("$origin", 100),
+           "wrapper_region": top("$wrapper", 100), "wrapper_type": [],
+           "filler_region": []}
+    sc = list(c.aggregate([{"$unwind": "$ratings.ca"},
+                           {"$group": {"_id": None, "mn": {"$min": "$ratings.ca.score"},
+                                       "mx": {"$max": "$ratings.ca.score"}}}]))
+    out["score_range"] = {"min": sc[0]["mn"], "max": sc[0]["mx"]} if sc else {"min": None, "max": None}
+    out["total"] = c.estimated_document_count()
     return out
 
 
 def browse(q="", brand=None, origin=None, wrapper_region=None, wrapper_type=None,
            filler_region=None, min_score=0, max_price=None,
            sort="score_desc", page=1, page_size=24) -> dict:
-    g = get_graph()
-    matches = ["MATCH (c:Cigar)"]
-    params: dict = {}
-    facet_args = {"brand": brand, "origin": origin, "wrapper_region": wrapper_region,
-                  "wrapper_type": wrapper_type, "filler_region": filler_region}
-    for key, val in facet_args.items():
-        if val:
-            rel, label = FACET_RELS[key]
-            matches.append(f"MATCH (c)-[:{rel}]->(:{label} {{name:${key}}})")
-            params[key] = val
-
-    where = ["c.score >= $min_score"]
-    params["min_score"] = int(min_score)
+    flt: dict = {}
     if q:
-        where.append("toUpper(c.name) CONTAINS toUpper($q)")
-        params["q"] = q
+        flt["name"] = {"$regex": q, "$options": "i"}
+    if brand:
+        flt["brand"] = brand
+    if origin:
+        flt["origin"] = origin
+    if wrapper_region:
+        flt["wrapper"] = wrapper_region
+    if int(min_score) > 0:
+        flt["ratings.ca.score"] = {"$gte": int(min_score)}
+    c = _cigars()
+    total = c.count_documents(flt)
+    sort_key = {"score_desc": [("ca_score_sort", -1)], "score_asc": [("ca_score_sort", 1)],
+                "name": [("name", 1)], "price_asc": [("variants.0.price_single", 1)],
+                "price_desc": [("variants.0.price_single", -1)]}.get(sort, [("name", 1)])
+    # ca_score_sort isn't a stored field; fall back to name ordering for score sorts but
+    # rank the page in Python by representative score so the UI still gets best-first.
+    cur = c.find(flt).skip((max(page, 1) - 1) * page_size).limit(page_size * 3 if "score" in sort else page_size)
+    docs = list(cur)
+    if "score" in sort:
+        docs.sort(key=lambda d: (_rep_ca(d) or {}).get("score") or 0,
+                  reverse=(sort == "score_desc"))
+        docs = docs[:page_size]
+    elif sort == "name":
+        docs = sorted(docs, key=lambda d: d.get("name") or "")[:page_size]
+    items = [_card_from_doc(d) for d in docs]
     if max_price is not None:
-        where.append("c.price_usd <= $max_price")
-        params["max_price"] = float(max_price)
-
-    body = "\n".join(matches) + "\nWHERE " + " AND ".join(where)
-    total = g.query(f"{body}\nRETURN count(DISTINCT c) AS n", params=params).result_set[0][0]
-
-    order = SORTS.get(sort, SORTS["score_desc"])
-    params["skip"] = (max(page, 1) - 1) * page_size
-    params["lim"] = page_size
-    res = g.query(
-        f"{body}\nWITH DISTINCT c\nRETURN {_CIGAR_COLS}\n"
-        f"ORDER BY {order}\nSKIP $skip LIMIT $lim", params=params)
-    return {"total": total, "page": page, "page_size": page_size, "items": _rows(res)}
-
-
-def _collect(g, ca_id, rel, label):
-    res = g.query(f"MATCH (:Cigar {{ca_id:$id}})-[:{rel}]->(e:{label}) RETURN e.name",
-                  params={"id": ca_id})
-    return [r[0] for r in res.result_set]
+        items = [i for i in items if (i["price_usd"] or 0) <= float(max_price)]
+    return {"total": total, "page": page, "page_size": page_size, "items": items}
 
 
 def detail(ca_id: int) -> dict | None:
-    g = get_graph()
-    res = g.query(f"MATCH (c:Cigar {{ca_id:$id}}) RETURN {_CIGAR_COLS}, "
-                  "c.tasting_note AS tasting_note, c.url AS url", params={"id": ca_id})
-    rows = _rows(res)
-    if not rows:
+    doc = _doc_by_ca(ca_id)
+    if not doc:
         return None
-    d = rows[0]
-    br = g.query("MATCH (:Cigar {ca_id:$id})-[:MADE_BY]->(b:Brand) "
-                 "RETURN b.name, b.curated", params={"id": ca_id}).result_set
-    d["brand"] = ({"name": br[0][0], "curated": br[0][1]} if br else None)
+    ca = (doc.get("ratings") or {}).get("ca") or []
+    rev = next((c for c in ca if c.get("ca_id") == ca_id), None) or _rep_ca(doc) or {}
+    v0 = (doc.get("variants") or [{}])[0]
+    d = {"ca_id": ca_id, "name": doc.get("name"), "score": rev.get("score"),
+         "vitola": rev.get("vitola") or v0.get("vitola"), "ring_gauge": v0.get("ring_gauge"),
+         "price_usd": rev.get("price_usd") or v0.get("price_single"),
+         "issue_date": rev.get("issue_date"), "tasting_note": rev.get("tasting_note"),
+         "url": rev.get("url"),
+         "brand": ({"name": doc.get("brand"), "curated": False} if doc.get("brand") else None)}
+    def _aslist(x):
+        return x if isinstance(x, list) else ([x] if x else [])
     d["ingredients"] = {
-        "origin": _collect(g, ca_id, "ORIGIN_REGION", "Region"),
-        "wrapper_region": _collect(g, ca_id, "WRAPPER_REGION", "Region"),
-        "wrapper_type": _collect(g, ca_id, "WRAPPER_TYPE", "LeafType"),
-        "binder_region": _collect(g, ca_id, "BINDER_REGION", "Region"),
-        "binder_type": _collect(g, ca_id, "BINDER_TYPE", "LeafType"),
-        "filler_region": _collect(g, ca_id, "FILLER_REGION", "Region"),
+        "origin": _aslist(rev.get("origin") or doc.get("origin")),
+        "wrapper_region": _aslist(rev.get("wrapper") or doc.get("wrapper")),
+        "wrapper_type": [], "binder_region": _aslist(rev.get("binder")),
+        "binder_type": [], "filler_region": _aslist(rev.get("filler")),
     }
-    sim = g.query(
-        "MATCH (c:Cigar {ca_id:$id}) "
-        "CALL db.idx.vector.queryNodes('Cigar','embedding',7,c.embedding) "
-        "YIELD node, score WHERE node.ca_id <> $id "
-        "RETURN node.ca_id AS ca_id, node.name AS name, node.score AS score, "
-        "score AS dist ORDER BY dist LIMIT 6", params={"id": ca_id})
-    d["similar"] = _rows(sim)
+    d["similar"] = _similar_to_doc(doc, k=6)
     return d
 
 
-# ── culture feed (Reddit-style, product-anchored, ingestion-recency) ─────────────
-_FEED_TAIL = (
-    "OPTIONAL MATCH (p)-[:IN_THREAD]->(t:Thread) "
-    "OPTIONAL MATCH (p)-[:SMOKES]->(sc:Cigar) "
-    "OPTIONAL MATCH (p)-[:MENTIONS]->(b:Brand) "
-    "RETURN p.key AS key, p.source AS source, p.author AS author, "
-    "p.posted_at AS posted_at, p.ingested_at AS ingested_at, p.text AS text, "
-    "p.cigar_hint AS cigar_hint, p.location AS location, p.image AS image, "
-    "p.likes AS likes, p.comment_count AS comment_count, p.ai_summary AS ai_summary, "
-    "p.prof_name AS prof_name, p.prof_type AS prof_type, p.prof_wrapper AS prof_wrapper, "
-    "p.prof_binder AS prof_binder, p.prof_filler AS prof_filler, p.prof_rating AS prof_rating, "
-    "p.prof_year AS prof_year, p.prof_price AS prof_price, p.prof_notes AS prof_notes, "
-    "sc.ca_id AS smoked_id, sc.name AS smoked_name, "
-    "t.title AS thread, t.board AS board, "
-    "collect(DISTINCT b.name) AS brands ORDER BY ingested_at DESC"
-)
+def _similar_to_doc(doc, k=6) -> list[dict]:
+    """Vector kNN over the cigar graph from this cigar's node; map neighbours to CA cards."""
+    try:
+        rows = _graph().query(
+            "MATCH (s:Cigar {id:$id}) "
+            "CALL db.idx.vector.queryNodes('Cigar','embedding',$k,s.embedding) "
+            "YIELD node, score WHERE node.id <> $id "
+            "RETURN node.id, score ORDER BY score LIMIT $lim",
+            {"id": doc["_id"], "k": k + 3, "lim": k + 3}).result_set
+    except Exception:
+        return []
+    out = []
+    for nid, dist in rows:
+        nd = _cigars().find_one({"_id": nid})
+        if not nd:
+            continue
+        rep = _rep_ca(nd)
+        if not rep:
+            continue
+        out.append({"ca_id": rep["ca_id"], "name": nd.get("name"),
+                    "score": rep.get("score"), "dist": dist})
+        if len(out) >= k:
+            break
+    return out
+
+
+# ── culture feed (Mongo posts) ──────────────────────────────────────────────────
+def _post_card(p: dict) -> dict:
+    return {"key": p["_id"], "source": p.get("source"), "author": p.get("author"),
+            "posted_at": p.get("posted_at"), "ingested_at": p.get("ingested_at"),
+            "text": p.get("text"), "cigar_hint": p.get("cigar_hint"),
+            "location": p.get("location"), "image": p.get("image"),
+            "likes": p.get("likes"), "comment_count": p.get("comment_count"),
+            "ai_summary": p.get("ai_summary"), "liked": bool(p.get("liked")),
+            "video": p.get("video"), "poster": p.get("poster"),
+            "media_type": p.get("media_type"),
+            "smoked_id": (p.get("smoked") or {}).get("ca_id"),
+            "smoked_name": (p.get("smoked") or {}).get("name"),
+            "thread": p.get("thread"), "board": p.get("board"),
+            "brands": p.get("brands") or []}
+
+
+def feed(before: str | None = None, brand: str | None = None, limit: int = 25) -> list[dict]:
+    flt: dict = {}
+    if brand:
+        flt["brands"] = brand
+    if before:
+        flt["ingested_at"] = {"$lt": before}
+    cur = _posts().find(flt).sort("ingested_at", -1).limit(limit)
+    return [_post_card(p) for p in cur]
+
+
+def feed_since(after: str, limit: int = 50) -> list[dict]:
+    cur = _posts().find({"ingested_at": {"$gt": after}}).sort("ingested_at", -1).limit(limit)
+    return [_post_card(p) for p in cur]
+
+
+def feed_count_since(after: str) -> int:
+    return _posts().count_documents({"ingested_at": {"$gt": after}})
 
 
 def post_detail(key: str) -> dict | None:
-    """A post + the real CA products it connects to (via its OWN embedding) + facts."""
-    g = get_graph()
-    res = g.query(
-        "MATCH (p:Post {key:$k}) "
-        "OPTIONAL MATCH (p)-[:MENTIONS]->(b:Brand) "
-        "RETURN p.key AS key, p.source AS source, p.author AS author, "
-        "p.posted_at AS posted_at, p.location AS location, p.text AS text, "
-        "p.cigar_hint AS cigar_hint, p.likes AS likes, p.image AS image, "
-        "p.images AS images, collect(DISTINCT b.name) AS brands", params={"k": key})
-    rows = _rows(res)
-    if not rows:
+    p = _posts().find_one({"_id": key})
+    if not p:
         return None
-    d = rows[0]
-    # the actual cigar being smoked (persistent SMOKES edge to a CA product)
-    sm = g.query(
-        "MATCH (p:Post {key:$k})-[:SMOKES]->(c:Cigar) "
-        "RETURN c.ca_id AS ca_id, c.name AS name, c.score AS score, c.vitola AS vitola, "
-        "c.country_origin AS origin, c.price_usd AS price_usd LIMIT 1", params={"k": key})
-    sm_rows = _rows(sm)
-    d["smokes"] = sm_rows[0] if sm_rows else None
-    # products this post is semantically about (post embedding -> nearest CA cigars)
-    rel = g.query(
-        "MATCH (p:Post {key:$k}) WHERE p.embedding IS NOT NULL "
-        "CALL db.idx.vector.queryNodes('Cigar','embedding',6,p.embedding) "
-        "YIELD node, score RETURN node.ca_id AS ca_id, node.name AS name, "
-        "node.score AS score, node.vitola AS vitola, node.country_origin AS origin, "
-        "node.price_usd AS price_usd, score AS dist ORDER BY dist", params={"k": key})
-    d["related_products"] = _rows(rel)
-    # the tagged brand's own CA catalogue (product history)
-    bc = g.query(
-        "MATCH (p:Post {key:$k})-[:MENTIONS]->(:Brand)<-[:MADE_BY]-(c:Cigar) "
-        "RETURN DISTINCT c.ca_id AS ca_id, c.name AS name, c.score AS score "
-        "ORDER BY c.score DESC LIMIT 5", params={"k": key})
-    d["brand_cigars"] = _rows(bc)
-    # user comments (Mongo) — also shows whether they've been folded into the embedding yet
+    d = {"key": key, "source": p.get("source"), "author": p.get("author"),
+         "posted_at": p.get("posted_at"), "location": p.get("location"),
+         "text": p.get("text"), "cigar_hint": p.get("cigar_hint"),
+         "likes": p.get("likes"), "image": p.get("image"), "images": p.get("images"),
+         "brands": p.get("brands") or []}
+    sm = p.get("smoked")
+    if sm and sm.get("ca_id") is not None:
+        sd = _doc_by_ca(sm["ca_id"])
+        rep = _rep_ca(sd) if sd else None
+        d["smokes"] = {"ca_id": sm["ca_id"], "name": sm.get("name"),
+                       "score": (rep or {}).get("score"),
+                       "vitola": (rep or {}).get("vitola"),
+                       "origin": (sd or {}).get("origin") if sd else None,
+                       "price_usd": (rep or {}).get("price_usd")}
+    else:
+        d["smokes"] = None
+    # products this post is about — neighbours of the smoked cigar (uses the graph's
+    # existing embeddings; no live embed call, so it's fast and GPU-independent), else
+    # fall back to the tagged brands' catalogue.
+    d["related_products"] = _related_products(p, d["smokes"], k=6)
+    # the tagged brands' catalogue
+    bc = []
+    if p.get("brands"):
+        for nd in _cigars().find({"brand": {"$in": p["brands"]}}).limit(8):
+            rep = _rep_ca(nd)
+            if rep:
+                bc.append({"ca_id": rep["ca_id"], "name": nd.get("name"), "score": rep.get("score")})
+    d["brand_cigars"] = bc[:5]
     from forum_etl import comments
     d["comments"] = comments.get_comments(key)
     return d
 
 
-def feed(before: str | None = None, brand: str | None = None, limit: int = 25) -> list[dict]:
-    """Most-recently-INGESTED posts first (so new data surfaces). Cursor = `before` ingested_at."""
-    g = get_graph()
-    match = "MATCH (p:Post) "
-    params: dict = {"lim": limit}
-    if brand:
-        match += "MATCH (p)-[:MENTIONS]->(:Brand {name:$brand}) "
-        params["brand"] = brand
-    where = []
-    if before:
-        where.append("p.ingested_at < $before")
-        params["before"] = before
-    wc = ("WHERE " + " AND ".join(where) + " ") if where else ""
-    res = g.query(f"{match}{wc}WITH p ORDER BY p.ingested_at DESC LIMIT $lim {_FEED_TAIL}",
-                  params=params)
-    return _rows(res)
+def _product_card(nd, dist=None) -> dict | None:
+    rep = _rep_ca(nd)
+    if not rep:
+        return None
+    return {"ca_id": rep["ca_id"], "name": nd.get("name"), "score": rep.get("score"),
+            "vitola": rep.get("vitola"), "origin": nd.get("origin"),
+            "price_usd": rep.get("price_usd"), "dist": dist}
 
 
-def feed_since(after: str, limit: int = 50) -> list[dict]:
-    """Posts ingested AFTER the given cursor (for the live 'N new posts' pill)."""
-    g = get_graph()
-    res = g.query(
-        f"MATCH (p:Post) WHERE p.ingested_at > $after "
-        f"WITH p ORDER BY p.ingested_at DESC LIMIT $lim {_FEED_TAIL}",
-        params={"after": after, "lim": limit})
-    return _rows(res)
+def _related_products(post: dict, smokes: dict | None, k=6) -> list[dict]:
+    """No live embedding: if the post is matched to a real cigar, return that cigar's
+    vector neighbours (existing graph embeddings); else the tagged brands' catalogue."""
+    if smokes and smokes.get("ca_id") is not None:
+        seed = _doc_by_ca(smokes["ca_id"])
+        if seed:
+            out = []
+            for nid, dist in _knn_ids(seed["_id"], k):
+                nd = _cigars().find_one({"_id": nid})
+                card = _product_card(nd, dist) if nd else None
+                if card:
+                    out.append(card)
+            if out:
+                return out
+    if post.get("brands"):
+        out = []
+        for nd in _cigars().find({"brand": {"$in": post["brands"]}}).limit(k * 2):
+            card = _product_card(nd)
+            if card:
+                out.append(card)
+        return out[:k]
+    return []
 
 
-def feed_count_since(after: str) -> int:
-    g = get_graph()
-    return g.query("MATCH (p:Post) WHERE p.ingested_at > $after RETURN count(p)",
-                   params={"after": after}).result_set[0][0]
+def _knn_ids(node_id: str, k: int) -> list:
+    try:
+        return _graph().query(
+            "MATCH (s:Cigar {id:$id}) "
+            "CALL db.idx.vector.queryNodes('Cigar','embedding',$k,s.embedding) "
+            "YIELD node, score WHERE node.id <> $id "
+            "RETURN node.id, score ORDER BY score LIMIT $lim",
+            {"id": node_id, "k": k + 4, "lim": k + 4}).result_set
+    except Exception:
+        return []
 
 
-# ── personal humidor (single-user, (:Owned)-[:OF]->(:Cigar)) ─────────────────────
+# ── user-created posts (upload / record) → Mongo ────────────────────────────────
+def create_user_post(key, text, author, media_type, media, poster, ingested_at):
+    doc = {"_id": key, "post_id": key, "source": "user", "author": author,
+           "media_type": media_type, "ingested_at": ingested_at,
+           "posted_at": ingested_at, "vlm_done": False, "liked": False,
+           "text": text or None, "brands": [], "smoked": None}
+    if media_type == "video":
+        doc["video"] = media
+        if poster:
+            doc["poster"] = poster
+            doc["image"] = poster
+    else:
+        doc["image"] = media
+    _posts().replace_one({"_id": key}, doc, upsert=True)
+
+
+# ── personal reactions (swipe-right "like/save") ────────────────────────────────
+def like_post(key: str) -> dict:
+    _posts().update_one({"_id": key}, {"$set": {"liked": True}})
+    p = _posts().find_one({"_id": key}, {"smoked": 1})
+    sm = (p or {}).get("smoked")
+    if sm and sm.get("ca_id") is not None:
+        humidor_upsert(sm["ca_id"], qty=1, source="swipe")
+        return {"liked": True, "humidor_ca_id": sm["ca_id"]}
+    return {"liked": True, "humidor_ca_id": None}
+
+
+# ── personal humidor (Mongo, keyed by ca_id) ────────────────────────────────────
 def humidor_list() -> list[dict]:
-    g = get_graph()
-    res = g.query(
-        "MATCH (o:Owned)-[:OF]->(c:Cigar) "
-        "RETURN c.ca_id AS ca_id, c.name AS name, c.score AS score, "
-        "o.qty AS qty, o.note AS note, o.price AS price, o.vendor AS vendor, "
-        "o.location AS location, o.purchase_date AS purchase_date "
-        "ORDER BY c.name")
-    return _rows(res)
+    out = []
+    for h in _humidor().find({"user": "me"}).sort("name", 1):
+        out.append({"ca_id": h["ca_id"], "name": h.get("name"), "score": h.get("score"),
+                    "qty": h.get("qty"), "note": h.get("note"), "price": h.get("price"),
+                    "vendor": h.get("vendor"), "location": h.get("location"),
+                    "purchase_date": h.get("purchase_date")})
+    return out
 
 
 def humidor_upsert(ca_id: int, **fields) -> None:
-    g = get_graph()
-    props = {k: v for k, v in fields.items() if v is not None}
-    g.query(
-        "MATCH (c:Cigar {ca_id:$id}) MERGE (o:Owned)-[:OF]->(c) SET o += $props",
-        params={"id": int(ca_id), "props": props})
+    ca_id = int(ca_id)
+    doc = _doc_by_ca(ca_id)
+    rep = _rep_ca(doc) if doc else None
+    base = {"user": "me", "ca_id": ca_id, "name": (doc or {}).get("name"),
+            "score": (rep or {}).get("score")}
+    base.update({k: v for k, v in fields.items() if v is not None})
+    _humidor().update_one({"user": "me", "ca_id": ca_id}, {"$set": base}, upsert=True)
 
 
 def humidor_remove(ca_id: int) -> None:
-    g = get_graph()
-    g.query("MATCH (o:Owned)-[:OF]->(c:Cigar {ca_id:$id}) DETACH DELETE o",
-            params={"id": int(ca_id)})
+    _humidor().delete_one({"user": "me", "ca_id": int(ca_id)})

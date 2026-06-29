@@ -12,12 +12,12 @@ import time
 from datetime import datetime, timezone
 
 from forum_etl.etl import run_once, SOURCES
-from forum_etl import vision_etl
 
 INTERVAL = int(os.environ.get("CA_FORUM_INTERVAL", "90"))
-# run the VLM vision pass every Nth cycle (it swaps the GPU model, so batch it)
-VISION_EVERY = int(os.environ.get("CA_VISION_EVERY", "4"))
-VISION_BATCH = int(os.environ.get("CA_VISION_BATCH", "60"))
+# NOTE: the VLM vision pass (VLM→RAG→AI summary) now runs as its own continuous loop in
+# forum_etl.vision_loop (run_vision_loop.sh). Keeping it OUT of this ingest daemon is
+# deliberate: both processes share one GPU model-server that swaps between the embedder and
+# the VLM, so running vision here too would thrash that swap. This daemon is ingest-only.
 
 
 def _now():
@@ -27,9 +27,7 @@ def _now():
 def main():
     dirs = ", ".join(s["name"] for s in SOURCES)
     print(f"[{_now()}] [forum-daemon] up, interval={INTERVAL}s, watching: {dirs}", flush=True)
-    cycle = 0
     while True:
-        cycle += 1
         try:
             r = run_once()
             if r.get("posts_done") or r.get("files_done"):
@@ -37,14 +35,6 @@ def main():
                       f"+{r.get('posts_done',0)} posts", flush=True)
         except Exception as e:
             print(f"[{_now()}] [forum-daemon] cycle error: {e!r}", flush=True)
-        # VISION pass (VLM → RAG → AI summary) — batched to amortize the GPU model swap
-        if cycle % VISION_EVERY == 0:
-            try:
-                n = vision_etl.run_once(VISION_BATCH)
-                if n:
-                    print(f"[{_now()}] [forum-daemon] vision: +{n} posts enriched", flush=True)
-            except Exception as e:
-                print(f"[{_now()}] [forum-daemon] vision error: {e!r}", flush=True)
         time.sleep(INTERVAL)
 
 

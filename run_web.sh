@@ -2,6 +2,7 @@
 # Personal Cigar Base web app — FastAPI/uvicorn over the FalkorDB cigar_knowledge graph.
 set -uo pipefail
 export HOME=/home/deathstar
+export CA_EMBED_CLIENT=1   # embed user-post captions via the shared model-server (no local model)
 PROJ=/mnt/projects/dev/cigar-aficionado-db
 LOCK="$PROJ/scratch/webapp.lock"
 cd "$PROJ" || exit 1

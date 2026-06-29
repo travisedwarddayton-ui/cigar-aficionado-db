@@ -19,14 +19,26 @@ from graphsync.vision import vision_remote, identity_string
 from graphsync.falkor_store import get_graph
 from forum_etl import rag
 
-MEDIA = "/home/deathstar/cigarscanner-social"
+MEDIA_DIRS = {
+    "cigarscanner-social": "/home/deathstar/cigarscanner-social",
+    "user": "/mnt/projects/dev/cigar-aficionado-db/uploads",
+}
 VISION_BATCH = int(os.environ.get("CA_VISION_BATCH", "40"))
 
 
+def _media_path(source, image):
+    d = MEDIA_DIRS.get(source)
+    return os.path.join(d, image) if d else None
+
+
 def _discover(graph, limit):
+    # newest-first: enrich what sits at the top of the feed (what users actually see) before
+    # draining the older backlog. The feed is ordered by ingested_at DESC, so this keeps the
+    # visible head of the feed populated even while the long tail is still in the queue.
     return graph.query(
         "MATCH (p:Post) WHERE p.image IS NOT NULL AND coalesce(p.vlm_done,false)=false "
-        "RETURN p.key, p.image, p.cigar_hint, p.text LIMIT $n",
+        "RETURN p.key, p.image, p.cigar_hint, p.text, p.source "
+        "ORDER BY p.ingested_at DESC LIMIT $n",
         params={"n": limit}).result_set
 
 
@@ -77,14 +89,14 @@ def run_once(limit: int = VISION_BATCH) -> int:
     if not rows:
         return 0
     items = []
-    for key, image, hint, text in rows:
-        path = os.path.join(MEDIA, image)
-        if os.path.isfile(path):
+    for key, image, hint, text, source in rows:
+        path = _media_path(source, image)
+        if path and os.path.isfile(path):
             items.append({"key": key, "image": image, "path": path,
                           "hint": hint, "text": text})
     if not items:
         # nothing fetchable; mark them done so we don't re-scan forever
-        for key, image, *_ in rows:
+        for key, *_ in rows:
             graph.query("MATCH (p:Post {key:$k}) SET p.vlm_done=true", params={"k": key})
         return 0
 

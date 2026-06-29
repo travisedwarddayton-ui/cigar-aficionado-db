@@ -29,6 +29,16 @@ VID_EXT = {"video/mp4": ".mp4", "video/webm": ".webm", "video/quicktime": ".mov"
 app = FastAPI(title="Personal Cigar Base")
 
 
+@app.middleware("http")
+async def _no_cache_api(request, call_next):
+    """Never let the browser cache /api responses — so data changes (e.g. re-linked images)
+    show up immediately without a hard refresh."""
+    resp = await call_next(request)
+    if request.url.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-store, must-revalidate"
+    return resp
+
+
 @app.post("/api/post")
 async def api_create_post(text: str = Form(""), author: str = Form("me"),
                           file: UploadFile = File(...)):

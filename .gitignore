@@ -10,3 +10,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# youtube: downloaded media + metadata + caches (large / regenerable)
+youtube/audio/
+youtube/meta/
+youtube/*.log
+youtube/*.npz
+youtube/archive.txt
+youtube/meta_archive.txt
+uploads/

@@ -94,9 +94,8 @@ function csPostCard(c){
     <div class="top"><span class="src social">smoked</span>
       <span class="who">${esc(c.author||'someone')}</span>
       ${c.nposts>1?`<span class="when">+${c.nposts-1} more posted this</span>`:""}</div>
-    ${c.image?`<div class="photo"><img loading="lazy" src="${murl}" alt=""></div>`:""}
+    ${(c.image||c.product_img)?`<div class="photo"><img loading="lazy" src="${c.image?murl:c.product_img}" alt=""></div>`:""}
     <div class="csprod">
-      ${c.product_img?`<img class="csband" loading="lazy" src="${c.product_img}" alt="">`:""}
       <div class="csprodtext">
         <div class="csname serif">${esc(c.name)}</div>
         <div class="csfacts">${facts}</div>
@@ -201,7 +200,7 @@ async function openDetail(id){
     ${d.tasting_note?`<div class="note">${esc(d.tasting_note)}</div>`:""}
     ${d.brand?`<button class="btn ghost" data-feedbrand="${esc(d.brand.name)}">See what people say about ${esc(d.brand.name)} →</button>`:""}
     <button class="btn" data-add="${d.ca_id}">＋ Add to humidor</button>
-    <div class="sectit">Similar cigars <span class="honest">Qwen-4096 vector</span></div>
+    <div class="sectit">Similar cigars</div>
     ${d.similar.map(s=>`<div class="sim" data-id="${s.ca_id}"><span>${esc(s.name)}</span><span class="d">${s.score!=null?"CA "+s.score+"  ":""}·  ${(1-s.dist).toFixed(3)}</span></div>`).join("")||'<div class="sub">no neighbours</div>'}`;
   $("#drawerbg").classList.add("show"); $("#drawer").classList.add("show");
 }
@@ -320,8 +319,8 @@ async function openCsDetail(pid){
   $("#drawerbg").classList.add("show"); $("#drawer").classList.add("show");
   const d=await api("/api/cs/cigar/"+pid);
   const chip=(v,cls)=> v?`<span class="chip ${cls||''}">${esc(v)}</span>`:"";
-  const hero=d.images&&d.images[0]
-    ? `<div class="cs-hero"><img src="${d.images[0].url}" alt="">${d.images[0].caption?`<div class="cap">✨ ${esc(d.images[0].caption)}</div>`:""}</div>`
+  const hero=(d.images&&d.images.length)
+    ? `<div class="cs-gallery">${d.images.map(im=>`<img loading="lazy" src="${im.url}" alt="">`).join("")}</div>`
     : "";
   const sub=[d.vitola,d.ring_gauge?d.ring_gauge+" ring":null,d.price!=null?"$"+d.price:null,
              d.rating!=null&&d.rating>0?"★ "+d.rating:null,d.ca_rating?"CA "+d.ca_rating:null].filter(Boolean).join("  ·  ");
@@ -350,7 +349,7 @@ async function openCsDetail(pid){
       ).join("")||'<span class="chip">—</span>'}</div>`:""}
     ${(d.forum&&d.forum.length)?`<div class="sectit">From the forums <span class="honest">cigargeeks</span></div>
       ${d.forum.map(f=>`<div class="fpost"><b>${esc(f.author||'anon')}</b>${f.thread?` · <span class="sub">${esc(f.thread)}</span>`:''}<div>${esc(f.text)}</div></div>`).join("")}`:""}
-    <div class="sectit">Similar cigars <span class="honest">Qwen‑4096 vector</span></div>
+    <div class="sectit">Similar cigars</div>
     <div class="simrow">${(d.similar||[]).map(s=>`
       <div class="simc" data-csid="${s.id}">
         ${s.img?`<img loading="lazy" src="${s.img}" alt="">`:`<div class="noimg">🚬</div>`}

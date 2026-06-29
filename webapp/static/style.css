@@ -287,3 +287,13 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .fpost{border-left:2px solid var(--gold-dim);padding:4px 0 6px 10px;margin:6px 0;font-size:13px}
 .fpost b{color:var(--gold)}
 .fpost > div{color:var(--cream);margin-top:2px;line-height:1.35}
+
+/* image galleries — show ALL pics of a cigar (product photos first, band last) */
+.csgallery{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.csgallery img{height:96px;width:auto;border-radius:8px;flex:0 0 auto;scroll-snap-align:start;background:#1a1410;object-fit:cover;cursor:pointer}
+.csgallery::-webkit-scrollbar{height:5px}
+.csgallery::-webkit-scrollbar-thumb{background:#5a4a36;border-radius:3px}
+.cs-gallery{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.cs-gallery img{height:230px;width:auto;border-radius:12px;flex:0 0 auto;scroll-snap-align:start;background:#1a1410;object-fit:contain}
+.cs-gallery::-webkit-scrollbar{height:6px}
+.cs-gallery::-webkit-scrollbar-thumb{background:#5a4a36;border-radius:3px}
