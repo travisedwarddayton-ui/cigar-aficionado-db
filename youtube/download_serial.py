@@ -26,6 +26,7 @@ CH_URL = os.environ.get("CIGAR_YT_CHANNEL_URL",
 DELAY = int(os.environ.get("SERIAL_DELAY", "12"))
 KEEP_AUDIO = os.environ.get("YT_KEEP_AUDIO", "0") == "1"  # default: delete audio after transcribe
 CHUNK = int(os.environ.get("YT_CHUNK", "0"))   # >0: stop after N transcribed (for orchestrator)
+MAX_DUR = int(os.environ.get("YT_MAX_DUR", "7200"))  # skip > 2h (ambiance/compilations/fireplaces)
 
 
 def _archived():
@@ -50,6 +51,7 @@ def _download_one(vid):
     """Audio + info.json + top comments for ONE video, politely. Returns audio path or None."""
     cmd = ["yt-dlp", "-f", "bestaudio", "--no-overwrites",
            "--write-info-json", "--write-comments",
+           "--match-filter", f"duration < {MAX_DUR}",
            "--extractor-args", "youtube:max_comments=200,all,100,10;comment_sort=top",
            "-t", "sleep", "--sleep-requests", "2", "--retries", "3",
            "--paths", f"home:{AUDIO}", "--paths", f"infojson:{META}",
@@ -58,8 +60,11 @@ def _download_one(vid):
         cmd += ["--cookies", COOKIES]
     cmd.append(f"https://www.youtube.com/watch?v={vid}")
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-    if "rate-limited" in (r.stderr + r.stdout).lower():
+    out = (r.stderr + r.stdout).lower()
+    if "rate-limited" in out:
         return "RATELIMIT"
+    if "does not pass filter" in out or "skipping" in out:
+        return "FILTERED"   # too long (ambiance/compilation) — skip permanently
     files = glob.glob(f"{AUDIO}/{vid}.*")
     files = [f for f in files if not f.endswith((".part", ".info.json"))]
     return files[0] if files else None
@@ -83,6 +88,11 @@ def main():
             rl += 1
             print(f"[serial] {i}/{len(remaining)} {vid} rate-limited → backoff 90s", flush=True)
             time.sleep(90)
+            continue
+        if path == "FILTERED":
+            with open(ARCHIVE, "a") as a:
+                a.write(f"youtube {vid}\n")   # too long (ambiance) — skip permanently
+            print(f"[serial] {i}/{len(remaining)} {vid} skipped (> {MAX_DUR}s)", flush=True)
             continue
         if not path:
             fail += 1
