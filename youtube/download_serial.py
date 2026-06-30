@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import glob
 import os
+import shutil
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -27,6 +28,11 @@ DELAY = int(os.environ.get("SERIAL_DELAY", "12"))
 KEEP_AUDIO = os.environ.get("YT_KEEP_AUDIO", "0") == "1"  # default: delete audio after transcribe
 CHUNK = int(os.environ.get("YT_CHUNK", "0"))   # >0: stop after N transcribed (for orchestrator)
 MAX_DUR = int(os.environ.get("YT_MAX_DUR", "7200"))  # skip > 2h (ambiance/compilations/fireplaces)
+MIN_FREE_GB = int(os.environ.get("YT_MIN_FREE_GB", "20"))  # hard guard: stop if disk gets low
+
+
+def _free_gb():
+    return shutil.disk_usage(AUDIO).free / 1e9
 
 
 def _archived():
@@ -83,6 +89,10 @@ def main():
     for i, vid in enumerate(remaining, 1):
         if coll.find_one({"_id": vid, "transcript": {"$ne": ""}}):
             continue
+        if _free_gb() < MIN_FREE_GB:        # hard disk guard
+            print(f"[serial] ABORT: only {_free_gb():.1f}GB free (< {MIN_FREE_GB}GB) — "
+                  f"stopping to protect disk", flush=True)
+            break
         path = _download_one(vid)
         if path == "RATELIMIT":
             rl += 1
@@ -111,11 +121,12 @@ def main():
             coll.replace_one({"_id": vid}, doc, upsert=True)
             with open(ARCHIVE, "a") as a:
                 a.write(f"youtube {vid}\n")
-            if not KEEP_AUDIO:           # disk hygiene: transcript is in Mongo, audio redundant
-                try:
-                    os.remove(path)
-                except OSError:
-                    pass
+            if not KEEP_AUDIO:           # disk hygiene: transcript+comments now in Mongo
+                for f in [path] + glob.glob(f"{META}/{vid}*.json"):
+                    try:
+                        os.remove(f)
+                    except OSError:
+                        pass
             done += 1
             print(f"[serial] {i}/{len(remaining)} {vid} OK '{(meta.get('title') or '')[:45]}' "
                   f"{len(parts)} segs, {doc['n_comments']} comments (done={done})", flush=True)
