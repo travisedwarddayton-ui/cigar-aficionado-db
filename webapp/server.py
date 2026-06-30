@@ -244,6 +244,11 @@ def api_flavor_demand():
     return _cs.flavor_demand_cached()
 
 
+@app.get("/api/analytics/prescriptive")
+def api_prescriptive():
+    return _cs.prescriptive_cached()
+
+
 @app.get("/analytics")
 def analytics_page():
     from fastapi.responses import FileResponse

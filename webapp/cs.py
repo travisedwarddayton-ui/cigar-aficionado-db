@@ -515,3 +515,96 @@ def flavor_demand_cached() -> dict:
     if doc and doc.get("data"):
         return doc["data"]
     return refresh_flavor_demand()
+
+
+def _conf(supply):
+    return "high" if supply >= 50 else "medium" if supply >= 20 else "low"
+
+
+def _value_picks(limit=10):
+    """Specific cigars that are LOVED (sentiment) but priced BELOW the median of loved cigars —
+    honest 'value play' candidates to promote."""
+    import statistics
+    c = _cigars()
+    rows = []
+    for d in c.find({"commentary.analytics.overall": {"$gte": 78},
+                     "variants.price_single": {"$ne": None}},
+                    {"name": 1, "variants": 1, "ratings": 1, "commentary.analytics": 1,
+                     "taste_profile.notes": 1}):
+        an = d["commentary"]["analytics"]
+        if (an.get("n_comments") or 0) < 8:
+            continue
+        price = next((v.get("price_single") for v in d["variants"]
+                      if v.get("price_single") is not None), None)
+        sku = _rep_sku(d)
+        if price is None or sku is None:
+            continue
+        cas = [x.get("score") for x in (d.get("ratings", {}).get("ca") or [])
+               if isinstance(x.get("score"), (int, float))]
+        fams = [n["family"] for n in (d.get("taste_profile", {}).get("notes") or [])
+                if n.get("family")]
+        rows.append({"id": sku, "name": d.get("name"), "sentiment": an["overall"],
+                     "price": round(price, 2), "ca": max(cas) if cas else None,
+                     "n": an.get("n_comments"), "family": fams[0] if fams else None})
+    if not rows:
+        return []
+    medp = statistics.median([r["price"] for r in rows])
+    val = [r for r in rows if r["price"] <= medp]
+    val.sort(key=lambda r: (-r["sentiment"], r["price"]))
+    for r in val:
+        r["below"] = round(medp, 2)
+    return val[:limit]
+
+
+def prescriptive() -> dict:
+    """Curation recommendations derived (transparently) from the descriptive metrics:
+    EXPAND under-served high-appetite well-loved flavors, EASE saturated ones, VALUE picks,
+    QUALITY RISK flavors. Each carries its basis + a confidence keyed to sample size."""
+    import statistics
+    fd = flavor_demand()
+    fams = fd["families"]
+    if not fams:
+        return {"expand": [], "ease": [], "value": [], "risk": [], "built_at": fd.get("built_at")}
+    med_sup = statistics.median([f["supply"] for f in fams])
+    med_dpc = statistics.median([f["demand_per_cigar"] for f in fams])
+    expand, ease, risk = [], [], []
+    for f in fams:
+        m = {"interest_per_cigar": f["demand_per_cigar"], "assortment": f["supply"],
+             "sentiment": f["sentiment"], "ca": f["ca"], "price_med": f["price_med"]}
+        sent = f["sentiment"] or 0
+        if f["demand_per_cigar"] > med_dpc and f["supply"] < med_sup and sent >= 70:
+            expand.append({
+                "family": f["family"], "color": f["color"],
+                "score": round(f["demand_per_cigar"] * sent / max(f["supply"], 1), 1),
+                "confidence": _conf(f["supply"]), "metrics": m,
+                "reason": (f"High appetite ({f['demand_per_cigar']} comments/cigar) but only "
+                           f"{f['supply']} cigars carry it, and reception is strong "
+                           f"(sentiment {f['sentiment']}, CA {f['ca']}). Under-served niche."),
+                "proof": f["top"][:3]})
+        elif f["supply"] > med_sup and f["demand_per_cigar"] < med_dpc:
+            ease.append({
+                "family": f["family"], "color": f["color"], "metrics": m,
+                "reason": (f"{f['supply']} cigars already offer it but per-cigar discussion is "
+                           f"low ({f['demand_per_cigar']}) — crowded, hard to stand out.")})
+        if sent and sent < 70:
+            risk.append({
+                "family": f["family"], "color": f["color"], "metrics": m,
+                "reason": (f"Discussed ({f['demand']} comments) but reception is lukewarm "
+                           f"(sentiment {f['sentiment']}) — quality/expectation risk.")})
+    expand.sort(key=lambda x: -x["score"])
+    return {"expand": expand, "ease": ease, "risk": risk,
+            "value": _value_picks(), "built_at": fd.get("built_at")}
+
+
+def refresh_prescriptive() -> dict:
+    data = prescriptive()
+    _db().analytics_cache.replace_one(
+        {"_id": "prescriptive"}, {"_id": "prescriptive", "data": data}, upsert=True)
+    return data
+
+
+def prescriptive_cached() -> dict:
+    doc = _db().analytics_cache.find_one({"_id": "prescriptive"})
+    if doc and doc.get("data"):
+        return doc["data"]
+    return refresh_prescriptive()
