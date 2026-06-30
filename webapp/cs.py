@@ -265,7 +265,14 @@ def cigar_detail(pid: int) -> dict | None:
     users = (d.get("ratings") or {}).get("users") or {}
     v0 = (d.get("variants") or [{}])[0]
     notes = d.get("taste_profile", {}).get("notes", [])
+    # flavor radar = catalog tasting-note profile BLENDED with the flavor profile YouTube
+    # reviewers describe (commentary.analytics.flavor, 0-100) — mean of available signals/family
     radar_src = d.get("taste_profile", {}).get("radar", [])
+    _blend = {r["family"]: [r["value"]] for r in radar_src}
+    for f in ((d.get("commentary") or {}).get("analytics") or {}).get("flavor", []):
+        if (f.get("value") or 0) > 0:
+            _blend.setdefault(f["family"], []).append(f["value"] / 100.0)
+    radar_src = [{"family": fam, "value": sum(vs) / len(vs)} for fam, vs in _blend.items()]
     out = {
         "id": pid, "name": d.get("name"),
         "description": (v0.get("name") and next((v.get("name") for v in d["variants"]), None)),

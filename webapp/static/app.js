@@ -355,13 +355,13 @@ async function openCsDetail(pid){
       <div class="slot"><div class="lbl">Shade</div><div class="chips">${chip(d.shade)||'<span class="chip">—</span>'}</div></div>
       <div class="slot"><div class="lbl">Strength</div><div class="chips">${chip(d.strength)||'<span class="chip">—</span>'}</div></div>
     </div>
-    ${d.vision?`<div class="sectit">Seen in photos <span class="honest">Qwen2.5‑VL</span>${d.vision.photo_verified?' <span class="verified">📷 band verified</span>':''}</div>
+    ${d.vision?`<div class="sectit">Seen in photos${d.vision.photo_verified?' <span class="verified">📷 band verified</span>':''}</div>
       <div class="chips">${[].concat(
         (d.vision.types||[]).map(x=>`<span class="chip">${esc(x)}</span>`),
         (d.vision.colors||[]).map(x=>`<span class="chip region">${esc(x)} band</span>`),
         (d.vision.motifs||[]).map(x=>`<span class="chip leaf">${esc(x)}</span>`)
       ).join("")||'<span class="chip">—</span>'}</div>`:""}
-    ${d.analytics?`<div class="sectit">Community Sentiment</div>
+    ${d.analytics?`<div class="sectit">Community Sentiment <span class="honest">${(d.analytics.n_comments||0).toLocaleString()} reviews</span></div>
       <div class="radarwrap">${spiderSVG(d.analytics.radar,"#b9863f")}</div>
       <div class="csentline"><span class="bigscore">${esc(d.analytics.overall)}</span><span class="sub">/100 overall</span></div>
       ${d.analytics.consensus?`<div class="consensus">${esc(d.analytics.consensus)}</div>`:""}`:""}

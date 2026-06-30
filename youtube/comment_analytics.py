@@ -31,6 +31,8 @@ MIN_COMMENTS = int(os.environ.get("CA_MIN_COMMENTS", "4"))
 MAX_COMMENTS = int(os.environ.get("CA_MAX_COMMENTS", "45"))
 BATCH = int(os.environ.get("CA_BATCH", "8"))
 AXES = ["Flavor", "Construction", "Draw", "Burn", "Aroma", "Value"]
+FLAVOR_FAMS = ["Sweet/Dessert", "Nutty", "Spice", "Earth/Wood", "Coffee/Roast",
+               "Floral/Citrus", "Barrel"]
 FORCE = "--force" in sys.argv
 
 
@@ -101,12 +103,15 @@ def _analyze(d):
     prompt = (
         f"Community comments & reviews about the cigar \"{name}\" (cigar forum + YouTube):\n"
         f"{numbered}\n\n"
-        f"Rate how the COMMUNITY feels on each aspect from 0-100 (50 = mixed/neutral, "
-        f"higher = more positive). Only judge from what's actually said; if an aspect isn't "
-        f"discussed, use 50. Aspects: {', '.join(AXES)}. Also give overall sentiment 0-100 and "
-        f"a one-sentence consensus. Output JSON only:\n"
+        f"1) Rate how the COMMUNITY feels on each aspect 0-100 (50 = mixed/neutral, higher = "
+        f"more positive; if not discussed use 50). Aspects: {', '.join(AXES)}. Plus overall "
+        f"sentiment 0-100 and a one-sentence consensus.\n"
+        f"2) Rate the FLAVOR PROFILE the reviewers actually describe, 0-100 intensity per family "
+        f"(0 = not mentioned): {', '.join(FLAVOR_FAMS)}.\n"
+        f"Output JSON only:\n"
         f'{{"Flavor":n,"Construction":n,"Draw":n,"Burn":n,"Aroma":n,"Value":n,'
-        f'"overall":n,"consensus":"..."}}')
+        f'"overall":n,"consensus":"...","flavor":{{"Sweet/Dessert":n,"Nutty":n,"Spice":n,'
+        f'"Earth/Wood":n,"Coffee/Roast":n,"Floral/Citrus":n,"Barrel":n}}}}')
     body = {"model": LLM_MODEL, "temperature": 0, "max_tokens": 250,
             "messages": [{"role": "user", "content": prompt}]}
     for _ in range(3):
@@ -115,8 +120,12 @@ def _analyze(d):
             m = re.search(r"\{.*\}", r.json()["choices"][0]["message"]["content"], re.S)
             j = json.loads(m.group(0))
             radar = [{"axis": a, "value": max(0, min(100, int(j.get(a, 50))))} for a in AXES]
+            fj = j.get("flavor") or {}
+            flavor = [{"family": f, "value": max(0, min(100, int(fj.get(f, 0) or 0)))}
+                      for f in FLAVOR_FAMS]
             return {"_id": d["_id"], "analytics": {
-                "radar": radar, "overall": max(0, min(100, int(j.get("overall", 50)))),
+                "radar": radar, "flavor": flavor,
+                "overall": max(0, min(100, int(j.get("overall", 50)))),
                 "consensus": (j.get("consensus") or "")[:300],
                 "n_comments": len(coms), "built_at": datetime.now(timezone.utc).isoformat()}}
         except Exception:
