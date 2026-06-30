@@ -28,7 +28,7 @@ DB = MongoClient("mongodb://127.0.0.1:27017").cigar_master
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8000/v1/chat/completions")
 LLM_MODEL = os.environ.get("LLM_MODEL", "qwen3-30b")
 MIN_COMMENTS = int(os.environ.get("CA_MIN_COMMENTS", "4"))
-MAX_COMMENTS = int(os.environ.get("CA_MAX_COMMENTS", "45"))
+MAX_COMMENTS = int(os.environ.get("CA_MAX_COMMENTS", "60"))
 BATCH = int(os.environ.get("CA_BATCH", "8"))
 AXES = ["Flavor", "Construction", "Draw", "Burn", "Aroma", "Value"]
 FLAVOR_FAMS = ["Sweet/Dessert", "Nutty", "Spice", "Earth/Wood", "Coffee/Roast",
@@ -96,9 +96,10 @@ def _comments(d):
 
 def _analyze(d):
     name = d.get("name")
-    coms = _comments(d)[:MAX_COMMENTS]
-    if len(coms) < MIN_COMMENTS:
+    all_coms = _comments(d)
+    if len(all_coms) < MIN_COMMENTS:
         return None   # grounding guard: never fabricate an analytic from too few/zero comments
+    coms = all_coms[:MAX_COMMENTS]   # LLM reads a sample; displayed count is the TRUE total
     numbered = "\n".join(f"- {t[:240]}" for _, t in coms)
     prompt = (
         f"Community comments & reviews about the cigar \"{name}\" (cigar forum + YouTube):\n"
@@ -127,7 +128,8 @@ def _analyze(d):
                 "radar": radar, "flavor": flavor,
                 "overall": max(0, min(100, int(j.get("overall", 50)))),
                 "consensus": (j.get("consensus") or "")[:300],
-                "n_comments": len(coms), "built_at": datetime.now(timezone.utc).isoformat()}}
+                "n_comments": len(all_coms), "n_sampled": len(coms),
+                "built_at": datetime.now(timezone.utc).isoformat()}}
         except Exception:
             continue
     return None

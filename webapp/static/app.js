@@ -373,8 +373,6 @@ async function openCsDetail(pid){
       <div class="radarwrap">${spiderSVG(d.analytics.radar,"#b9863f")}</div>
       <div class="csentline"><span class="bigscore">${esc(d.analytics.overall)}</span><span class="sub">/100 overall</span></div>
       ${d.analytics.consensus?`<div class="consensus">${esc(d.analytics.consensus)}</div>`:""}`:""}
-    ${(d.commentary&&d.commentary.themes&&d.commentary.themes.length)?`<div class="sectit">Cigars Daily themes <span class="honest">${esc(d.commentary.n_videos||0)} videos · YouTube</span></div>
-      <div class="chips" style="margin:2px 0 8px">${d.commentary.themes.map(t=>`<span class="chip leaf" title="${esc(t.summary||'')}">${esc(t.label||'')}${t.n?` ·${t.n}`:''}</span>`).join("")}</div>`:""}
     <div class="sectit">Similar cigars</div>
     <div class="simrow">${(d.similar||[]).map(s=>`
       <div class="simc" data-csid="${s.id}">

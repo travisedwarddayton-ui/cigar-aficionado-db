@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Combined enrichment across ALL channels (Cigars Daily + Cigar Vault, 641 videos), juggling
-# the single GPU: commentary (vLLM) -> map-fallback/cluster/cigar-embed (embed) -> themes+
-# sentiment (vLLM) -> steady state (embed service up for semantic search + daemons).
+# Combined enrichment across ALL channels, juggling the single GPU: commentary attribution
+# (vLLM) -> embedding-fallback map + cigar re-embed (embed) -> sentiment + flavor SPIDER
+# DIAGRAMS (vLLM) -> steady state (embed up for semantic search + daemons). No themes.
 set -uo pipefail
 cd /mnt/projects/dev/cigar-aficionado-db
 export HOME=/home/deathstar HF_HOME=/mnt/projects/cache/huggingface
@@ -19,15 +19,13 @@ $PY -c "from pymongo import MongoClient; n=MongoClient().cigar_master.video_attr
 stop_embed; start_vllm
 CA_EMBED_CLIENT=1 $PY -m youtube.commentary_graph || true
 
-echo "[finish] Phase2: embedding-fallback + re-cluster + cigar re-embed (embed service)"
+echo "[finish] Phase2: embedding-fallback + cigar re-embed (embed service)"
 stop_vllm; start_embed
 CA_EMBED_CLIENT=1 $PY -c "from youtube.commentary_graph import run_map_only; run_map_only()" || true
-CA_EMBED_CLIENT=1 $PY -m youtube.commentary_cluster || true
 CIGAR_RAW_CAP=4000 CIGAR_FORCE_REEMBED=1 CA_EMBED_CLIENT=1 $PY -m graph_layer.build_graph || true
 
-echo "[finish] Phase3: theme labels + sentiment radar (vLLM)"
+echo "[finish] Phase3: sentiment + flavor spider diagrams (vLLM)"
 stop_embed; start_vllm
-$PY -c "from youtube.commentary_cluster import label_themes_llm; label_themes_llm()" || true
 CA_EMBED_CLIENT=1 $PY -m youtube.comment_analytics --force || true
 
 echo "[finish] Phase4: steady state — embed service up (semantic search + freshness daemons)"
