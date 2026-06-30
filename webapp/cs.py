@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime, timezone
 
 from falkordb import FalkorDB
 from pymongo import MongoClient
@@ -497,3 +498,20 @@ def flavor_demand() -> dict:
                                          {"commentary.analytics.flavor.0": {"$exists": True}}]})
     return {"families": out, "total_cigars": tot_cig,
             "total_demand": sum(r["demand"] for r in out)}
+
+
+def refresh_flavor_demand() -> dict:
+    """Recompute the flavor-interest snapshot and cache it (run hourly by cron)."""
+    data = flavor_demand()
+    data["built_at"] = datetime.now(timezone.utc).isoformat()
+    _db().analytics_cache.replace_one(
+        {"_id": "flavor_demand"}, {"_id": "flavor_demand", "data": data}, upsert=True)
+    return data
+
+
+def flavor_demand_cached() -> dict:
+    """Serve the cached snapshot (fast); compute+cache on cold start."""
+    doc = _db().analytics_cache.find_one({"_id": "flavor_demand"})
+    if doc and doc.get("data"):
+        return doc["data"]
+    return refresh_flavor_demand()

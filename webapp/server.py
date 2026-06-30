@@ -241,7 +241,7 @@ def api_cs_flavorfamily(family: str, limit: int = 40):
 
 @app.get("/api/analytics/flavor-demand")
 def api_flavor_demand():
-    return _cs.flavor_demand()
+    return _cs.flavor_demand_cached()
 
 
 @app.get("/analytics")

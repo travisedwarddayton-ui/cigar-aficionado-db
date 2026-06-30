@@ -130,8 +130,11 @@ function quad(el, F){
   el.innerHTML=s;
 }
 fetch("/api/analytics/flavor-demand").then(r=>r.json()).then(d=>{
+  let ago="";
+  if(d.built_at){const mins=Math.round((Date.now()-new Date(d.built_at))/60000);
+    ago=mins<1?" · updated just now":mins<60?` · updated ${mins}m ago`:` · updated ${Math.round(mins/60)}h ago`;}
   document.getElementById("summary").textContent =
-    `${d.total_cigars.toLocaleString()} flavor-profiled cigars · ${d.total_demand.toLocaleString()} community comments`;
+    `${d.total_cigars.toLocaleString()} flavor-profiled cigars · ${d.total_demand.toLocaleString()} community comments${ago}`;
   const F=d.families;
   quad(document.getElementById("quad"), F);
   bars(document.getElementById("interest"), F, f=>f.demand,
