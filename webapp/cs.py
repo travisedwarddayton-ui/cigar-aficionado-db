@@ -9,11 +9,18 @@ retained in the Mongo doc) so the existing UI keeps working unchanged. Personal 
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 
 from falkordb import FalkorDB
 from pymongo import MongoClient
+
+# wide-strip listing thumbnails (watermark-prone, low quality) to exclude from galleries
+try:
+    _WM = set(json.load(open(os.path.join(os.path.dirname(__file__), "wm_images.json"))))
+except Exception:
+    _WM = set()
 
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb://127.0.0.1:27017")
 GRAPH_HOST = os.environ.get("CIGAR_GRAPH_HOST", "127.0.0.1")
@@ -76,7 +83,7 @@ def _ordered_images(images) -> list:
     seen, items = set(), []
     for im in (images or []):
         u = im.get("url")
-        if u and u not in seen:
+        if u and u not in seen and os.path.basename(u) not in _WM:
             seen.add(u)
             items.append(im)
     return sorted(items, key=lambda im: _img_rank(im.get("url") or ""))
