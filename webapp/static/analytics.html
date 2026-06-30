@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flavor Demand · CigarBase Analytics</title>
+<style>
+  :root{--bg:#15100b;--surf:#1c1611;--line:#3a2e20;--cream:#efe6d6;--muted:#9a8053;--gold:#c9a35a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
+  header{padding:22px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0;color:var(--gold);font-weight:600}
+  .sub{color:var(--muted);font-size:13px}
+  a.back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:7px 13px;border-radius:20px}
+  a.back:hover{color:var(--gold);border-color:var(--gold)}
+  main{max-width:1000px;margin:0 auto;padding:20px}
+  .card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  .card h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;margin:0 0 4px;color:var(--cream);font-weight:600}
+  .card .note{color:var(--muted);font-size:12px;margin-bottom:14px}
+  /* demand bars */
+  .row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;margin:9px 0}
+  .fname{font-size:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+  .track{background:#120d08;border-radius:7px;height:26px;position:relative;overflow:hidden}
+  .bar{height:100%;border-radius:7px;min-width:2px;transition:width .6s ease}
+  .val{font-variant-numeric:tabular-nums;font-size:13px;color:var(--cream);white-space:nowrap}
+  .val small{color:var(--muted)}
+  /* family detail cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .fam{background:var(--surf);border:1px solid var(--line);border-top-width:3px;border-radius:12px;padding:14px}
+  .fam h3{margin:0 0 10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:12px}
+  .stat{background:#120d08;border-radius:8px;padding:7px 10px}
+  .stat .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:18px;font-variant-numeric:tabular-nums}
+  .top{font-size:12px;color:var(--muted)}
+  .top div{padding:3px 0;border-top:1px solid var(--line);color:var(--cream);display:flex;justify-content:space-between;gap:8px}
+  .top .c{color:var(--muted);font-variant-numeric:tabular-nums}
+  .loading{color:var(--muted);padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Flavor Demand</h1>
+  <span class="sub" id="summary"></span>
+  <a class="back" href="/">‹ back to CigarBase</a>
+</header>
+<main>
+  <div class="card">
+    <h2>Demand by flavor family</h2>
+    <div class="note">Demand = total community discussion volume (comments &amp; reviews) on cigars expressing each flavor. ◑ = avg community sentiment.</div>
+    <div id="demand" class="loading">loading…</div>
+  </div>
+  <div class="card">
+    <h2>Demand pressure</h2>
+    <div class="note">Comments per cigar — how intensely each flavor is discussed relative to how many cigars carry it. High = strong appetite, thinner supply.</div>
+    <div id="pressure"></div>
+  </div>
+  <div class="card" style="background:none;border:none;padding:0">
+    <div id="cards" class="grid"></div>
+  </div>
+</main>
+<script>
+const fmt=n=>n>=1000?(n/1000).toFixed(1)+"k":(""+n);
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function bars(el, items, valOf, labelOf){
+  const max=Math.max(...items.map(valOf),1);
+  el.innerHTML=items.map(f=>`<div class="row">
+    <div class="fname"><span class="dot" style="background:${f.color}"></span>${esc(f.family)}</div>
+    <div class="track"><div class="bar" style="width:${Math.max(2,100*valOf(f)/max)}%;background:${f.color}"></div></div>
+    <div class="val">${labelOf(f)}</div>
+  </div>`).join("");
+}
+fetch("/api/analytics/flavor-demand").then(r=>r.json()).then(d=>{
+  document.getElementById("summary").textContent =
+    `${d.total_cigars.toLocaleString()} flavor-profiled cigars · ${d.total_demand.toLocaleString()} community comments`;
+  const F=d.families;
+  bars(document.getElementById("demand"), F, f=>f.demand,
+    f=>`${fmt(f.demand)} <small>· ${f.supply} cigars${f.sentiment!=null?` · ◑${f.sentiment}`:""}</small>`);
+  const byPressure=[...F].sort((a,b)=>b.demand_per_cigar-a.demand_per_cigar);
+  bars(document.getElementById("pressure"), byPressure, f=>f.demand_per_cigar,
+    f=>`${f.demand_per_cigar} <small>/ cigar</small>`);
+  document.getElementById("cards").innerHTML=F.map(f=>`
+    <div class="fam" style="border-top-color:${f.color}">
+      <h3 style="color:${f.color}">${esc(f.family)}</h3>
+      <div class="stats">
+        <div class="stat"><div class="k">Demand</div><div class="v">${fmt(f.demand)}</div></div>
+        <div class="stat"><div class="k">Supply</div><div class="v">${f.supply}</div></div>
+        <div class="stat"><div class="k">Sentiment</div><div class="v">${f.sentiment!=null?f.sentiment:"—"}</div></div>
+        <div class="stat"><div class="k">Avg CA</div><div class="v">${f.ca!=null?f.ca:"—"}</div></div>
+        <div class="stat"><div class="k">Avg price</div><div class="v">${f.price!=null?"$"+f.price:"—"}</div></div>
+        <div class="stat"><div class="k">Intensity</div><div class="v">${f.intensity}</div></div>
+      </div>
+      ${f.top.length?`<div class="top"><div style="border:none;color:var(--muted)">Most discussed</div>${
+        f.top.map(t=>`<div><span>${esc(t.name)}</span><span class="c">${t.comments}</span></div>`).join("")}</div>`:""}
+    </div>`).join("");
+}).catch(e=>{document.getElementById("demand").textContent="failed to load: "+e;});
+</script>
+</body>
+</html>

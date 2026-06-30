@@ -416,3 +416,70 @@ def search(q: str, limit: int = 24) -> dict:
         except Exception:
             pass
     return {"items": items[:limit], "semantic": semantic}
+
+
+def flavor_demand() -> dict:
+    """Flavor-DEMAND analytic per family: supply (# cigars), demand (community comment volume),
+    sentiment, rating, price, intensity, and the most-discussed cigars. Family membership =
+    catalog tasting notes OR the YouTube-derived flavor profile (analytics.flavor >= 40)."""
+    c = _cigars()
+    fam = {f: {"supply": 0, "demand": 0, "sent_sum": 0, "sent_n": 0, "ca_sum": 0, "ca_n": 0,
+               "price_sum": 0, "price_n": 0, "inten_sum": 0.0, "top": []} for f in FAMILY_COLOR}
+    cur = c.find({"$or": [{"taste_profile.notes.0": {"$exists": True}},
+                          {"commentary.analytics.flavor.0": {"$exists": True}}]},
+                 {"name": 1, "variants": 1, "taste_profile.notes": 1, "ratings": 1,
+                  "commentary.analytics": 1})
+    for d in cur:
+        an = (d.get("commentary") or {}).get("analytics") or {}
+        nc = an.get("n_comments", 0) or 0
+        sent = an.get("overall")
+        cas = [x.get("score") for x in (d.get("ratings", {}).get("ca") or [])
+               if isinstance(x.get("score"), (int, float))]
+        ca = max(cas) if cas else None
+        price = next((v.get("price_single") for v in (d.get("variants") or [])
+                      if v.get("price_single") is not None), None)
+        members = {}
+        for n in (d.get("taste_profile", {}).get("notes") or []):
+            if n.get("family"):
+                members[n["family"]] = max(members.get(n["family"], 0), n.get("weight", 0) or 0)
+        for fl in (an.get("flavor") or []):
+            if (fl.get("value") or 0) >= 40:
+                members[fl["family"]] = max(members.get(fl["family"], 0), fl["value"] / 100.0)
+        sku = _rep_sku(d)
+        for f, inten in members.items():
+            if f not in fam:
+                continue
+            x = fam[f]
+            x["supply"] += 1
+            x["demand"] += nc
+            x["inten_sum"] += inten
+            if sent is not None:
+                x["sent_sum"] += sent
+                x["sent_n"] += 1
+            if ca is not None:
+                x["ca_sum"] += ca
+                x["ca_n"] += 1
+            if price is not None:
+                x["price_sum"] += price
+                x["price_n"] += 1
+            if sku is not None and nc > 0:
+                x["top"].append((nc, d.get("name"), sku))
+    out = []
+    for f, x in fam.items():
+        if not x["supply"]:
+            continue
+        x["top"].sort(reverse=True)
+        out.append({
+            "family": f, "color": FAMILY_COLOR.get(f, "#c9a35a"),
+            "supply": x["supply"], "demand": x["demand"],
+            "demand_per_cigar": round(x["demand"] / x["supply"], 1),
+            "sentiment": round(x["sent_sum"] / x["sent_n"]) if x["sent_n"] else None,
+            "ca": round(x["ca_sum"] / x["ca_n"], 1) if x["ca_n"] else None,
+            "price": round(x["price_sum"] / x["price_n"], 2) if x["price_n"] else None,
+            "intensity": round(x["inten_sum"] / x["supply"], 2),
+            "top": [{"name": n, "id": s, "comments": cc} for cc, n, s in x["top"][:6]]})
+    out.sort(key=lambda r: -r["demand"])
+    tot_cig = c.count_documents({"$or": [{"taste_profile.notes.0": {"$exists": True}},
+                                         {"commentary.analytics.flavor.0": {"$exists": True}}]})
+    return {"families": out, "total_cigars": tot_cig,
+            "total_demand": sum(r["demand"] for r in out)}

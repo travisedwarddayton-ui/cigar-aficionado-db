@@ -239,6 +239,17 @@ def api_cs_flavorfamily(family: str, limit: int = 40):
     return _cs.cigars_for_family(family, limit=min(limit, 60))
 
 
+@app.get("/api/analytics/flavor-demand")
+def api_flavor_demand():
+    return _cs.flavor_demand()
+
+
+@app.get("/analytics")
+def analytics_page():
+    from fastapi.responses import FileResponse
+    return FileResponse(os.path.join(STATIC, "analytics.html"))
+
+
 @app.get("/api/cs/cigar/{pid}")
 def api_cs_cigar(pid: int):
     d = _cs.cigar_detail(pid)
