@@ -20,7 +20,7 @@ from pymongo import MongoClient
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = HERE + "/audio"
 META = HERE + "/meta"
-CHANNEL = "Cigars Daily"
+CHANNEL = os.environ.get("CIGAR_YT_CHANNEL", "Cigars Daily")
 MODEL = os.environ.get("YT_WHISPER_MODEL", "distil-large-v3")
 DEVICE = os.environ.get("YT_WHISPER_DEVICE", "cuda")
 COMPUTE = os.environ.get("YT_WHISPER_COMPUTE", "float16" if DEVICE == "cuda" else "int8")

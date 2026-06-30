@@ -21,8 +21,10 @@ from youtube.transcribe import (AUDIO, META, CHANNEL, MODEL, DEVICE, COMPUTE, BA
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARCHIVE = HERE + "/archive.txt"
 COOKIES = HERE + "/cookies.txt"   # exported Firefox jar (age-restricted videos need login)
-CH_URL = "https://www.youtube.com/channel/UCmsHB4Gx7rYOaAP25d76C3w/videos"
+CH_URL = os.environ.get("CIGAR_YT_CHANNEL_URL",
+                        "https://www.youtube.com/channel/UCmsHB4Gx7rYOaAP25d76C3w/videos")
 DELAY = int(os.environ.get("SERIAL_DELAY", "12"))
+KEEP_AUDIO = os.environ.get("YT_KEEP_AUDIO", "0") == "1"  # default: delete audio after transcribe
 CHUNK = int(os.environ.get("YT_CHUNK", "0"))   # >0: stop after N transcribed (for orchestrator)
 
 
@@ -99,6 +101,11 @@ def main():
             coll.replace_one({"_id": vid}, doc, upsert=True)
             with open(ARCHIVE, "a") as a:
                 a.write(f"youtube {vid}\n")
+            if not KEEP_AUDIO:           # disk hygiene: transcript is in Mongo, audio redundant
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
             done += 1
             print(f"[serial] {i}/{len(remaining)} {vid} OK '{(meta.get('title') or '')[:45]}' "
                   f"{len(parts)} segs, {doc['n_comments']} comments (done={done})", flush=True)

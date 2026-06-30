@@ -408,7 +408,25 @@ document.addEventListener("click", async (e)=>{
   const card=t.closest(".card"); if(card) return openDetail(card.dataset.id);
 });
 
-$("#q").addEventListener("input",debounce(e=>{ state.q=e.target.value.trim(); if(state.view!=="browse")setView("browse"); loadGrid(); },300));
+const _sr=$("#searchresults");
+function hideSearch(){ _sr.style.display="none"; _sr.innerHTML=""; }
+$("#q").addEventListener("input",debounce(async e=>{
+  const q=e.target.value.trim();
+  if(q.length<2){ hideSearch(); return; }
+  let d; try{ d=await api("/api/search?q="+encodeURIComponent(q)); }catch(_){ return; }
+  if(!d.items||!d.items.length){ _sr.innerHTML=`<div class="sr-empty">No cigars match “${esc(q)}”.</div>`; _sr.style.display="block"; return; }
+  _sr.innerHTML=`${d.semantic?'<div class="sr-mode">semantic + name match</div>':'<div class="sr-mode">name match</div>'}`+
+    d.items.map(c=>`<div class="sr-item" data-csid="${c.id}">
+      ${c.img?`<img loading="lazy" src="${c.img}" alt="">`:`<div class="sr-noimg">🚬</div>`}
+      <div class="sr-txt"><div class="sr-name">${esc(c.name)}</div>
+        <div class="sr-meta">${[c.brand,c.ca_score?'CA '+c.ca_score:'',c.sentiment?'♥ '+c.sentiment:''].filter(Boolean).map(esc).join(' · ')}</div></div>
+    </div>`).join("");
+  _sr.style.display="block";
+},300));
+$("#q").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.target.value=""; hideSearch(); }});
+document.addEventListener("click",e=>{ if(!e.target.closest(".search")) hideSearch(); });
+// clicking a result uses the global [data-csid] handler (openCsDetail); just close the dropdown after
+_sr.addEventListener("click",()=>{ setTimeout(hideSearch,30); $("#q").value=""; });
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; loadGrid(); });
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view) setView(b.dataset.view); }));
 

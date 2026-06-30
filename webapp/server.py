@@ -185,6 +185,11 @@ def api_cs_feed(offset: int = 0, limit: int = 20):
     return _cs.feed(offset=offset, limit=min(limit, 40))
 
 
+@app.get("/api/search")
+def api_search(q: str = "", limit: int = 24):
+    return _cs.search(q, limit=min(limit, 40))
+
+
 @app.get("/api/cs/facets")
 def api_cs_facets():
     return _cs.facets()

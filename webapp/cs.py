@@ -10,6 +10,7 @@ retained in the Mongo doc) so the existing UI keeps working unchanged. Personal 
 from __future__ import annotations
 
 import os
+import re
 
 from falkordb import FalkorDB
 from pymongo import MongoClient
@@ -336,3 +337,51 @@ def cigar_detail(pid: int) -> dict | None:
     except Exception:
         out["similar"] = []
     return out
+
+
+def search(q: str, limit: int = 24) -> dict:
+    """Global cigar search: exact name/brand text matches first, then SEMANTIC neighbours via
+    the 4096-d cigar embeddings (when the embed service is up — degrades to text-only if not).
+    Returns clickable cards (id = representative sku)."""
+    q = (q or "").strip()
+    if not q:
+        return {"items": [], "semantic": False}
+    c = _cigars()
+    seen, items = set(), []
+
+    def add(d, why):
+        sku = _rep_sku(d)
+        if sku is None or sku in seen:
+            return
+        seen.add(sku)
+        ca = (d.get("ratings") or {}).get("ca") or []
+        scores = [x.get("score") for x in ca if isinstance(x.get("score"), (int, float))]
+        an = (d.get("commentary") or {}).get("analytics") or {}
+        items.append({"id": sku, "name": d.get("name"), "brand": d.get("brand"),
+                      "img": _primary_img(d.get("images")),
+                      "ca_score": max(scores) if scores else None,
+                      "sentiment": an.get("overall"), "match": why})
+
+    rx = {"$regex": re.escape(q), "$options": "i"}
+    for d in c.find({"kind": "catalog", "$or": [{"name": rx}, {"brand": rx}]}).limit(limit):
+        add(d, "name")
+
+    semantic = False
+    if len(items) < limit:
+        try:
+            from graphsync import embedder
+            vec = embedder.embed_texts([q])[0]
+            rows = _graph().query(
+                "CALL db.idx.vector.queryNodes('Cigar','embedding',$k,vecf32($v)) "
+                "YIELD node, score RETURN node.id ORDER BY score LIMIT $k",
+                {"v": vec, "k": limit * 2}).result_set
+            semantic = True
+            for (nid,) in rows:
+                d = c.find_one({"_id": nid})
+                if d:
+                    add(d, "semantic")
+                if len(items) >= limit:
+                    break
+        except Exception:
+            pass
+    return {"items": items[:limit], "semantic": semantic}
