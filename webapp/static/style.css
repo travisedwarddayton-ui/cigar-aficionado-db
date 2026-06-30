@@ -225,7 +225,13 @@ aside{padding:20px 18px;border-right:1px solid var(--line);position:sticky;top:6
 .wheel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .fam{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surf);
   border-top:3px solid var(--fc)}
-.fam-h{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--fc);margin-bottom:9px}
+.fam-h{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--fc);margin-bottom:9px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;cursor:pointer;
+  background:none;border:none;border-bottom:1px solid transparent;padding:0 0 4px;text-align:left}
+.fam-h:hover,.fam-h.on{border-bottom-color:var(--fc)}
+.fam-all{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.04em;opacity:0;transition:opacity .15s}
+.fam-h:hover .fam-all,.fam-h.on .fam-all{opacity:1}
 .fam-notes{display:flex;flex-wrap:wrap;gap:6px}
 .fnote{display:inline-flex;align-items:center;gap:6px;background:var(--surf2);
   border:1px solid var(--line);color:var(--cream);padding:5px 10px;border-radius:16px;font-size:12.5px}

@@ -139,6 +139,23 @@ def cigars_for_flavor(note: str, limit: int = 30) -> dict:
     return {"note": note, "count": len(items), "items": items}
 
 
+def cigars_for_family(family: str, limit: int = 40) -> dict:
+    """All cigars whose tasting notes fall in a flavor FAMILY (the whole wheel section),
+    ranked by total weight in that family."""
+    c = _cigars()
+    total = c.count_documents({"taste_profile.notes.family": family})
+    items = []
+    for d in c.find({"taste_profile.notes.family": family}).limit(limit * 3):
+        w = sum(n.get("weight", 0) for n in d["taste_profile"]["notes"]
+                if n.get("family") == family)
+        items.append({"id": _rep_sku(d), "name": d.get("name"), "brand": d.get("brand"),
+                      "strength": d.get("strength"),
+                      "img": _primary_img(d.get("images")), "weight": w})
+    items = [i for i in items if i["id"] is not None]
+    items.sort(key=lambda x: -(x["weight"] or 0))
+    return {"family": family, "count": total, "items": items[:limit]}
+
+
 # ---------------------------------------------------------------- facets
 _FACETS = [("brand", "$brand"), ("origin", "$origin"), ("wrapper", "$wrapper"),
            ("strength", "$strength")]

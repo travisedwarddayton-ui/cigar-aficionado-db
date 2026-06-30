@@ -234,6 +234,11 @@ def api_cs_flavor(note: str, limit: int = 30):
     return _cs.cigars_for_flavor(note, limit=min(limit, 60))
 
 
+@app.get("/api/cs/flavorfamily")
+def api_cs_flavorfamily(family: str, limit: int = 40):
+    return _cs.cigars_for_family(family, limit=min(limit, 60))
+
+
 @app.get("/api/cs/cigar/{pid}")
 def api_cs_cigar(pid: int):
     d = _cs.cigar_detail(pid)

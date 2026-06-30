@@ -273,11 +273,19 @@ async function loadWheel(){
   const d=await api("/api/cs/flavorwheel");
   $("#wheel").innerHTML=d.families.map(f=>`
     <div class="fam" style="--fc:${f.color}">
-      <div class="fam-h">${esc(f.family)}</div>
+      <button class="fam-h" data-family="${esc(f.family)}">${esc(f.family)}<span class="fam-all">view all ›</span></button>
       <div class="fam-notes">${f.notes.map(n=>
         `<button class="fnote" data-flavor="${esc(n.name)}">${esc(n.name)}<span class="fn-n">${n.n}</span></button>`
       ).join("")}</div>
     </div>`).join("");
+}
+async function selectFamily(fam){
+  document.querySelectorAll(".fnote").forEach(b=>b.classList.remove("on"));
+  document.querySelectorAll(".fam-h").forEach(b=>b.classList.toggle("on",b.dataset.family===fam));
+  $("#flavresult").innerHTML=`<div class="sub" style="padding:8px 2px">loading “${esc(fam)}” cigars…</div>`;
+  const d=await api("/api/cs/flavorfamily?family="+encodeURIComponent(fam));
+  $("#flavresult").innerHTML=`<div class="count">${d.count} cigars in “${esc(fam)}”</div>
+    <div class="grid">${d.items.map(csCard).join("")}</div>`;
 }
 async function selectFlavor(note){
   document.querySelectorAll(".fnote").forEach(b=>b.classList.toggle("on",b.dataset.flavor===note));
@@ -391,6 +399,7 @@ document.addEventListener("click", async (e)=>{
   if(t.dataset.exp){ state.expanded[t.dataset.exp]=!state.expanded[t.dataset.exp]; renderFacets(); return; }
   if(t.dataset.clear){ state.filters[t.dataset.clear]=null; renderFacets(); loadGrid(); return; }
   if(t.dataset.ctoggle){ return toggleComments(t.dataset.ctoggle); }
+  const famh=t.closest("[data-family]"); if(famh){ return selectFamily(famh.dataset.family); }
   if(t.dataset.flavor){ return selectFlavor(t.dataset.flavor); }
   if(t.dataset.csrm){ await fetch("/api/cs/humidor/"+t.dataset.csrm,{method:"DELETE"}); return loadHumidor(); }
   if(t.dataset.cshum){ const id=t.dataset.cshum, inh=t.dataset.in==="1";
