@@ -418,13 +418,24 @@ def search(q: str, limit: int = 24) -> dict:
     return {"items": items[:limit], "semantic": semantic}
 
 
+def _pct(vals, p):
+    if not vals:
+        return None
+    s = sorted(vals)
+    k = (len(s) - 1) * p / 100.0
+    lo = int(k)
+    hi = min(lo + 1, len(s) - 1)
+    return round(s[lo] + (s[hi] - s[lo]) * (k - lo), 2)
+
+
 def flavor_demand() -> dict:
     """Flavor-DEMAND analytic per family: supply (# cigars), demand (community comment volume),
     sentiment, rating, price, intensity, and the most-discussed cigars. Family membership =
     catalog tasting notes OR the YouTube-derived flavor profile (analytics.flavor >= 40)."""
     c = _cigars()
     fam = {f: {"supply": 0, "demand": 0, "sent_sum": 0, "sent_n": 0, "ca_sum": 0, "ca_n": 0,
-               "price_sum": 0, "price_n": 0, "inten_sum": 0.0, "top": []} for f in FAMILY_COLOR}
+               "price_sum": 0, "price_n": 0, "inten_sum": 0.0, "prices": [], "top": []}
+           for f in FAMILY_COLOR}
     cur = c.find({"$or": [{"taste_profile.notes.0": {"$exists": True}},
                           {"commentary.analytics.flavor.0": {"$exists": True}}]},
                  {"name": 1, "variants": 1, "taste_profile.notes": 1, "ratings": 1,
@@ -462,6 +473,7 @@ def flavor_demand() -> dict:
             if price is not None:
                 x["price_sum"] += price
                 x["price_n"] += 1
+                x["prices"].append(price)
             if sku is not None and nc > 0:
                 x["top"].append((nc, d.get("name"), sku))
     out = []
@@ -476,6 +488,8 @@ def flavor_demand() -> dict:
             "sentiment": round(x["sent_sum"] / x["sent_n"]) if x["sent_n"] else None,
             "ca": round(x["ca_sum"] / x["ca_n"], 1) if x["ca_n"] else None,
             "price": round(x["price_sum"] / x["price_n"], 2) if x["price_n"] else None,
+            "price_med": _pct(x["prices"], 50), "price_lo": _pct(x["prices"], 25),
+            "price_hi": _pct(x["prices"], 75),
             "intensity": round(x["inten_sum"] / x["supply"], 2),
             "top": [{"name": n, "id": s, "comments": cc} for cc, n, s in x["top"][:6]]})
     out.sort(key=lambda r: -r["demand"])
