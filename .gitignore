@@ -19,3 +19,7 @@ youtube/*.npz
 youtube/archive.txt
 youtube/meta_archive.txt
 uploads/
+
+# sensitive: YouTube auth cookies
+youtube/cookies.txt
+youtube/catalog_name_emb.npz
