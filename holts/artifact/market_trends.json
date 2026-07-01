@@ -1,0 +1,385 @@
+{
+  "generated_for": "Holt's / cigar market",
+  "corpus": "attributed community-social posts (single-platform sample)",
+  "window": "recent 2025-26 vs baseline 2023-24",
+  "n_tracked": 13352,
+  "caveat": "Face-valid buzz velocity; NOT yet validated as a leading indicator of sales. Single-platform sample. Directional market attention, not a forecast.",
+  "hot": [
+    {
+      "cigar": "My Father Blue Toro ",
+      "recent": 54,
+      "base": 0,
+      "ratio": 55.0,
+      "market_score": 75,
+      "lead_aspect": "Draw",
+      "why": "The community generally views the My Father Blue as a smooth, well-balanced cigar with pleasant cocoa and wood notes, appreciating its consistent draw and burn, though some find it too mild and slight"
+    },
+    {
+      "cigar": "My Father Blue Robusto ",
+      "recent": 50,
+      "base": 0,
+      "ratio": 51.0,
+      "market_score": 75,
+      "lead_aspect": "Draw",
+      "why": "The community generally views the My Father Blue as a smooth, well-balanced cigar with pleasant cocoa and wood notes, appreciating its consistent draw and burn, though some find it too mild and slight"
+    },
+    {
+      "cigar": "My Father Blue Toro Gordo ",
+      "recent": 31,
+      "base": 0,
+      "ratio": 32.0,
+      "market_score": 75,
+      "lead_aspect": "Draw",
+      "why": "The community generally views the My Father Blue as a smooth, well-balanced cigar with pleasant cocoa and wood notes, appreciating its consistent draw and burn, though some find it too mild and slight"
+    },
+    {
+      "cigar": "West Tampa Tobacco Company Devil Crab Figurado Pig Tail ",
+      "recent": 30,
+      "base": 0,
+      "ratio": 31.0,
+      "market_score": 70,
+      "lead_aspect": "Flavor",
+      "why": "The community generally enjoys the Devil Crab for its rich chocolate and spice flavors, strong burn, and good value, though draw and construction are seen as inconsistent, with mixed feedback overall."
+    },
+    {
+      "cigar": "Diesel Unlimited d.6",
+      "recent": 29,
+      "base": 0,
+      "ratio": 30.0,
+      "market_score": 76,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Diesel Unlimited for its bold, complex, and enjoyable flavor profile\u2014especially notes of graham cracker, cedar, leather, and chocolate\u2014though some mention inco"
+    },
+    {
+      "cigar": "Montecristo Espada Guard ",
+      "recent": 25,
+      "base": 4,
+      "ratio": 5.2,
+      "market_score": 83,
+      "lead_aspect": "Construction",
+      "why": "The Montecristo Espada is widely praised for its smooth, flavorful profile, excellent construction, and consistent burn, though opinions on aroma and depth of flavor vary slightly; most agree it offer"
+    },
+    {
+      "cigar": "AJ Fernandez 20th Anniversary Toro ",
+      "recent": 24,
+      "base": 1,
+      "ratio": 12.5,
+      "market_score": 80,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the AJ Fernandez 20th Anniversary Toro for its rich, evolving flavor profile and excellent value, with strong enthusiasm despite minor concerns about wrapper fragi"
+    },
+    {
+      "cigar": "Cohiba Rubicon Box-Pressed Robusto ",
+      "recent": 23,
+      "base": 0,
+      "ratio": 24.0,
+      "market_score": 83,
+      "lead_aspect": "Value",
+      "why": "The Cohiba Rubicon is widely praised for its excellent flavor, smooth profile, and outstanding value, with strong community support for its affordability and quality, though some note inconsistent dra"
+    },
+    {
+      "cigar": "Rocky Patel Quarter Century Robusto ",
+      "recent": 21,
+      "base": 0,
+      "ratio": 22.0,
+      "market_score": 80,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds the Rocky Patel Quarter Century in high regard, praising its smooth, sweet flavor and excellent value, though some note minor inconsistencies in burn and construction."
+    },
+    {
+      "cigar": "Rocky Patel Emerald Robusto ",
+      "recent": 21,
+      "base": 0,
+      "ratio": 22.0,
+      "market_score": 78,
+      "lead_aspect": "Flavor",
+      "why": "The Rocky Patel Emerald is widely praised for its smooth, balanced flavor and excellent draw, with strong positive sentiment on construction and burn, though value is seen as slightly mixed due to pri"
+    },
+    {
+      "cigar": "Rocky Patel Decade Toro ",
+      "recent": 19,
+      "base": 3,
+      "ratio": 5.0,
+      "market_score": 76,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Rocky Patel Decade for its rich, complex flavor profile and consistent performance, with many calling it a standout favorite, though some note minor issues wit"
+    },
+    {
+      "cigar": "My Father Le Bijou 1922 Petit Robusto ",
+      "recent": 18,
+      "base": 3,
+      "ratio": 4.8,
+      "market_score": 77,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds the My Father Le Bijou 1922 in high regard, praising its rich, complex flavor and enjoyable aroma, though some note minor inconsistencies in construction and burn, with o"
+    },
+    {
+      "cigar": "Umbagog Bronzeback ",
+      "recent": 18,
+      "base": 2,
+      "ratio": 6.3,
+      "market_score": 80,
+      "lead_aspect": "Value",
+      "why": "The community overwhelmingly praises the Umbagog for its rich, memorable flavor and exceptional value, though some note inconsistent burn and minor construction issues, with strong enthusiasm for the "
+    },
+    {
+      "cigar": "Ashton VSG Sorcerer ",
+      "recent": 17,
+      "base": 2,
+      "ratio": 6.0,
+      "market_score": 82,
+      "lead_aspect": "Flavor",
+      "why": "The Ashton VSG is widely praised for its rich, complex flavor and excellent construction, with strong positive sentiment across the community, though some note a tight draw and mixed views on value."
+    },
+    {
+      "cigar": "Davidoff Chef's Edition 2025 Toro ",
+      "recent": 17,
+      "base": 0,
+      "ratio": 18.0,
+      "market_score": 82,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Davidoff Chef's Edition 2025 for its complex, balanced flavor profile and excellent construction, with many calling it a standout favorite worth reserving for "
+    }
+  ],
+  "rising": [
+    {
+      "cigar": "Arturo Fuente Maduro 8-5-8 ",
+      "recent": 48,
+      "base": 6,
+      "ratio": 7.0,
+      "market_score": 78,
+      "lead_aspect": "Value",
+      "why": "The community overwhelmingly praises the Arturo Fuente 858 Maduro for its rich, chocolatey-coffee flavor and excellent value, though construction and burn consistency are occasionally noted as inconsi"
+    },
+    {
+      "cigar": "My Father The Judge Grand Robusto ",
+      "recent": 39,
+      "base": 8,
+      "ratio": 4.4,
+      "market_score": 67,
+      "lead_aspect": "Flavor",
+      "why": "The My Father The Judge is widely seen as a powerful, complex cigar with strong flavor and aroma, though some find its construction and burn inconsistent; overall, it's respected but not universally l"
+    },
+    {
+      "cigar": "EP Carrillo Encore Majestic ",
+      "recent": 55,
+      "base": 12,
+      "ratio": 4.3,
+      "market_score": 82,
+      "lead_aspect": "Flavor",
+      "why": "The EP Carrillo Encore Majestic is widely praised for its rich, complex flavor profile and excellent construction, though its high price in the UK limits its perceived value."
+    },
+    {
+      "cigar": "Oliva Serie V Melanio Maduro Robusto ",
+      "recent": 42,
+      "base": 10,
+      "ratio": 3.9,
+      "market_score": 75,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds the Oliva Serie V Melanio Maduro in high regard, praising its rich, complex flavor and smooth profile, though opinions on value and consistency vary, with some calling it"
+    },
+    {
+      "cigar": "Arturo Fuente Maduro Double Chateau Fuente ",
+      "recent": 22,
+      "base": 5,
+      "ratio": 3.8,
+      "market_score": 78,
+      "lead_aspect": "Value",
+      "why": "The community overwhelmingly praises the Arturo Fuente 858 Maduro for its rich, chocolatey-coffee flavor and excellent value, though construction and burn consistency are occasionally noted as inconsi"
+    },
+    {
+      "cigar": "Room 101 Johnny Tobacconaut Robusto ",
+      "recent": 21,
+      "base": 5,
+      "ratio": 3.7,
+      "market_score": 85,
+      "lead_aspect": "Draw",
+      "why": "The community overwhelmingly praises the Room 101 Johnny Tobacconaut for its smooth, creamy flavor profile, excellent draw, and consistent burn, with many calling it a game-changer for Connecticut cig"
+    },
+    {
+      "cigar": "Arturo Fuente Hemingway Best Seller Natural ",
+      "recent": 33,
+      "base": 9,
+      "ratio": 3.4,
+      "market_score": 83,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Arturo Fuente Hemingway for its rich, complex flavor profile and excellent value, with strong enthusiasm for the Short Story and Classic variants, though minor"
+    },
+    {
+      "cigar": "Padron Series 3000 Maduro ",
+      "recent": 19,
+      "base": 5,
+      "ratio": 3.3,
+      "market_score": 81,
+      "lead_aspect": "Flavor",
+      "why": "The community holds the Padron Series in high regard, praising its rich flavor, excellent construction, and consistent performance, though some note supply issues affecting perceived value."
+    },
+    {
+      "cigar": "Padron Series 4000 Maduro ",
+      "recent": 18,
+      "base": 5,
+      "ratio": 3.2,
+      "market_score": 81,
+      "lead_aspect": "Flavor",
+      "why": "The community holds the Padron Series in high regard, praising its rich flavor, excellent construction, and consistent performance, though some note supply issues affecting perceived value."
+    },
+    {
+      "cigar": "CAO Brazilia Gol! ",
+      "recent": 27,
+      "base": 8,
+      "ratio": 3.1,
+      "market_score": 80,
+      "lead_aspect": "Value",
+      "why": "The CAO Brazilia is widely praised for its rich, evolving flavor profile with notes of chocolate, coffee, pepper, and earth, considered a top-tier value smoke, though some note minor inconsistencies i"
+    },
+    {
+      "cigar": "La Gloria Cubana Serie R Maduro No. 5 ",
+      "recent": 21,
+      "base": 6,
+      "ratio": 3.1,
+      "market_score": 76,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds the La Gloria Cubana Serie R Maduro No. highly, praising its bold, spicy flavor and solid construction, though some note the lack of sweetness and mixed feelings on aroma"
+    },
+    {
+      "cigar": "La Aroma de Cuba Mi Amor Reserva Maximo ",
+      "recent": 20,
+      "base": 6,
+      "ratio": 3.0,
+      "market_score": 80,
+      "lead_aspect": "Flavor",
+      "why": "The community highly praises the La Aroma de Cuba Mi Amor Reserva for its rich, complex flavor profile and pleasant aroma, though construction and draw receive more mixed feedback, with overall sentim"
+    },
+    {
+      "cigar": "Arturo Fuente Hemingway Signature Natural ",
+      "recent": 23,
+      "base": 7,
+      "ratio": 3.0,
+      "market_score": 83,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Arturo Fuente Hemingway for its rich, complex flavor profile and excellent value, with strong enthusiasm for the Short Story and Classic variants, though minor"
+    },
+    {
+      "cigar": "Alec Bradley Magic Toast Toro ",
+      "recent": 19,
+      "base": 6,
+      "ratio": 2.9,
+      "market_score": 76,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the Alec Bradley Magic Toast for its rich, smooth flavor profile and excellent value, though some report inconsistent construction and burn issues, with generally "
+    },
+    {
+      "cigar": "Plasencia Reserva Original Toro ",
+      "recent": 19,
+      "base": 6,
+      "ratio": 2.9,
+      "market_score": 80,
+      "lead_aspect": "Flavor",
+      "why": "The Plasencia Reserva Original is widely praised for its balanced, flavorful profile with notes of cedar, chocolate, coffee, nuts, and spice, offering excellent value and a smooth, enjoyable smoke des"
+    }
+  ],
+  "cooling": [
+    {
+      "cigar": "Tatuaje Tattoo Adivino ",
+      "recent": 0,
+      "base": 10,
+      "ratio": 0.1,
+      "market_score": 70,
+      "lead_aspect": "Value",
+      "why": "The Tatuaje Tattoo is generally well-regarded as a solid, flavorful, and affordable daily smoke with strong value, though some variation in construction and burn quality is noted."
+    },
+    {
+      "cigar": "Kafie 1901 DF Maduro Toro ",
+      "recent": 0,
+      "base": 8,
+      "ratio": 0.1,
+      "market_score": 70,
+      "lead_aspect": "Value",
+      "why": "The community generally views the Kafie 1901 positively, especially for value and aroma, with mixed but mostly favorable remarks on flavor and construction, though draw and burn are seen as average."
+    },
+    {
+      "cigar": "Liga Privada Unico Serie Nasty Fritas ",
+      "recent": 0,
+      "base": 13,
+      "ratio": 0.1,
+      "market_score": 78,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds the Liga Privada Unico line in high regard for its bold, complex flavor and strong aroma, with near-universal praise for its construction and draw, though value is seen a"
+    },
+    {
+      "cigar": "Ozgener Bosphorus B52 ",
+      "recent": 0,
+      "base": 9,
+      "ratio": 0.1,
+      "market_score": 72,
+      "lead_aspect": "Flavor",
+      "why": "The Ozgener Bosphorus is widely praised for its rich, complex flavor and elegant presentation, though burn consistency and construction are mixed, with some users reporting issues; overall, it's seen "
+    },
+    {
+      "cigar": "CAO Italia Piazza ",
+      "recent": 0,
+      "base": 8,
+      "ratio": 0.1,
+      "market_score": 75,
+      "lead_aspect": "Flavor",
+      "why": "The CAO Italia is widely praised for its rich, complex flavor profile with notes of spice, chocolate, cedar, and earth, though some note inconsistency in construction and a few reports of moldy taste "
+    },
+    {
+      "cigar": "Perdomo Habano Maduro Robusto ",
+      "recent": 0,
+      "base": 10,
+      "ratio": 0.1,
+      "market_score": 85,
+      "lead_aspect": "Construction",
+      "why": "The Perdomo Habano Maduro is widely praised for its excellent construction, smooth burn, and rich, complex flavor profile, with only minor complaints about draw tightness and occasional monotony in ta"
+    },
+    {
+      "cigar": "CAO Amazon Basin Extra Anejo ",
+      "recent": 0,
+      "base": 10,
+      "ratio": 0.1,
+      "market_score": 80,
+      "lead_aspect": "Flavor",
+      "why": "The CAO Amazon Basin is widely praised for its smooth, full-bodied flavor and excellent burn, with strong positive sentiment on draw and construction, though some note it doesn't fully live up to the "
+    },
+    {
+      "cigar": "El Mago El Cubano Toro Tubo ",
+      "recent": 0,
+      "base": 13,
+      "ratio": 0.1
+    },
+    {
+      "cigar": "Micallef A Churchill ",
+      "recent": 0,
+      "base": 8,
+      "ratio": 0.1,
+      "market_score": 71,
+      "lead_aspect": "Flavor",
+      "why": "The community generally holds Micallef cigars in high regard, praising their flavor complexity and aroma, though some note inconsistent availability and mixed opinions on value."
+    },
+    {
+      "cigar": "Aging Room Quattro Maduro Espressivo ",
+      "recent": 0,
+      "base": 11,
+      "ratio": 0.1
+    },
+    {
+      "cigar": "La Gloria Cubana Serie R Esteli Maduro No. Sixty ",
+      "recent": 0,
+      "base": 9,
+      "ratio": 0.1,
+      "market_score": 85,
+      "lead_aspect": "Flavor",
+      "why": "The community overwhelmingly praises the La Gloria Cubana Serie R Esteli Maduro No. for its rich flavor, excellent draw, and enjoyable aroma, with strong enthusiasm for its overall smoking experience."
+    },
+    {
+      "cigar": "Mark Twain Riverboat Robusto ",
+      "recent": 3,
+      "base": 16,
+      "ratio": 0.2,
+      "market_score": 75,
+      "lead_aspect": "Value",
+      "why": "The Mark Twain Riverboat is widely praised for its smooth draw, pleasant light wood and sweet flavor, and excellent value, though some note inconsistent burn and average construction."
+    }
+  ]
+}

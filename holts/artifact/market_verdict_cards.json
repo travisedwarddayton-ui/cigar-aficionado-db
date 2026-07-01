@@ -1,0 +1,5436 @@
+[
+  {
+    "cigar": "Liga Undercrown by Drew Estate",
+    "holts_price": [
+      8.364,
+      15.7
+    ],
+    "holts_rating": 4.787878787878788,
+    "holts_reviews": 33,
+    "market_overall": 78,
+    "market_n_comments": 10,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 85,
+      "Burn": 80,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally views the FSG by Drew Estate positively, praising its rich flavor, solid construction, and smooth draw, though value is seen as slightly less compelling due to pricing.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Aging Room Quattro Nicaragua",
+    "holts_price": [
+      12.4,
+      13.78
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 8,
+    "market_overall": 90,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 90,
+      "Burn": 85,
+      "Aroma": 87,
+      "Value": 93
+    },
+    "lead_strength": "Value",
+    "lead_value": 93,
+    "watch_out": "Burn",
+    "watch_value": 85,
+    "spread": 8,
+    "consensus": "The Aging Room Quattro Nicaragua is widely praised for its rich, complex flavor, excellent consistency, and outstanding value, with many users calling it a favorite or top-tier cigar.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "AJ Fernandez 20th Anniversary",
+    "holts_price": [
+      25.0,
+      25.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 6,
+    "market_overall": 80,
+    "market_n_comments": 27,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 27,
+    "consensus": "The community overwhelmingly praises the AJ Fernandez 20th Anniversary Toro for its rich, evolving flavor profile and excellent value, with strong enthusiasm despite minor concerns about wrapper fragility.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "New World by AJ Fernandez",
+    "holts_price": [
+      7.5214,
+      9.2
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 60,
+    "market_overall": 75,
+    "market_n_comments": 25,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The community generally holds the AJ Fernandez Amar in high regard, praising its balanced flavor profile, solid construction, and enjoyable smoke, though value is seen as slightly mixed due to pricing.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "AJ Fernandez Bellas Artes Maduro",
+    "holts_price": [
+      9.4475,
+      12.0
+    ],
+    "holts_rating": 4.636363636363637,
+    "holts_reviews": 22,
+    "market_overall": 89,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 94,
+      "Draw": 88,
+      "Burn": 86,
+      "Aroma": 84,
+      "Value": 89
+    },
+    "lead_strength": "Construction",
+    "lead_value": 94,
+    "watch_out": "Aroma",
+    "watch_value": 84,
+    "spread": 10,
+    "consensus": "The AJ Fernandez Bellas Artes is widely praised for its rich, complex flavor profile\u2014especially the Habano version\u2014with strong notes of cedar, cocoa, and baking spices, and is considered an excellent value with near-perfect construction and burn.",
+    "positioning": "Lead with Construction; set expectations on Aroma."
+  },
+  {
+    "cigar": "AJ Fernandez Dias de Gloria",
+    "holts_price": [
+      9.8975,
+      12.9
+    ],
+    "holts_rating": 4.153846153846154,
+    "holts_reviews": 13,
+    "market_overall": 80,
+    "market_n_comments": 26,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 78,
+      "Aroma": 72,
+      "Value": 76
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Aroma",
+    "watch_value": 72,
+    "spread": 16,
+    "consensus": "The community holds the AJ Fernandez Dias de Gloria in high regard, praising its rich, balanced flavor and enjoyable smoking experience, though some note mixed feelings on construction and aroma.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "AJ Fernandez Enclave Broadleaf",
+    "holts_price": [
+      8.5475,
+      10.5
+    ],
+    "holts_rating": 4.722222222222222,
+    "holts_reviews": 18,
+    "market_overall": 77,
+    "market_n_comments": 29,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 85,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally views the Enclave Broadleaf positively, praising its rich flavor, strong aroma, and solid construction, though some note minor burn and draw inconsistencies, with value seen as moderate.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "AJ Fernandez Enclave",
+    "holts_price": [
+      7.6475,
+      9.5
+    ],
+    "holts_rating": 4.722222222222222,
+    "holts_reviews": 18,
+    "market_overall": 68,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 55,
+      "Draw": 65,
+      "Burn": 40,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 40,
+    "spread": 45,
+    "consensus": "The AJ Fernandez Indomina is widely praised for its rich, complex flavor profile with notes of baking spice, bread, cedar, and creaminess, though inconsistent construction and burn issues detract from the experience for some, while its value is seen as strong despite flaws.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "AJ Fernandez Last Call Maduro",
+    "holts_price": [
+      5.918,
+      7.6
+    ],
+    "holts_rating": 4.260869565217392,
+    "holts_reviews": 23,
+    "market_overall": 85,
+    "market_n_comments": 28,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 85,
+      "Burn": 80,
+      "Aroma": 75,
+      "Value": 95
+    },
+    "lead_strength": "Value",
+    "lead_value": 95,
+    "watch_out": "Aroma",
+    "watch_value": 75,
+    "spread": 20,
+    "consensus": "The AJ Fernandez Last Call Maduro is widely praised for its excellent value, strong flavor, and consistent performance, with many users calling it a top-tier budget cigar.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "AJ Fernandez Last Call",
+    "holts_price": [
+      5.638,
+      7.1
+    ],
+    "holts_rating": 4.230769230769231,
+    "holts_reviews": 26,
+    "market_overall": 83,
+    "market_n_comments": 24,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 90,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 95
+    },
+    "lead_strength": "Value",
+    "lead_value": 95,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 25,
+    "consensus": "The AJ Fernandez Last Call Habano is widely praised for its excellent value, strong draw, and rich flavor, though some note inconsistent burn quality, with overall sentiment strongly positive.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Aksum Claro",
+    "holts_price": [
+      14.724,
+      18.88
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 1,
+    "market_overall": 80,
+    "market_n_comments": 35,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 82,
+      "Burn": 80,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The Foundation Aksum Claro is widely praised for its smooth, sweet, and complex flavor profile with strong second-third development, solid construction, and excellent draw, though value perception is somewhat mixed due to pricing and availability.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Aksum Maduro",
+    "holts_price": [
+      14.724,
+      18.88
+    ],
+    "holts_rating": 4.75,
+    "holts_reviews": 4,
+    "market_overall": 86,
+    "market_n_comments": 33,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 80,
+      "Draw": 85,
+      "Burn": 80,
+      "Aroma": 85,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 80,
+    "spread": 10,
+    "consensus": "The Foundation Aksum Maduro is widely praised for its rich, complex flavor profile and excellent construction, with most users calling it a standout among recent releases.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley American Classic",
+    "holts_price": [
+      8.7208,
+      9.69
+    ],
+    "holts_rating": 3.875,
+    "holts_reviews": 8,
+    "market_overall": 80,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 65,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 25,
+    "consensus": "The Alec Bradley American Classic Blend is widely praised for its smooth, flavorful profile and excellent value, especially at lower price points, though some note minor inconsistencies in construction.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley Black Market",
+    "holts_price": [
+      10.4308,
+      13.79
+    ],
+    "holts_rating": 4.393939393939394,
+    "holts_reviews": 33,
+    "market_overall": 74,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 78,
+      "Construction": 72,
+      "Draw": 68,
+      "Burn": 65,
+      "Aroma": 75,
+      "Value": 82
+    },
+    "lead_strength": "Value",
+    "lead_value": 82,
+    "watch_out": "Burn",
+    "watch_value": 65,
+    "spread": 17,
+    "consensus": "The community generally holds the Alec Bradley Black Market line in high regard, especially for its value and bold flavor, with strong enthusiasm for the Filthy Hooligan and original Black Market, though some criticism exists regarding pepper intensity and inconsistent burn quality.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Alec Bradley Connecticut",
+    "holts_price": [
+      9.0808,
+      11.09
+    ],
+    "holts_rating": 4.181818181818182,
+    "holts_reviews": 11,
+    "market_overall": 50,
+    "market_n_comments": 5,
+    "radar": {
+      "Flavor": 50,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 50,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 50,
+    "watch_out": "Flavor",
+    "watch_value": 50,
+    "spread": 0,
+    "consensus": "The community's sentiment toward the Alec Bradley Connecticut is neutral, with no strong opinions expressed; it's seen as a forgettable smoke, not disliked but not particularly liked either.",
+    "positioning": "Lead with Flavor; set expectations on Flavor."
+  },
+  {
+    "cigar": "Alec Bradley Double Broadleaf",
+    "holts_price": [
+      10.2508,
+      13.59
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 5,
+    "market_overall": 72,
+    "market_n_comments": 32,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 55,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 55,
+    "spread": 33,
+    "consensus": "The Alec Bradley Double Broadleaf is widely praised for its bold, rich flavor profile with notes of dark coffee, chocolate, and spice, though experiences with construction, draw, and burn are mixed, while overall value is seen as strong.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Alec Bradley Gatekeeper",
+    "holts_price": [
+      12.1408,
+      16.09
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 6,
+    "market_overall": 68,
+    "market_n_comments": 40,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 60,
+      "Value": 60
+    },
+    "lead_strength": "Draw",
+    "lead_value": 80,
+    "watch_out": "Aroma",
+    "watch_value": 60,
+    "spread": 20,
+    "consensus": "The Alec & Bradley Gatekeeper is generally seen as a reliable, well-constructed cigar with a solid draw and burn, offering a decent but not exceptional flavor experience; while some appreciate its consistency and morning/afternoon appeal, others find it underwhelming for the price, resulting in a mo",
+    "positioning": "Lead with Draw; set expectations on Aroma."
+  },
+  {
+    "cigar": "Alec Bradley Kintsugi",
+    "holts_price": [
+      9.0808,
+      11.29
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 1,
+    "market_overall": 83,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 82,
+      "Burn": 87,
+      "Aroma": 80,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 78,
+    "spread": 10,
+    "consensus": "The community overwhelmingly praises the Alec & Bradley Kintsugi for its complex, bold flavors, excellent burn and construction, with many calling it a favorite and box-worthy.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Alec Bradley Magic Toast",
+    "holts_price": [
+      9.9808,
+      13.19
+    ],
+    "holts_rating": 4.133333333333334,
+    "holts_reviews": 15,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 50,
+      "Draw": 75,
+      "Burn": 50,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 38,
+    "consensus": "The community overwhelmingly praises the Alec Bradley Magic Toast for its rich, smooth flavor profile and excellent value, though some report inconsistent construction and burn issues, with generally positive sentiment on aroma and draw.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley Maxx",
+    "holts_price": [
+      8.5396,
+      11.89
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 12,
+    "market_overall": 80,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 50,
+      "Value": 95
+    },
+    "lead_strength": "Value",
+    "lead_value": 95,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 45,
+    "consensus": "The community highly praises the Alec Bradley MAXX for its bold flavor and exceptional value, though construction and performance aspects are not discussed in detail.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley Medalist",
+    "holts_price": [
+      9.2608,
+      10.29
+    ],
+    "holts_rating": 3.0,
+    "holts_reviews": 2,
+    "market_overall": 68,
+    "market_n_comments": 6,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 60,
+      "Burn": 55,
+      "Aroma": 65,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The Alec Bradley Medalist is generally well-liked for its flavor and aroma, though inconsistent construction, draw, and burn issues prevent a higher score, with users expressing mixed but mostly positive sentiment overall.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley Nica Puro Rosado",
+    "holts_price": [
+      4.9995,
+      5.9975
+    ],
+    "holts_rating": 4.1835443037974684,
+    "holts_reviews": 79,
+    "market_overall": 80,
+    "market_n_comments": 20,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 70,
+      "Burn": 90,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Burn",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 20,
+    "consensus": "The community holds the Alec Bradley Nica Puro in high regard, praising its bold, complex flavor profile and excellent burn, though some note inconsistent draw and mixed opinions on aroma and value.",
+    "positioning": "Lead with Burn; set expectations on Draw."
+  },
+  {
+    "cigar": "Alec Bradley Prensado",
+    "holts_price": [
+      12.4108,
+      16.39
+    ],
+    "holts_rating": 4.67741935483871,
+    "holts_reviews": 31,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 58,
+      "Draw": 85,
+      "Burn": 65,
+      "Aroma": 90,
+      "Value": 93
+    },
+    "lead_strength": "Value",
+    "lead_value": 93,
+    "watch_out": "Construction",
+    "watch_value": 58,
+    "spread": 35,
+    "consensus": "The Alec Bradley Prensado is widely praised for its exceptional flavor, rich aroma, and excellent value, though some users report inconsistent burn and occasional construction issues, while draw is generally favorable.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Alec Bradley White Gold",
+    "holts_price": [
+      2.4995,
+      3.0995
+    ],
+    "holts_rating": 2.9887640449438204,
+    "holts_reviews": 89,
+    "market_overall": 70,
+    "market_n_comments": 10,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 55,
+      "Burn": 65,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 55,
+    "spread": 30,
+    "consensus": "The White Gold cigar is widely appreciated for its mild, flavorful profile with notes of nuts, cedar, leather, and vanilla, though some users note inconsistent draw and construction issues in later thirds.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Arturo Fuente Hemingway",
+    "holts_price": [
+      6.998,
+      21.07
+    ],
+    "holts_rating": 4.823943661971831,
+    "holts_reviews": 213,
+    "market_overall": 72,
+    "market_n_comments": 32,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 55,
+      "Draw": 60,
+      "Burn": 50,
+      "Aroma": 75,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Burn",
+    "watch_value": 50,
+    "spread": 40,
+    "consensus": "The community generally praises the Arturo Fuente cigars for their excellent flavor and value, especially the Chateau Maduro and Natural Double Chateau, though some report inconsistent construction, draw, and burn issues, with aroma and overall enjoyment being consistently positive.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Ashton Aged Maduro",
+    "holts_price": [
+      11.678,
+      16.25
+    ],
+    "holts_rating": 4.853448275862069,
+    "holts_reviews": 58,
+    "market_overall": 70,
+    "market_n_comments": 18,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 40,
+    "consensus": "The Ashton Aged Maduro is widely praised for its smooth, sweet, and complex flavor profile, though opinions on construction, draw, and burn are largely unmentioned or neutral, with mixed views on value.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Ashton Cabinet Selection",
+    "holts_price": [
+      12.598,
+      28.25
+    ],
+    "holts_rating": 4.853658536585366,
+    "holts_reviews": 41,
+    "market_overall": 78,
+    "market_n_comments": 30,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 82,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 78,
+      "Value": 72
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The Ashton Cabinet is widely praised for its smooth, creamy flavor and enjoyable tobacco profile, with strong positive sentiment across the community, though some mixed feedback on draw and occasional dry/bitter experiences.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Ashton ESG",
+    "holts_price": [
+      25.198,
+      31.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 34,
+    "market_overall": 78,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally holds the Ashton ESG in high regard, praising its smooth, flavorful profile and enjoyable aroma, though opinions on construction and burn are more mixed, with some noting it's a solid but not perfect smoke.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Ashton Heritage",
+    "holts_price": [
+      12.798,
+      16.95
+    ],
+    "holts_rating": 4.866666666666666,
+    "holts_reviews": 15,
+    "market_overall": 67,
+    "market_n_comments": 5,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Ashton Heritage Puro Sol Churchill positively, praising its flavor and aroma while noting solid but not exceptional construction, draw, and burn, with moderate value.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Ashton Symmetry",
+    "holts_price": [
+      15.038,
+      18.5
+    ],
+    "holts_rating": 4.925,
+    "holts_reviews": 20,
+    "market_overall": 73,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Ashton Symmetry is widely praised for its rich flavor, pleasant aroma, and enjoyable burn, with many users appreciating it as a special-occasion cigar despite its higher price point.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Ashton VSG",
+    "holts_price": [
+      13.4979,
+      20.0
+    ],
+    "holts_rating": 4.964912280701754,
+    "holts_reviews": 57,
+    "market_overall": 82,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 70,
+      "Burn": 80,
+      "Aroma": 85,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 22,
+    "consensus": "The Ashton VSG is widely praised for its rich, complex flavor and excellent construction, with strong positive sentiment across the community, though some note a tight draw and mixed views on value.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Ave Maria Argentum",
+    "holts_price": [
+      8.495,
+      12.82
+    ],
+    "holts_rating": 3.888888888888889,
+    "holts_reviews": 9,
+    "market_overall": 80,
+    "market_n_comments": 24,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community holds Ave Maria in high regard, praising its flavor, aroma, and value, with generally positive remarks on construction and burn, though some minor issues with draw and occasional flaws are noted.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Avo Heritage",
+    "holts_price": [
+      10.35,
+      13.5
+    ],
+    "holts_rating": 3.75,
+    "holts_reviews": 4,
+    "market_overall": 55,
+    "market_n_comments": 10,
+    "radar": {
+      "Flavor": 70,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 30,
+      "Aroma": 60,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 70,
+    "watch_out": "Burn",
+    "watch_value": 30,
+    "spread": 40,
+    "consensus": "The AVO Heritage is generally well-liked for its flavor and aroma, but inconsistent burn quality and lack of depth in construction lead to mixed experiences.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Avo Syncro",
+    "holts_price": [
+      10.98,
+      14.7
+    ],
+    "holts_rating": 3.5714285714285716,
+    "holts_reviews": 7,
+    "market_overall": 60,
+    "market_n_comments": 17,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 40,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 40,
+    "spread": 35,
+    "consensus": "The AVO Syncro Nicaragua is praised for its flavorful profile and aromatic qualities, though construction and draw are inconsistent, with mixed experiences reported.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Avo XO",
+    "holts_price": [
+      10.98,
+      14.9
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 11,
+    "market_overall": 70,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The AVO XO is widely praised for its rich, evolving flavor and enjoyable smoking experience, though some note mixed results with construction and burn, and value is seen as moderate.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Brick House",
+    "holts_price": [
+      8.358,
+      10.65
+    ],
+    "holts_rating": 3.8636363636363638,
+    "holts_reviews": 22,
+    "market_overall": 80,
+    "market_n_comments": 27,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 20,
+    "consensus": "The community highly praises the Brick House cigar for its rich flavor, excellent value, and reliable performance, especially at its price point, with many calling it a go-to budget-friendly smoke.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Cain Daytona",
+    "holts_price": [
+      4.9996,
+      11.25
+    ],
+    "holts_rating": 4.391304347826087,
+    "holts_reviews": 92,
+    "market_overall": 68,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Cain Daytona positively, appreciating its flavor and aroma, though construction and burn are seen as average, with value and draw slightly above neutral.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Cain Maduro",
+    "holts_price": [
+      7.3729,
+      11.62
+    ],
+    "holts_rating": 4.518072289156627,
+    "holts_reviews": 83,
+    "market_overall": 78,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 50,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The CAIN MADURO is highly praised for its strong, flavorful profile and excellent value, with consistent positive remarks on burn and aroma, though draw is rarely mentioned and thus rated neutral.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Camacho Broadleaf",
+    "holts_price": [
+      8.82,
+      11.1
+    ],
+    "holts_rating": 3.0,
+    "holts_reviews": 4,
+    "market_overall": 76,
+    "market_n_comments": 39,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 28,
+    "consensus": "The Camacho Broadleaf is widely praised for its rich, balanced flavor profile with notes of nuttiness, caramel, and chocolate, though some users report inconsistent construction and draw issues, while overall value and aroma are viewed positively.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Camacho Connecticut",
+    "holts_price": [
+      8.82,
+      11.1
+    ],
+    "holts_rating": 4.526315789473684,
+    "holts_reviews": 19,
+    "market_overall": 90,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 90,
+      "Value": 89
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 85,
+    "spread": 7,
+    "consensus": "The Camacho Connecticut is widely praised for its smooth, creamy, and flavorful profile with a balanced kick, excellent construction, and strong value, making it a top-tier choice among Connecticut-shielded cigars.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Camacho Corojo",
+    "holts_price": [
+      8.82,
+      11.1
+    ],
+    "holts_rating": 4.125,
+    "holts_reviews": 8,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 65,
+      "Draw": 75,
+      "Burn": 68,
+      "Aroma": 72,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 23,
+    "consensus": "The Camacho Corojo is widely praised for its bold, spicy, and woody flavor profile, with strong positive sentiment on value and overall enjoyment, though some note minor inconsistencies in construction and burn.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Camacho Nicaragua",
+    "holts_price": [
+      8.82,
+      10.8
+    ],
+    "holts_rating": 3.5,
+    "holts_reviews": 2,
+    "market_overall": 78,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 80,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Camacho Nicaragua is highly praised for its flavor and aroma, with strong positive sentiment on value, though minor concerns about consistency in construction and burn are noted.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Camacho Triple Maduro",
+    "holts_price": [
+      10.98,
+      13.9
+    ],
+    "holts_rating": 4.3,
+    "holts_reviews": 15,
+    "market_overall": 75,
+    "market_n_comments": 39,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The Camacho Triple Maduro is widely praised for its bold, rich flavor and aromatic profile, though some note challenges with draw and wrapper removal; overall, it's seen as a strong, satisfying smoke for experienced enthusiasts.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "CAO Amazon Basin",
+    "holts_price": [
+      14.99,
+      14.9917
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 5,
+    "market_overall": 80,
+    "market_n_comments": 25,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 82,
+      "Burn": 85,
+      "Aroma": 74,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The CAO Amazon Basin is widely praised for its smooth, full-bodied flavor and excellent burn, with strong positive sentiment on draw and construction, though some note it doesn't fully live up to the hype.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "CAO America",
+    "holts_price": [
+      7.841,
+      11.99
+    ],
+    "holts_rating": 3.888888888888889,
+    "holts_reviews": 9,
+    "market_overall": 75,
+    "market_n_comments": 34,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 80,
+      "Draw": 85,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 70
+    },
+    "lead_strength": "Draw",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The CAO America is generally well-regarded for its solid construction, smooth draw, and balanced flavor profile, with many users praising its American-themed character and enjoyable smoking experience, though some find it underwhelming compared to bolder alternatives.",
+    "positioning": "Lead with Draw; set expectations on Aroma."
+  },
+  {
+    "cigar": "CAO Arcana",
+    "holts_price": [
+      11.99,
+      11.99
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 1,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 72,
+      "Burn": 85,
+      "Aroma": 87,
+      "Value": 74
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 72,
+    "spread": 16,
+    "consensus": "The CAO Arcana is widely praised for its bold, complex, and unique flavor profile with strong pipe tobacco, earthy, and smoky notes, though some note minor issues with construction and band design; overall, it's considered a standout, highly enjoyable cigar with strong fan loyalty.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "CAO Brazilia",
+    "holts_price": [
+      7.409,
+      11.89
+    ],
+    "holts_rating": 4.785714285714286,
+    "holts_reviews": 28,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 80,
+      "Burn": 75,
+      "Aroma": 70,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 70,
+    "spread": 20,
+    "consensus": "The CAO Brazilia is widely praised for its rich, evolving flavor profile with notes of chocolate, coffee, pepper, and earth, considered a top-tier value smoke, though some note minor inconsistencies in construction and burn.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "CAO Colombia",
+    "holts_price": [
+      7.4425,
+      11.99
+    ],
+    "holts_rating": 4.518518518518518,
+    "holts_reviews": 27,
+    "market_overall": 70,
+    "market_n_comments": 12,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 50,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The CAO Colombia is widely praised for its enjoyable flavor, especially in the second and third thirds, though some note minor issues with construction, draw, and burn; overall, it's seen as a satisfying, worthwhile smoke despite not being perfect.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "CAO Flathead",
+    "holts_price": [
+      7.9848,
+      14.59
+    ],
+    "holts_rating": 4.576923076923077,
+    "holts_reviews": 52,
+    "market_overall": 77,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 72,
+      "Draw": 75,
+      "Burn": 78,
+      "Aroma": 80,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The CAO Flathead is widely praised for its rich, flavorful profile\u2014especially chocolate, coffee, and leather notes\u2014with strong community enthusiasm, though some note inconsistent draw and construction; overall, it's seen as a high-quality, enjoyable smoke with solid value.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "CAO Gold",
+    "holts_price": [
+      7.049,
+      11.99
+    ],
+    "holts_rating": 4.647058823529412,
+    "holts_reviews": 17,
+    "market_overall": 75,
+    "market_n_comments": 32,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 65,
+      "Draw": 80,
+      "Burn": 75,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The CAO Gold is widely praised for its smooth, mild flavor with notes of cedar, leather, oak, and sweetness, though some note inconsistent construction and a harsh inhale on occasion; overall, it's seen as a reliable, enjoyable everyday cigar with strong value and excellent draw and burn.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "CAO Italia",
+    "holts_price": [
+      8.057,
+      11.19
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 6,
+    "market_overall": 75,
+    "market_n_comments": 34,
+    "radar": {
+      "Flavor": 82,
+      "Construction": 68,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 78,
+      "Value": 76
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 82,
+    "watch_out": "Construction",
+    "watch_value": 68,
+    "spread": 14,
+    "consensus": "The CAO Italia is widely praised for its rich, complex flavor profile with notes of spice, chocolate, cedar, and earth, though some note inconsistency in construction and a few reports of moldy taste due to storage issues.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "CAO MX2",
+    "holts_price": [
+      9.353,
+      12.99
+    ],
+    "holts_rating": 4.571428571428571,
+    "holts_reviews": 7,
+    "market_overall": 62,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 25,
+    "consensus": "The CAO MX2 is praised for its bold, rich flavor and strong profile, with appreciation for its unique broadleaf and Brazilian maduro blend, though construction, draw, and burn are not specifically discussed or highlighted.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "CAO Nicaragua",
+    "holts_price": [
+      6.792,
+      8.99
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 68,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The CAO Nicaragua is generally well-regarded for its flavor and value, with mixed but mostly positive remarks on construction and burn, and mild enthusiasm for aroma and draw.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Charter Oak Broadleaf",
+    "holts_price": [
+      6.48,
+      8.14
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 5,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 65,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 25,
+    "consensus": "The Foundation Charter Oak Maduro is widely praised for its excellent flavor and value, with strong positive sentiment, though some note a slightly tight draw and mixed opinions on construction.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Charter Oak Connecticut ",
+    "holts_price": [
+      6.48,
+      8.14
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 3,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 75,
+      "Burn": 80,
+      "Aroma": 82,
+      "Value": 92
+    },
+    "lead_strength": "Value",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 75,
+    "spread": 17,
+    "consensus": "The Foundation Charter Oak Connecticut is widely praised for its smooth, creamy, and subtly sweet flavor profile with notes of honey, vanilla, and graham cracker, offering excellent value and consistent performance across multiple reviews.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Cohiba Black",
+    "holts_price": [
+      3.6063,
+      32.79
+    ],
+    "holts_rating": 3.3076923076923075,
+    "holts_reviews": 13,
+    "market_overall": 75,
+    "market_n_comments": 24,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The community generally views the Cohiba Black positively, praising its rich flavor and aroma, though construction and burn are seen as average, with mixed opinions on value.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Cohiba Blue",
+    "holts_price": [
+      12.312,
+      17.49
+    ],
+    "holts_rating": 3.7777777777777777,
+    "holts_reviews": 9,
+    "market_overall": 68,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 55,
+      "Draw": 45,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Value",
+    "lead_value": 80,
+    "watch_out": "Draw",
+    "watch_value": 45,
+    "spread": 35,
+    "consensus": "The community generally views the Cohiba Blue positively in aroma and value, with mixed to negative feedback on draw and construction, and moderate enjoyment of flavor, while largely favoring New World cigars over Cuban ones.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Cohiba Nicaragua",
+    "holts_price": [
+      19.5119,
+      25.99
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 7,
+    "market_overall": 70,
+    "market_n_comments": 12,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 55,
+      "Burn": 65,
+      "Aroma": 80,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 55,
+    "spread": 30,
+    "consensus": "The Cohiba Nicaragua is generally well-liked for its rich, cedar-forward flavor and pleasant aroma, though some note a slightly tough draw and mixed feelings on long-term value.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Davidoff Aniversario",
+    "holts_price": [
+      14.4,
+      46.8
+    ],
+    "holts_rating": 4.8125,
+    "holts_reviews": 16,
+    "market_overall": 72,
+    "market_n_comments": 15,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 55
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 55,
+    "spread": 30,
+    "consensus": "The Davidoff Aniversario is widely praised for its refined flavor, excellent construction, and pleasant aroma, though some note it's overpriced and the burn can be slightly inconsistent.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Cigarillos",
+    "holts_price": [
+      0.995,
+      0.9995
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 18,
+    "market_overall": 78,
+    "market_n_comments": 9,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Davidoff Mini Cigarillos are widely praised for their rich flavor, convenient size, and strong aroma, with many users highlighting their excellent value and enjoyable smoking experience, though construction and draw receive more moderate feedback.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Davidoff Escurio",
+    "holts_price": [
+      11.7,
+      23.5
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 75,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 65,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community highly praises the Davidoff Escurio for its rich, dark flavors and enjoyable smoke, with strong positive sentiment on value and aroma, though construction and burn receive more mixed feedback.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Davidoff Millennium Blend",
+    "holts_price": [
+      19.7,
+      36.3
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 4,
+    "market_overall": 72,
+    "market_n_comments": 17,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 55
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 55,
+    "spread": 30,
+    "consensus": "The Davidoff Millennium is generally well-liked for its rich, complex flavors and pleasant aroma, though opinions on value are mixed, with some finding it overpriced despite its quality.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Nicaragua",
+    "holts_price": [
+      15.9,
+      27.5
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 5,
+    "market_overall": 73,
+    "market_n_comments": 22,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Davidoff Nicaragua is widely praised for its smooth, flavorful profile and excellent draw, though some note inconsistent quality and mixed value perception.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Puro Dominicano",
+    "holts_price": [
+      19.8,
+      25.2
+    ],
+    "holts_rating": 1.0,
+    "holts_reviews": 1,
+    "market_overall": 68,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Draw",
+    "lead_value": 75,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The Davidoff Puro Dominicano is generally well-received with enjoyable flavor and aroma, though some find it slightly sweet and floral, particularly in the Corona size, and value is seen as moderate.",
+    "positioning": "Lead with Draw; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Signature",
+    "holts_price": [
+      15.4,
+      28.7
+    ],
+    "holts_rating": 4.470588235294118,
+    "holts_reviews": 17,
+    "market_overall": 65,
+    "market_n_comments": 24,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 70,
+      "Draw": 55,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 45
+    },
+    "lead_strength": "Aroma",
+    "lead_value": 80,
+    "watch_out": "Value",
+    "watch_value": 45,
+    "spread": 35,
+    "consensus": "The Davidoff Signature is generally appreciated for its pleasant aroma and flavorful profile, though some find the draw tight and the price unjustified for the experience.",
+    "positioning": "Lead with Aroma; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Winston Churchill Late Hour",
+    "holts_price": [
+      27.2,
+      31.2
+    ],
+    "holts_rating": 4.470588235294118,
+    "holts_reviews": 17,
+    "market_overall": 81,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 86,
+      "Draw": 82,
+      "Burn": 85,
+      "Aroma": 80,
+      "Value": 72
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 72,
+    "spread": 16,
+    "consensus": "The Davidoff Winston Churchill is widely praised for its rich, smooth flavor and excellent construction, with many users calling it a standout cigar that delivers exceptional quality and consistency, though some note the high price as a drawback.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Davidoff Yamasa",
+    "holts_price": [
+      16.3,
+      28.2
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 8,
+    "market_overall": 78,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 90,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Burn",
+    "lead_value": 90,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 25,
+    "consensus": "The Davidoff Yamasa is widely appreciated for its rich flavor and excellent burn, with strong positive sentiment on aroma and construction, though value perception is more mixed.",
+    "positioning": "Lead with Burn; set expectations on Value."
+  },
+  {
+    "cigar": "Deadwood Dominicana by Drew Estate",
+    "holts_price": [
+      9.76,
+      13.65
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 6,
+    "market_overall": 67,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 78,
+      "Construction": 65,
+      "Draw": 68,
+      "Burn": 62,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 78,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 18,
+    "consensus": "The community generally enjoys the Deadwood Dominicana for its sweet, creamy flavor and pleasant aroma, though opinions on the sweetness are split, with some finding it overpowering; construction and burn are average, and value is seen as moderate.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Diamond Crown Julius Caeser",
+    "holts_price": [
+      13.9975,
+      18.5
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 5,
+    "market_overall": 72,
+    "market_n_comments": 12,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 65,
+      "Aroma": 60,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally holds Diamond Crown in high regard, especially for its flavor and draw, though burn and aroma receive more mixed or lukewarm feedback.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Diesel Unlimited",
+    "holts_price": [
+      5.3995,
+      10.5
+    ],
+    "holts_rating": 4.75,
+    "holts_reviews": 8,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 23,
+    "consensus": "The community overwhelmingly praises the Diesel Unlimited for its bold, complex, and enjoyable flavor profile\u2014especially notes of graham cracker, cedar, leather, and chocolate\u2014though some mention inconsistent construction and occasional harshness, while generally finding strong value and consistent",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Don Carlos Edicion de Aniversario",
+    "holts_price": [
+      38.5,
+      41.75
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 7,
+    "market_overall": 83,
+    "market_n_comments": 17,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 85,
+      "Aroma": 85,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Value",
+    "watch_value": 75,
+    "spread": 15,
+    "consensus": "The community overwhelmingly praises the Don Carlos Edicion de Aniversario for its rich flavor, excellent construction, and enjoyable smoking experience, though some note it's hard to find and slightly pricey.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "My Father The Judge",
+    "holts_price": [
+      10.6935,
+      13.6
+    ],
+    "holts_rating": 4.7875,
+    "holts_reviews": 80,
+    "market_overall": 81,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 82,
+      "Draw": 76,
+      "Burn": 74,
+      "Aroma": 85,
+      "Value": 79
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 74,
+    "spread": 14,
+    "consensus": "The community holds My Father in extremely high regard, particularly praising its flavor complexity, aroma, and standout releases like the Blue and Le Bijou, with strong enthusiasm across multiple product lines and a general perception of excellent value for premium quality.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Don Pepin Garcia Cuban Classic",
+    "holts_price": [
+      7.6975,
+      9.4
+    ],
+    "holts_rating": 4.730769230769231,
+    "holts_reviews": 13,
+    "market_overall": 75,
+    "market_n_comments": 43,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 75,
+      "Burn": 65,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally praises the Don Pepin Garcia cigars for their rich flavor, aromatic profile, and excellent value, though some report inconsistent construction and burn issues, with the Blue Edition and Imperiales particularly highlighted.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Don Pepin Garcia Original",
+    "holts_price": [
+      8.0975,
+      14.0
+    ],
+    "holts_rating": 4.7272727272727275,
+    "holts_reviews": 22,
+    "market_overall": 78,
+    "market_n_comments": 43,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally holds the Don Pepin Garcia E.R.H. in high regard, praising its rich flavor profile, solid construction, and excellent value, though some note minor inconsistencies in burn and draw.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Don Tomas Clasico",
+    "holts_price": [
+      6.5584,
+      10.09
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 1,
+    "market_overall": 76,
+    "market_n_comments": 9,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Don Tomas Clasico is highly praised for its consistent, smooth flavor and excellent value, though minor construction and burn issues are noted.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "E.P. Carrillo Inch Maduro",
+    "holts_price": [
+      10.6646,
+      12.6
+    ],
+    "holts_rating": 4.666666666666667,
+    "holts_reviews": 12,
+    "market_overall": 70,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally enjoys the EPC Inch Maduro No. for its bold, complex flavor and strong aroma, though opinions on construction and draw are mixed, with some noting improvement after aging.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "E.P. Carrillo La Historia",
+    "holts_price": [
+      12.5995,
+      14.9
+    ],
+    "holts_rating": 4.672413793103448,
+    "holts_reviews": 58,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 94,
+      "Construction": 90,
+      "Draw": 88,
+      "Burn": 86,
+      "Aroma": 85,
+      "Value": 82
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 94,
+    "watch_out": "Value",
+    "watch_value": 82,
+    "spread": 12,
+    "consensus": "The community overwhelmingly praises the E.P. Carrillo La Historia E-III for its rich, complex flavor and excellent consistency, with many calling it a top-tier, box-pressed cigar that delivers exceptional value and smoking experience.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "E.P. Carrillo New Wave Connecticut",
+    "holts_price": [
+      7.6475,
+      11.0
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 17,
+    "market_overall": 82,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 75,
+      "Burn": 82,
+      "Aroma": 78,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 75,
+    "spread": 13,
+    "consensus": "The community overwhelmingly praises the E.P. Carrillo New Wave Connecticut Divinos for its balanced, flavorful profile, excellent construction, and enjoyable smoking experience, with many calling it a go-to or favorite cigar.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "E.P. Carrillo Pledge",
+    "holts_price": [
+      12.0475,
+      14.4
+    ],
+    "holts_rating": 4.555555555555555,
+    "holts_reviews": 9,
+    "market_overall": 87,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 94,
+      "Construction": 88,
+      "Draw": 86,
+      "Burn": 89,
+      "Aroma": 82,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 94,
+    "watch_out": "Value",
+    "watch_value": 78,
+    "spread": 16,
+    "consensus": "The community overwhelmingly praises the EPC Pledge for its exceptional flavor, smoothness, and consistency, with many calling it a top-tier, must-try cigar that lives up to the hype.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "El Rey del Mundo",
+    "holts_price": [
+      5.3925,
+      8.89
+    ],
+    "holts_rating": 4.578947368421052,
+    "holts_reviews": 19,
+    "market_overall": 89,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 65,
+      "Burn": 90,
+      "Aroma": 87,
+      "Value": 96
+    },
+    "lead_strength": "Value",
+    "lead_value": 96,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 31,
+    "consensus": "The community overwhelmingly praises the El Rey Del Mundo for its excellent flavor, smooth burn, and exceptional value, despite minor gripes about the tight draw and rice paper wrapper.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Flor de las Antillas",
+    "holts_price": [
+      8.1475,
+      11.6
+    ],
+    "holts_rating": 4.836842105263158,
+    "holts_reviews": 95,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 60,
+      "Aroma": 80,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally praises the Flor de las Antillas for its rich, creamy, and sweet flavor profile and pleasant aroma, with strong enjoyment across various sizes, though some report inconsistent burn quality and mixed construction experiences.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Flor de Oliva Gold",
+    "holts_price": [
+      4.9475,
+      4.9475
+    ],
+    "holts_rating": 4.473684210526316,
+    "holts_reviews": 19,
+    "market_overall": 70,
+    "market_n_comments": 23,
+    "radar": {
+      "Flavor": 70,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 85
+    },
+    "lead_strength": "Value",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Flor de Oliva is generally well-regarded for its value and mild-to-medium flavor profile, especially the Gold variant, though some find the natural version bitter; construction and performance are decent but not exceptional.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Foundation 10 Year Aniversario",
+    "holts_price": [
+      31.5,
+      35.0
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 75,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The Foundation 10 Year Aniversario Salomon is well-regarded for its rich flavor and pleasant aroma, with generally positive but mixed feedback on construction and burn quality.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Fuente Fuente Opus X Lost City",
+    "holts_price": [
+      38.25,
+      44.0
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 24,
+    "market_overall": 68,
+    "market_n_comments": 25,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 55,
+      "Aroma": 80,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally praises the Opus X Lost City's rich, balanced flavor and aromatic profile, though experiences with construction and burn are mixed, with some noting issues; value is not discussed, so it defaults to neutral.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "God of Fire Serie Aniversario",
+    "holts_price": [
+      31.25,
+      32.5
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 75,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The God of Fire Serie B is praised for its rich, complex flavor and strong aromatic profile, with mixed but generally positive remarks on construction and burn, and moderate value perception.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Gran Habano Vintage 2002",
+    "holts_price": [
+      3.4995,
+      4.2495
+    ],
+    "holts_rating": 3.8076923076923075,
+    "holts_reviews": 26,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 62,
+      "Draw": 75,
+      "Burn": 58,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 58,
+    "spread": 30,
+    "consensus": "The community highly praises the flavor and aroma of Gran Habano cigars, especially the Connecticut #1 and Corojo #5, while noting inconsistent burn and occasional construction issues, but overall rates them as excellent value with strong positive sentiment.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "H. Upmann 1844 Reserve",
+    "holts_price": [
+      8.09,
+      10.92
+    ],
+    "holts_rating": 4.565217391304348,
+    "holts_reviews": 23,
+    "market_overall": 68,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 80,
+      "Draw": 60,
+      "Burn": 55,
+      "Aroma": 70,
+      "Value": 70
+    },
+    "lead_strength": "Construction",
+    "lead_value": 80,
+    "watch_out": "Burn",
+    "watch_value": 55,
+    "spread": 25,
+    "consensus": "The H. Upmann 1844 Reserve is generally well-received for its flavorful profile and solid construction, though some note inconsistent burn and a tight draw, with mixed feelings on value and performance in cold weather.",
+    "positioning": "Lead with Construction; set expectations on Burn."
+  },
+  {
+    "cigar": "H. Upmann The Banker",
+    "holts_price": [
+      9.57,
+      12.73
+    ],
+    "holts_rating": 4.095238095238095,
+    "holts_reviews": 21,
+    "market_overall": 65,
+    "market_n_comments": 9,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 80,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community expresses strong positive sentiment toward the flavor and aroma of the H. Upmann The Banker, with rich, enjoyable notes described, while other aspects remain unmentioned or neutral.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "H. Upmann Vintage Cameroon",
+    "holts_price": [
+      7.4975,
+      10.28
+    ],
+    "holts_rating": 4.571428571428571,
+    "holts_reviews": 49,
+    "market_overall": 72,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 80,
+      "Draw": 60,
+      "Burn": 85,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Burn",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The H. Upmann Vintage Cameroon is generally well-regarded for its smooth, flavorful profile and excellent burn, though opinions on flavor are mixed and draw is only average.",
+    "positioning": "Lead with Burn; set expectations on Draw."
+  },
+  {
+    "cigar": "Henry Clay",
+    "holts_price": [
+      5.7,
+      8.97
+    ],
+    "holts_rating": 4.428571428571429,
+    "holts_reviews": 7,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 82,
+      "Burn": 80,
+      "Aroma": 75,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Aroma",
+    "watch_value": 75,
+    "spread": 15,
+    "consensus": "The Henry Clay Warhawk is widely praised as a top-tier, affordable Connecticut cigar with rich, complex flavor, excellent construction, and strong value, though some note its potency and unique profile may surprise new smokers.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Herrera Esteli Habano by Drew Estate",
+    "holts_price": [
+      9.184,
+      12.2
+    ],
+    "holts_rating": 4.666666666666667,
+    "holts_reviews": 12,
+    "market_overall": 84,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 82,
+      "Burn": 74,
+      "Aroma": 80,
+      "Value": 92
+    },
+    "lead_strength": "Value",
+    "lead_value": 92,
+    "watch_out": "Burn",
+    "watch_value": 74,
+    "spread": 18,
+    "consensus": "The community overwhelmingly praises the Herrera Esteli Habano for its rich, balanced flavor profile and exceptional value, with many calling it a top-tier smoke that rivals Cuban cigars, though some note inconsistent construction and burn quality.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Herrera Esteli Maduro by Drew Estate",
+    "holts_price": [
+      9.184,
+      12.2
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 4,
+    "market_overall": 84,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 50,
+      "Draw": 88,
+      "Burn": 65,
+      "Aroma": 85,
+      "Value": 90
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 42,
+    "consensus": "The Herrera Esteli Brazilian Maduro is widely praised for its bold, complex flavor and excellent value, with strong community enthusiasm, though some note inconsistent burn quality.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Hoyo de Monterrey La Amistad Black",
+    "holts_price": [
+      7.672,
+      12.69
+    ],
+    "holts_rating": 4.666666666666667,
+    "holts_reviews": 9,
+    "market_overall": 70,
+    "market_n_comments": 5,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Hoyo La Amistad positively, appreciating its flavor and aroma, with moderate satisfaction on construction and burn, and fair value.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Hoyo de Monterrey",
+    "holts_price": [
+      6.7672,
+      10.09
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 10,
+    "market_overall": 75,
+    "market_n_comments": 26,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 80,
+      "Burn": 75,
+      "Aroma": 70,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community holds Hoyo de Monterrey in high regard for its consistent flavor and construction, with strong appreciation for its mild to medium profiles and smooth draw, though value is seen as somewhat compromised by price.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Isla del Sol by Drew Estate",
+    "holts_price": [
+      4.675,
+      6.95
+    ],
+    "holts_rating": 4.72,
+    "holts_reviews": 25,
+    "market_overall": 78,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 65,
+      "Aroma": 80,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Isla del Sol Maduro is highly praised for its sweet, rich flavor and strong aroma, with strong value perception, though construction and burn are seen as average or inconsistent.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Jaime Garcia Reserva Especial",
+    "holts_price": [
+      8.0975,
+      12.9
+    ],
+    "holts_rating": 4.8979591836734695,
+    "holts_reviews": 49,
+    "market_overall": 72,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally enjoys the Jaime Garcia Reserva Especial for its rich, complex flavor profile and bold character, though opinions on construction, draw, and burn are mixed, with some noting inconsistencies; overall sentiment is positive but not universally enthusiastic.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Java Latte by Drew Estate",
+    "holts_price": [
+      10.0396,
+      14.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 9,
+    "market_overall": 70,
+    "market_n_comments": 29,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally enjoys the flavor and aroma of the Drew Estate Java Latte, particularly its coffee and creamy notes, but has mixed or neutral feedback on construction, draw, and burn, with moderate value perception.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Java Mint by Drew Estate",
+    "holts_price": [
+      10.0396,
+      13.05
+    ],
+    "holts_rating": 4.555555555555555,
+    "holts_reviews": 9,
+    "market_overall": 80,
+    "market_n_comments": 38,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally holds the Drew Estate Java Mint in high regard, praising its enjoyable mint-coffee flavor profile, good value, and pleasant aroma, though construction and burn are seen as solid but not exceptional.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Java Red by Drew Estate",
+    "holts_price": [
+      11.0396,
+      14.0
+    ],
+    "holts_rating": 4.833333333333333,
+    "holts_reviews": 12,
+    "market_overall": 75,
+    "market_n_comments": 14,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The community generally holds Java Red in high regard for its rich flavor and appealing aroma, with positive sentiment around its warmth and morning appeal, though construction and value are seen as average.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Joya de Nicaragua Antano Dark Corojo",
+    "holts_price": [
+      10.09,
+      12.25
+    ],
+    "holts_rating": 3.0,
+    "holts_reviews": 3,
+    "market_overall": 62,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 40,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 40,
+    "spread": 45,
+    "consensus": "The community highly praises the flavor and overall experience of the Joya de Nicaragua Antano Dark Corojo, though some express disappointment with the draw and inconsistent construction, while aroma and value receive moderate to positive feedback.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Joya de Nicaragua Antano",
+    "holts_price": [
+      9.065,
+      12.25
+    ],
+    "holts_rating": 4.384615384615385,
+    "holts_reviews": 13,
+    "market_overall": 80,
+    "market_n_comments": 23,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The community overwhelmingly praises the Joya de Nicaragua Antano CT for its rich, complex flavor and excellent value, with strong positive sentiment on draw and aroma, though construction and burn receive slightly more mixed feedback.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Joya de Nicaragua Silver",
+    "holts_price": [
+      7.179,
+      9.25
+    ],
+    "holts_rating": 4.666666666666667,
+    "holts_reviews": 6,
+    "market_overall": 70,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 72,
+      "Construction": 60,
+      "Draw": 78,
+      "Burn": 70,
+      "Aroma": 68,
+      "Value": 65
+    },
+    "lead_strength": "Draw",
+    "lead_value": 78,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 18,
+    "consensus": "The Joya Silver is widely praised for its smooth, flavorful profile and excellent draw, though opinions on strength and consistency vary, with some finding it too peppery or inconsistent in quality.",
+    "positioning": "Lead with Draw; set expectations on Construction."
+  },
+  {
+    "cigar": "Kristoff GC Signature Series",
+    "holts_price": [
+      8.7495,
+      12.25
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 6,
+    "market_overall": 70,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally praises the rich, creamy, and spicy flavor profile with prominent chocolate, molasses, and exotic notes, while noting a strong aromatic presence, though construction and draw are not specifically discussed or praised.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Kristoff Maduro",
+    "holts_price": [
+      9.8975,
+      12.25
+    ],
+    "holts_rating": 4.37037037037037,
+    "holts_reviews": 27,
+    "market_overall": 72,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 65,
+      "Draw": 80,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally enjoys the Kristoff Maduro for its flavorful profile and good draw, though burn and construction issues are noted, with some users recommending dryboxing to improve performance.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Kristoff Kristania",
+    "holts_price": [
+      7.1495,
+      9.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 67,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Kristoff Kristania positively, appreciating its flavor and aroma, with mixed but mostly favorable remarks on construction and burn, and a solid perception of value.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Kristoff San Andres",
+    "holts_price": [
+      9.7495,
+      12.25
+    ],
+    "holts_rating": 4.769230769230769,
+    "holts_reviews": 13,
+    "market_overall": 78,
+    "market_n_comments": 19,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 80,
+      "Burn": 75,
+      "Aroma": 85,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally praises the Kristoff San Andres for its rich flavor and aromatic profile, with strong enthusiasm for its taste and scent, though construction and value receive more mixed or moderate feedback.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Kristoff Shade Grown",
+    "holts_price": [
+      9.8975,
+      12.25
+    ],
+    "holts_rating": 4.6,
+    "holts_reviews": 5,
+    "market_overall": 75,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The community generally enjoys the Kristoff Shade Grown Matador for its pleasant flavor and aroma, appreciating it as a relaxing, enjoyable smoke, though construction and burn are seen as average.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Kristoff Sumatra",
+    "holts_price": [
+      9.8975,
+      12.25
+    ],
+    "holts_rating": 4.222222222222222,
+    "holts_reviews": 9,
+    "market_overall": 70,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 50,
+      "Draw": 60,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 85
+    },
+    "lead_strength": "Value",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The Kristoff Sumatra is generally praised for its flavorful profile and good value, though some users note inconsistent construction and burn quality, with mixed experiences on flavor development and aroma.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "Kristoff Vengeance",
+    "holts_price": [
+      9.8975,
+      12.0
+    ],
+    "holts_rating": 4.2,
+    "holts_reviews": 5,
+    "market_overall": 72,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 65,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally enjoys the Kristoff Vengeance for its rich, chocolate and coffee-forward flavor profile, though construction and consistency are slightly inconsistent due to humidity issues, with overall satisfaction leaning positive.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "La Antiguedad",
+    "holts_price": [
+      7.7975,
+      10.3
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 6,
+    "market_overall": 80,
+    "market_n_comments": 34,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 65,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 23,
+    "consensus": "The community overwhelmingly praises the La Antiguedad for its complex, bold flavor profile and strong value, with mixed but generally positive remarks on construction and draw, and consistent appreciation for its aromatic depth and smoking experience.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "La Aroma de Cuba",
+    "holts_price": [
+      6.998,
+      9.95
+    ],
+    "holts_rating": 4.834170854271357,
+    "holts_reviews": 199,
+    "market_overall": 60,
+    "market_n_comments": 29,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 40,
+      "Burn": 50,
+      "Aroma": 65,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Draw",
+    "watch_value": 40,
+    "spread": 35,
+    "consensus": "The La Aroma de Cuba Corona is generally well-liked for its flavor and aroma, but inconsistent draw and mixed construction experiences hold it back, with many noting the vitola significantly impacts quality.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "La Flor Dominicana Andalusian Bull",
+    "holts_price": [
+      22.7,
+      22.7
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 12,
+    "market_overall": 75,
+    "market_n_comments": 14,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The community generally holds La Flor Dominicana in high regard, praising its bold flavor and enjoyable smoking experience, though value perception is somewhat mixed due to price and limited availability.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "La Flor Dominicana Double Ligero",
+    "holts_price": [
+      7.83,
+      14.6
+    ],
+    "holts_rating": 4.6875,
+    "holts_reviews": 32,
+    "market_overall": 68,
+    "market_n_comments": 20,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views La Flor Dominicana positively, particularly praising its flavor and aroma, though construction and burn are seen as average, with mixed feedback on value and overall satisfaction.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "La Gloria Cubana Serie R",
+    "holts_price": [
+      8.6437,
+      13.79
+    ],
+    "holts_rating": 4.114285714285714,
+    "holts_reviews": 35,
+    "market_overall": 72,
+    "market_n_comments": 43,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 70,
+      "Burn": 55,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally praises the La Gloria Cubana for its rich, sweet, and enjoyable flavor profile and strong value, though burn issues and inconsistent construction are common complaints.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "La Gloria Cubana",
+    "holts_price": [
+      2.0566,
+      12.09
+    ],
+    "holts_rating": 3.588235294117647,
+    "holts_reviews": 17,
+    "market_overall": 62,
+    "market_n_comments": 6,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 65,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Draw",
+    "watch_value": 50,
+    "spread": 25,
+    "consensus": "The community generally views the La Gloria Cubana Gloria positively in flavor and aroma, but has mixed to negative experiences with construction, draw, and burn, with some noting issues and others praising the overall quality despite occasional flaws.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Liga Privada Aniversario by Drew Estate",
+    "holts_price": [
+      19.33,
+      21.35
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 78,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 85,
+      "Value": 55
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 55,
+    "spread": 37,
+    "consensus": "The community overwhelmingly praises the Liga Privada 10 Aniversario for its exceptional flavor and aroma, though opinions on construction, draw, and burn are mixed, with some reports of issues; value is seen as low due to high price, but the cigar remains highly regarded overall.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Liga Privada H99 by Drew Estate",
+    "holts_price": [
+      6.744,
+      22.25
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 1,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 78,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 68
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 68,
+    "spread": 24,
+    "consensus": "The community overwhelmingly praises the H99 for its bold, complex flavor profile with notes of spice, earth, chocolate, and mineral character, though some note a tight draw and mixed opinions on value due to price.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Liga Privada T52 by Drew Estate",
+    "holts_price": [
+      2.186,
+      20.85
+    ],
+    "holts_rating": 4.538461538461538,
+    "holts_reviews": 13,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 89,
+      "Value": 76
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 76,
+    "spread": 16,
+    "consensus": "The community holds the Liga Privada T52 in extremely high regard, praising its rich flavor, excellent construction, and balanced draw, with strong enthusiasm across the board, though value is seen as slightly less favorable due to price.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Liga Undercrown El Tigre Dominicano by Drew Estate",
+    "holts_price": [
+      10.455,
+      14.5
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 70,
+    "market_n_comments": 27,
+    "radar": {
+      "Flavor": 78,
+      "Construction": 55,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 78,
+    "watch_out": "Construction",
+    "watch_value": 55,
+    "spread": 23,
+    "consensus": "The Liga Undercrown El Tigre Dominicano is generally well-regarded for its smooth, medium-bodied flavor with notes of cocoa, coffee, and dried fruit, though construction and burn are seen as inconsistent, and value is considered strong for the price.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Liga Privada Unico by Drew Estate",
+    "holts_price": [
+      6.508,
+      23.35
+    ],
+    "holts_rating": 4.857142857142857,
+    "holts_reviews": 7,
+    "market_overall": 85,
+    "market_n_comments": 28,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 78,
+    "spread": 14,
+    "consensus": "The community holds Liga Privada Unico in high regard, praising its rich, complex flavor and excellent construction, though some note the value is slightly diminished by price, with near-universal acclaim for its performance and sensory appeal.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Macanudo Cru Royale",
+    "holts_price": [
+      10.552,
+      13.59
+    ],
+    "holts_rating": 4.833333333333333,
+    "holts_reviews": 6,
+    "market_overall": 72,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 65,
+      "Draw": 75,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Macanudo Cru Royale is widely praised for its rich flavor and enjoyable smoke, though some note inconsistent burn and construction issues, with overall sentiment leaning positive.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Macanudo Gold Label",
+    "holts_price": [
+      2.2792,
+      14.29
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 8,
+    "market_overall": 65,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 80,
+      "Construction": 60,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 80,
+    "watch_out": "Draw",
+    "watch_value": 50,
+    "spread": 30,
+    "consensus": "The Macanudo Gold Label is generally well-liked for its flavor and value, with mixed feedback on construction and draw, and limited discussion on burn and aroma.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Macanudo Inspirado White",
+    "holts_price": [
+      7.432,
+      10.49
+    ],
+    "holts_rating": 4.054054054054054,
+    "holts_reviews": 37,
+    "market_overall": 81,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 84,
+      "Burn": 82,
+      "Aroma": 74,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Aroma",
+    "watch_value": 74,
+    "spread": 14,
+    "consensus": "The community overwhelmingly praises the Macanudo Inspirado Black for its rich, smooth flavor profile with notes of coffee, leather, and oak, though some note minor inconsistencies in construction and draw; overall, it's seen as a top-tier, enjoyable smoke with strong value.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Macanudo Maduro",
+    "holts_price": [
+      2.1272,
+      13.79
+    ],
+    "holts_rating": 4.428571428571429,
+    "holts_reviews": 14,
+    "market_overall": 73,
+    "market_n_comments": 22,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally holds the Macanudo Maduro line in high regard for its mellow, sweet, and smooth flavor profile with notable notes of coffee, chocolate, and spice, though some note inconsistent burn and tight draws; overall, it's seen as excellent value and a go-to for casual, enjoyable smoke",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Man O' War Virtue",
+    "holts_price": [
+      6.1359,
+      12.24
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 6,
+    "market_overall": 74,
+    "market_n_comments": 27,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally holds Man o' War in high regard, especially for flavor and value, with strong praise for specific lines like Virtue, Puro Authentico Maduro, and Damnation, though some note variability in construction and burn quality.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Mil Dias ",
+    "holts_price": [
+      8.9475,
+      12.5
+    ],
+    "holts_rating": 3.6,
+    "holts_reviews": 5,
+    "market_overall": 75,
+    "market_n_comments": 6,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally enjoys the Crowned Heads Mil Dias Marranitos for its flavorful profile and smooth draw, though some note minor inconsistencies in construction and burn.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Montecristo 1935 Anniversary Nicaragua",
+    "holts_price": [
+      17.96,
+      22.66
+    ],
+    "holts_rating": 4.615384615384615,
+    "holts_reviews": 13,
+    "market_overall": 76,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 78,
+      "Burn": 82,
+      "Aroma": 75,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 28,
+    "consensus": "The Montecristo Nicaragua is widely praised for its rich, consistent flavor and solid construction, though some note a slightly one-dimensional profile and question its value at price.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Montecristo Platinum",
+    "holts_price": [
+      10.37,
+      15.18
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 12,
+    "market_overall": 60,
+    "market_n_comments": 20,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 50,
+      "Draw": 75,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 55
+    },
+    "lead_strength": "Draw",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 25,
+    "consensus": "The Montecristo Platinum is generally seen as enjoyable with a promising start and good draw, but mixed opinions on flavor consistency and quality, with some users noting a decline from past standards.",
+    "positioning": "Lead with Draw; set expectations on Construction."
+  },
+  {
+    "cigar": "Montecristo White",
+    "holts_price": [
+      11.84,
+      21.37
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 30,
+    "market_overall": 82,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 72,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 92,
+      "Value": 80
+    },
+    "lead_strength": "Aroma",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 22,
+    "consensus": "The Montecristo White Series is widely praised for its smooth, creamy flavor and exceptional aroma, with strong community enthusiasm, though minor concerns about construction and draw are noted.",
+    "positioning": "Lead with Aroma; set expectations on Draw."
+  },
+  {
+    "cigar": "My Father Le Bijou 1922",
+    "holts_price": [
+      7.4475,
+      13.5
+    ],
+    "holts_rating": 4.822784810126582,
+    "holts_reviews": 79,
+    "market_overall": 90,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 90,
+      "Aroma": 87,
+      "Value": 89
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 85,
+    "spread": 7,
+    "consensus": "The community overwhelmingly praises the My Father Fonseca MX for its rich, complex flavor profile with notes of chocolate, coffee, cream, spice, and subtle sweetness, citing excellent construction, burn, and value, though some note minor inconsistencies with the cedar-wrapped version.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "New World Cameroon by AJ Fernandez",
+    "holts_price": [
+      6.7475,
+      9.0
+    ],
+    "holts_rating": 4.617021276595745,
+    "holts_reviews": 47,
+    "market_overall": 82,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 72,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 92
+    },
+    "lead_strength": "Value",
+    "lead_value": 92,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 22,
+    "consensus": "The community overwhelmingly praises the AJ Fernandez New World Cameroon for its exceptional flavor, excellent value, and rich aroma, with many calling it a standout smoke despite mixed remarks on consistency in construction and burn.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "New World Connecticut by AJ Fernandez",
+    "holts_price": [
+      7.1975,
+      8.7
+    ],
+    "holts_rating": 4.238095238095238,
+    "holts_reviews": 21,
+    "market_overall": 83,
+    "market_n_comments": 37,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 82,
+      "Burn": 78,
+      "Aroma": 80,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 75,
+    "spread": 15,
+    "consensus": "The community overwhelmingly praises the AJ Fernandez New World Connecticut for its smooth, creamy flavor profile and excellent value, with strong positive sentiment on draw and aroma, though construction and burn receive slightly more mixed feedback.",
+    "positioning": "Lead with Value; set expectations on Construction."
+  },
+  {
+    "cigar": "New World Decenio by AJ Fernandez",
+    "holts_price": [
+      11.2475,
+      15.0
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 5,
+    "market_overall": 70,
+    "market_n_comments": 41,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 45,
+      "Draw": 75,
+      "Burn": 40,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 40,
+    "spread": 48,
+    "consensus": "The AJ Fernandez New World Decenio is widely praised for its rich, balanced flavor and pleasant aroma, though inconsistent construction and burn issues temper overall enthusiasm.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "New World Dorado by AJ Fernandez",
+    "holts_price": [
+      10.295,
+      13.4
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 21,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 80,
+    "spread": 12,
+    "consensus": "The community overwhelmingly praises the New World Dorado for its rich, complex flavor profile, excellent construction, and smooth burn, with many calling it a standout in the AJ Fernandez lineup and a must-try for cigar enthusiasts.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "New World Puro Especial by AJ Fernandez",
+    "holts_price": [
+      8.5475,
+      10.5
+    ],
+    "holts_rating": 4.7,
+    "holts_reviews": 10,
+    "market_overall": 76,
+    "market_n_comments": 36,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 78,
+      "Aroma": 72,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The community generally holds the New World Puro Especial in high regard for its rich, spicy, and complex flavor profile with notes of chocolate, coffee, and baked fruits, though opinions on construction and value are more mixed.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Nub Cameroon",
+    "holts_price": [
+      7.3729,
+      11.81
+    ],
+    "holts_rating": 4.716666666666667,
+    "holts_reviews": 90,
+    "market_overall": 72,
+    "market_n_comments": 30,
+    "radar": {
+      "Flavor": 78,
+      "Construction": 65,
+      "Draw": 68,
+      "Burn": 70,
+      "Aroma": 72,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 78,
+    "watch_out": "Construction",
+    "watch_value": 65,
+    "spread": 13,
+    "consensus": "The community generally enjoys the Nub Cameroon for its pleasant, balanced flavor and enjoyable aroma, with positive remarks on its sweetness and pairing potential, though some note mixed experiences with construction and vitola preference.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Nub Connecticut",
+    "holts_price": [
+      5.7496,
+      11.44
+    ],
+    "holts_rating": 4.798076923076923,
+    "holts_reviews": 104,
+    "market_overall": 75,
+    "market_n_comments": 31,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 80,
+      "Draw": 70,
+      "Burn": 85,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Burn",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Nub Connecticut is generally well-regarded for its smooth, woody flavor with notes of vanilla, cedar, and cashews, with strong praise for its even burn and construction, though some find the aroma and flavor underwhelming or inconsistent.",
+    "positioning": "Lead with Burn; set expectations on Draw."
+  },
+  {
+    "cigar": "Nub Maduro",
+    "holts_price": [
+      9.8729,
+      12.47
+    ],
+    "holts_rating": 4.770833333333333,
+    "holts_reviews": 48,
+    "market_overall": 60,
+    "market_n_comments": 21,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 65,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 15,
+    "consensus": "The community generally views the Nub Maduro as a solid, flavorful short cigar with pleasant notes of cedar, almonds, and molasses, though some find it underwhelming compared to expectations, particularly regarding depth and complexity.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Old Henry Pure Breed",
+    "holts_price": [
+      5.7475,
+      9.0
+    ],
+    "holts_rating": 4.704081632653061,
+    "holts_reviews": 49,
+    "market_overall": 55,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 60,
+      "Draw": 55,
+      "Burn": 50,
+      "Aroma": 55,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 65,
+    "watch_out": "Burn",
+    "watch_value": 50,
+    "spread": 15,
+    "consensus": "The community has mixed but generally neutral-to-slightly-positive sentiment, with varied opinions on flavor and construction, and little discussion on burn, aroma, and value.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Oliva Connecticut Reserve",
+    "holts_price": [
+      8.3975,
+      14.85
+    ],
+    "holts_rating": 4.703125,
+    "holts_reviews": 192,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 85,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The Oliva Connecticut Reserve is widely praised for its smooth, creamy flavor with coffee and buttery notes, strong draw, and excellent morning or casual smoke value, though some note minor inconsistencies in construction and burn.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Oliva Gilberto Oliva Reserva",
+    "holts_price": [
+      5.2495,
+      9.22
+    ],
+    "holts_rating": 4.2481203007518795,
+    "holts_reviews": 133,
+    "market_overall": 72,
+    "market_n_comments": 6,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 70,
+      "Draw": 85,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 80
+    },
+    "lead_strength": "Draw",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally views the Gilberto Oliva Reserva as a well-made, consistent, and value-driven cigar with a smooth, medium-bodied flavor and excellent draw, though burn and aroma are seen as average.",
+    "positioning": "Lead with Draw; set expectations on Burn."
+  },
+  {
+    "cigar": "Oliva Master Blends 3",
+    "holts_price": [
+      12.8975,
+      19.91
+    ],
+    "holts_rating": 4.786516853932584,
+    "holts_reviews": 356,
+    "market_overall": 87,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 87,
+      "Burn": 86,
+      "Aroma": 82,
+      "Value": 92
+    },
+    "lead_strength": "Value",
+    "lead_value": 92,
+    "watch_out": "Aroma",
+    "watch_value": 82,
+    "spread": 10,
+    "consensus": "The Oliva Master Blends 3 is widely praised for its rich, complex flavor profile, excellent construction and draw, and outstanding value, with many community members calling it a criminally underrated gem.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Oliva Monticello",
+    "holts_price": [
+      10.4995,
+      26.0
+    ],
+    "holts_rating": 4.843575418994414,
+    "holts_reviews": 179,
+    "market_overall": 75,
+    "market_n_comments": 18,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 20,
+    "consensus": "The Oliva Monticello is widely praised for its rich flavor and excellent construction, with strong positive sentiment across the community, though value perception is somewhat mixed due to price concerns.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Oliva Serie V Melanio Maduro",
+    "holts_price": [
+      10.495,
+      22.01
+    ],
+    "holts_rating": 4.878048780487805,
+    "holts_reviews": 123,
+    "market_overall": 82,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 85,
+      "Burn": 80,
+      "Aroma": 85,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 80,
+    "spread": 5,
+    "consensus": "The community overwhelmingly praises the Oliva Serie V for its rich, complex flavor profile, excellent construction, and strong value, with many calling it a reliable, enjoyable smoke across multiple formats and occasions.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Oliva Serie V Melanio",
+    "holts_price": [
+      10.495,
+      22.01
+    ],
+    "holts_rating": 4.871111111111111,
+    "holts_reviews": 225,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 90,
+      "Aroma": 87,
+      "Value": 83
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 83,
+    "spread": 9,
+    "consensus": "The community overwhelmingly praises the Oliva Serie V for its rich, smooth flavor, excellent burn, and strong value, with many calling it a favorite or even their #1 cigar.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Olmec Claro",
+    "holts_price": [
+      13.8783,
+      17.66
+    ],
+    "holts_rating": 4.166666666666667,
+    "holts_reviews": 6,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 85,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 80,
+    "spread": 10,
+    "consensus": "The Foundation Olmec Claro is widely praised as a top-tier cigar with rich, complex flavor, excellent construction, and strong value, though some note minor inconsistencies in draw and burn across samples.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Olmec Maduro",
+    "holts_price": [
+      13.8783,
+      17.66
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 8,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 95,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 85,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 95,
+    "watch_out": "Draw",
+    "watch_value": 80,
+    "spread": 15,
+    "consensus": "The Foundation Olmec Maduro is widely praised as one of the best cigars available, with exceptional flavor, consistent construction, and a rich, chocolatey profile that delights most reviewers.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Padr\u00f3n 1964 Anniversary",
+    "holts_price": [
+      14.05,
+      38.95
+    ],
+    "holts_rating": 4.921875,
+    "holts_reviews": 96,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 80,
+    "spread": 12,
+    "consensus": "The community overwhelmingly praises the Padr\u00f3n 1964 Anniversary Series 'A' for its exceptional flavor, balanced construction, and rich, velvety profile, with many considering it a top-tier cigar worth the price, though some note its premium cost.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Padr\u00f3n 60th Anniversary",
+    "holts_price": [
+      77.0,
+      77.0
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 3,
+    "market_overall": 85,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 80,
+    "spread": 12,
+    "consensus": "The community overwhelmingly praises the Padron 60th Anniversary for its bold, complex flavor and excellent construction, with near-universal acclaim despite minor concerns about humidity and perceived value.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Partagas Black Label",
+    "holts_price": [
+      3.3853,
+      14.79
+    ],
+    "holts_rating": 4.15,
+    "holts_reviews": 10,
+    "market_overall": 80,
+    "market_n_comments": 31,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 85,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community holds Black Label Trading Company in high regard, praising its bold flavor, rich aroma, and strong value, with particular enthusiasm for the Last Rites and Santa Muerte lines, though some note minor inconsistencies in burn and draw.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Perdomo 10th Anniversary Champagne",
+    "holts_price": [
+      8.678,
+      12.75
+    ],
+    "holts_rating": 4.807377049180328,
+    "holts_reviews": 122,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 89
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Aroma",
+    "watch_value": 83,
+    "spread": 9,
+    "consensus": "The Perdomo Reserve 10th Anniversary Champagne Connecticut Torpedo is widely praised for its consistent, smooth flavor, excellent construction, and strong value, making it a top-tier favorite among community members.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo 10th Anniversary Maduro",
+    "holts_price": [
+      9.558,
+      12.75
+    ],
+    "holts_rating": 4.827586206896552,
+    "holts_reviews": 29,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 89,
+      "Value": 86
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Draw",
+    "watch_value": 85,
+    "spread": 7,
+    "consensus": "The Perdomo Reserve 10th Anniversary Maduro is widely praised for its rich, complex flavor profile, excellent construction, and smooth draw, with many users calling it a top-tier cigar that delivers exceptional value and consistent quality.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Perdomo 10th Anniversary Sun Grown",
+    "holts_price": [
+      9.558,
+      12.75
+    ],
+    "holts_rating": 4.7,
+    "holts_reviews": 10,
+    "market_overall": 78,
+    "market_n_comments": 17,
+    "radar": {
+      "Flavor": 78,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 82,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Construction",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Perdomo Reserve 10th Anniversary Sun Grown is widely praised for its consistent quality, excellent construction, smooth draw, and even burn, with most users enjoying its creamy, buttery flavor, though some find the taste unremarkable or lacking in distinct notes.",
+    "positioning": "Lead with Construction; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo 20th Anniversary Connecticut",
+    "holts_price": [
+      10.1646,
+      14.0
+    ],
+    "holts_rating": 4.461538461538462,
+    "holts_reviews": 13,
+    "market_overall": 90,
+    "market_n_comments": 34,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 90,
+      "Draw": 88,
+      "Burn": 87,
+      "Aroma": 85,
+      "Value": 94
+    },
+    "lead_strength": "Value",
+    "lead_value": 94,
+    "watch_out": "Aroma",
+    "watch_value": 85,
+    "spread": 9,
+    "consensus": "The Perdomo 20th Anniversary Connecticut is widely praised for its rich flavor, excellent construction, and outstanding value, with many community members calling it a top-tier, go-to cigar.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo 20th Anniversary Maduro",
+    "holts_price": [
+      10.1646,
+      14.0
+    ],
+    "holts_rating": 4.842105263157895,
+    "holts_reviews": 19,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 94,
+      "Draw": 88,
+      "Burn": 90,
+      "Aroma": 75,
+      "Value": 86
+    },
+    "lead_strength": "Construction",
+    "lead_value": 94,
+    "watch_out": "Aroma",
+    "watch_value": 75,
+    "spread": 19,
+    "consensus": "The Perdomo 20th Anniversary Maduro is widely praised for its rich, complex flavor, flawless construction, excellent draw and burn, and strong value, making it a top-tier choice among maduro enthusiasts.",
+    "positioning": "Lead with Construction; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo 20th Anniversary Sun Grown",
+    "holts_price": [
+      10.1646,
+      14.0
+    ],
+    "holts_rating": 4.888888888888889,
+    "holts_reviews": 9,
+    "market_overall": 90,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 94,
+      "Draw": 88,
+      "Burn": 90,
+      "Aroma": 85,
+      "Value": 87
+    },
+    "lead_strength": "Construction",
+    "lead_value": 94,
+    "watch_out": "Aroma",
+    "watch_value": 85,
+    "spread": 9,
+    "consensus": "The community overwhelmingly praises the Perdomo 30th Anniversary Sun Grown for its exceptional flavor, consistent construction, and reliable burn, with many calling it a top-tier, go-to cigar that never disappoints.",
+    "positioning": "Lead with Construction; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo 30th Anniversary Connecticut",
+    "holts_price": [
+      11.465,
+      15.5
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 8,
+    "market_overall": 68,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 55,
+      "Aroma": 75,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Burn",
+    "watch_value": 55,
+    "spread": 20,
+    "consensus": "The Perdomo 30th Anniversary Connecticut is generally well-liked for its creamy, floral, and mildly complex flavor profile, though some note uneven burn and a slightly flat taste; overall, it's seen as a solid, enjoyable cigar, especially with a drink pairing.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Perdomo 30th Anniversary Maduro",
+    "holts_price": [
+      11.465,
+      15.5
+    ],
+    "holts_rating": 4.944444444444445,
+    "holts_reviews": 18,
+    "market_overall": 85,
+    "market_n_comments": 27,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 85,
+      "Draw": 88,
+      "Burn": 78,
+      "Aroma": 80,
+      "Value": 83
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Burn",
+    "watch_value": 78,
+    "spread": 14,
+    "consensus": "The Perdomo 30th Anniversary Maduro is widely praised for its rich, complex flavor profile and smooth draw, with minor concerns about burn consistency, but overall considered a top-tier, highly satisfying cigar.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Perdomo Double Aged Vintage Connecticut",
+    "holts_price": [
+      11.0396,
+      14.5
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 24,
+    "market_overall": 78,
+    "market_n_comments": 10,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 90,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 65
+    },
+    "lead_strength": "Construction",
+    "lead_value": 90,
+    "watch_out": "Value",
+    "watch_value": 65,
+    "spread": 25,
+    "consensus": "The community overwhelmingly praises the Perdomo Double Aged 12 Year Connecticut for its exceptional craftsmanship and rich flavor, with strong appreciation for its aesthetic appeal and smoking experience, though some mention minor issues with draw and burn.",
+    "positioning": "Lead with Construction; set expectations on Value."
+  },
+  {
+    "cigar": "Perdomo Double Aged Vintage Maduro",
+    "holts_price": [
+      11.0396,
+      14.5
+    ],
+    "holts_rating": 4.962962962962963,
+    "holts_reviews": 27,
+    "market_overall": 80,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 40,
+    "consensus": "The Perdomo Double Aged 12 Year Maduro is widely praised for its rich, balanced flavor and excellent value, with many calling it a reliable, enjoyable daily smoke, though construction and burn consistency are rarely discussed.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Perdomo Double Aged Vintage Sun Grown",
+    "holts_price": [
+      11.0396,
+      14.5
+    ],
+    "holts_rating": 4.266666666666667,
+    "holts_reviews": 15,
+    "market_overall": 80,
+    "market_n_comments": 7,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 85,
+      "Draw": 75,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Aroma",
+    "watch_value": 70,
+    "spread": 20,
+    "consensus": "The community holds the Perdomo Double Aged 12-Year Sun Grown in high regard, praising its rich flavor and consistent quality, with strong enthusiasm across multiple reviews.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo Habano Connecticut",
+    "holts_price": [
+      9.5396,
+      12.75
+    ],
+    "holts_rating": 4.685714285714286,
+    "holts_reviews": 35,
+    "market_overall": 78,
+    "market_n_comments": 26,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 65,
+      "Burn": 80,
+      "Aroma": 90,
+      "Value": 75
+    },
+    "lead_strength": "Aroma",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 25,
+    "consensus": "The Perdomo Habano Connecticut is widely praised for its rich, sweet aroma and smooth, balanced flavor profile, with strong community approval despite minor concerns about draw tightness and mildness for some.",
+    "positioning": "Lead with Aroma; set expectations on Draw."
+  },
+  {
+    "cigar": "Perdomo Habano Maduro",
+    "holts_price": [
+      9.5396,
+      12.75
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 30,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 90,
+      "Draw": 75,
+      "Burn": 90,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Construction",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 75,
+    "spread": 15,
+    "consensus": "The Perdomo Habano Maduro is widely praised for its excellent construction, smooth burn, and rich, complex flavor profile, with only minor complaints about draw tightness and occasional monotony in taste.",
+    "positioning": "Lead with Construction; set expectations on Draw."
+  },
+  {
+    "cigar": "Perdomo Inmenso Seventy Maduro",
+    "holts_price": [
+      8.0594,
+      11.5
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 8,
+    "market_overall": 80,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 85,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Perdomo Inmenso Seventy Maduro is praised for its rich flavor and aromatic profile, with strong approval for its construction and draw, though burn consistency is slightly less consistent.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Perdomo Legacy Connecticut",
+    "holts_price": [
+      11.8729,
+      16.0
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 2,
+    "market_overall": 86,
+    "market_n_comments": 22,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 80,
+      "Aroma": 85,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 80,
+    "spread": 10,
+    "consensus": "The Perdomo Legacy Ecuadorian Connecticut is widely praised for its exceptional flavor, especially its creamy cedar and honey notes, with strong positive sentiment across construction, draw, and value, though some mention is lacking on specific aspects like burn and draw.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Perdomo Legacy Maduro",
+    "holts_price": [
+      11.8729,
+      16.0
+    ],
+    "holts_rating": 4.6,
+    "holts_reviews": 5,
+    "market_overall": 72,
+    "market_n_comments": 15,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 70,
+      "Draw": 50,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Draw",
+    "watch_value": 50,
+    "spread": 40,
+    "consensus": "The Perdomo Legacy Nicaraguan Maduro is widely praised for its rich, sweet flavors and excellent aroma, though some users note a tight draw and inconsistent burn, with overall sentiment leaning positive.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Perdomo Legacy Shade Grown",
+    "holts_price": [
+      11.8729,
+      16.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 6,
+    "market_overall": 76,
+    "market_n_comments": 22,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 85,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The Perdomo Legacy Nicaraguan Shade-Grown is highly praised for its rich, complex flavor and excellent draw, with strong positive sentiment across the community, though some note room for improvement in burn and value.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Perdomo Lot 23 Connecticut",
+    "holts_price": [
+      8.0396,
+      10.5
+    ],
+    "holts_rating": 4.678571428571429,
+    "holts_reviews": 42,
+    "market_overall": 82,
+    "market_n_comments": 25,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 85,
+      "Aroma": 70,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Aroma",
+    "watch_value": 70,
+    "spread": 20,
+    "consensus": "The Perdomo Lot 23 Connecticut is widely praised for its smooth, mild flavor, excellent burn, and great value, though some note it's slightly inconsistent in construction and aroma.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo Lot 23 Maduro",
+    "holts_price": [
+      8.0396,
+      10.5
+    ],
+    "holts_rating": 4.7272727272727275,
+    "holts_reviews": 33,
+    "market_overall": 90,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 96
+    },
+    "lead_strength": "Value",
+    "lead_value": 96,
+    "watch_out": "Aroma",
+    "watch_value": 83,
+    "spread": 13,
+    "consensus": "The community overwhelmingly praises the Perdomo Lot 23 Maduro for its rich, consistent flavor, excellent value, and smooth smoking experience, calling it a top-tier budget-friendly cigar with strong fan loyalty.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perdomo Lot 23",
+    "holts_price": [
+      8.0396,
+      10.5
+    ],
+    "holts_rating": 4.6,
+    "holts_reviews": 20,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 82,
+      "Aroma": 78,
+      "Value": 92
+    },
+    "lead_strength": "Value",
+    "lead_value": 92,
+    "watch_out": "Aroma",
+    "watch_value": 78,
+    "spread": 14,
+    "consensus": "The community overwhelmingly praises the Perdomo Lot 23 for its excellent flavor, consistent construction, and outstanding value, with many calling it a staple or favorite cigar.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Perla del Mar Shade",
+    "holts_price": [
+      8.038,
+      9.8
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 4,
+    "market_overall": 60,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 55,
+      "Aroma": 60,
+      "Value": 55
+    },
+    "lead_strength": "Draw",
+    "lead_value": 70,
+    "watch_out": "Burn",
+    "watch_value": 55,
+    "spread": 15,
+    "consensus": "The Perla del Mar is generally seen as a consistent, enjoyable smoke with pleasant sweet and nutty notes, decent draw, and a solid burn, though some find it lacking in complexity and depth.",
+    "positioning": "Lead with Draw; set expectations on Burn."
+  },
+  {
+    "cigar": "Plasencia 1865 Alma Fuerte",
+    "holts_price": [
+      20.695,
+      27.99
+    ],
+    "holts_rating": 4.916666666666667,
+    "holts_reviews": 12,
+    "market_overall": 85,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 83,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 78,
+    "spread": 14,
+    "consensus": "The community overwhelmingly praises the Plasencia Alma Fuerte for its rich, complex flavor and excellent construction, calling it a top-tier cigar with strong consistency and a rewarding smoking experience, though some note the price is steep for frequent enjoyment.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Plasencia Alma del Campo",
+    "holts_price": [
+      16.695,
+      23.99
+    ],
+    "holts_rating": 4.75,
+    "holts_reviews": 4,
+    "market_overall": 75,
+    "market_n_comments": 23,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 80,
+      "Burn": 75,
+      "Aroma": 85,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Plasencia Alma del Campo is widely praised for its rich, balanced flavor and pleasant aroma, with strong positive sentiment on taste and smoke quality, though some users question its value for money, and construction/burn are generally solid but not universally lauded.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Plasencia Alma del Cielo",
+    "holts_price": [
+      24.295,
+      31.49
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 5,
+    "market_overall": 83,
+    "market_n_comments": 29,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 82,
+      "Aroma": 86,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Value",
+    "watch_value": 78,
+    "spread": 10,
+    "consensus": "The community overwhelmingly praises the Plasencia Alma del Cielo for its complex, floral, and creamy flavor profile, solid construction, and enjoyable smoking experience, though some note it's slightly overpriced for its perceived value.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Plasencia Cosecha 149",
+    "holts_price": [
+      13.695,
+      18.26
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 3,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 60,
+      "Draw": 70,
+      "Burn": 65,
+      "Aroma": 85,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 32,
+    "consensus": "The Plasencia Cosecha 149 is widely praised for its exceptional flavor and aroma, with strong positive sentiment, though minor concerns about construction and burn consistency temper the score slightly.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Plasencia Reserva Original",
+    "holts_price": [
+      9.895,
+      12.99
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 16,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 76,
+      "Draw": 72,
+      "Burn": 78,
+      "Aroma": 80,
+      "Value": 82
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 72,
+    "spread": 16,
+    "consensus": "The Plasencia Reserva Original is widely praised for its balanced, flavorful profile with notes of cedar, chocolate, coffee, nuts, and spice, offering excellent value and a smooth, enjoyable smoke despite minor inconsistencies in draw and construction.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Punch Diablo",
+    "holts_price": [
+      8.232,
+      11.39
+    ],
+    "holts_rating": 4.304347826086956,
+    "holts_reviews": 23,
+    "market_overall": 73,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 65,
+      "Aroma": 60,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The Punch Diablo is widely praised for its smooth, rich flavor profile with notes of chocolate, espresso, and molasses, though some find it slightly bland or inconsistent; overall, it's seen as a strong value with solid construction and a satisfying smoke, despite minor burn and draw issues.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Punch Gran Puro Nicaragua",
+    "holts_price": [
+      7.032,
+      10.69
+    ],
+    "holts_rating": 4.65,
+    "holts_reviews": 20,
+    "market_overall": 68,
+    "market_n_comments": 9,
+    "radar": {
+      "Flavor": 70,
+      "Construction": 60,
+      "Draw": 75,
+      "Burn": 65,
+      "Aroma": 60,
+      "Value": 70
+    },
+    "lead_strength": "Draw",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Punch Gran Puro as a pleasant, above-average budget cigar with solid draw and decent flavor, though not as impressive as the Classico or Knucklebuster.",
+    "positioning": "Lead with Draw; set expectations on Construction."
+  },
+  {
+    "cigar": "Punch Rare Corojo",
+    "holts_price": [
+      7.272,
+      12.49
+    ],
+    "holts_rating": 4.8,
+    "holts_reviews": 10,
+    "market_overall": 65,
+    "market_n_comments": 14,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally enjoys the Punch Rare Corojo's bold, spicy flavor and unique character, though construction and value are not strongly discussed or praised.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Punch Signature",
+    "holts_price": [
+      5.9733,
+      11.99
+    ],
+    "holts_rating": 3.6,
+    "holts_reviews": 10,
+    "market_overall": 65,
+    "market_n_comments": 14,
+    "radar": {
+      "Flavor": 80,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 80,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 30,
+    "consensus": "The community generally enjoys the Punch Signature for its flavorful, spicy, and elegant profile, though feedback on technical aspects like construction and burn is limited and neutral.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Quorum Maduro",
+    "holts_price": [
+      2.4475,
+      3.4975
+    ],
+    "holts_rating": 4.416666666666667,
+    "holts_reviews": 24,
+    "market_overall": 72,
+    "market_n_comments": 19,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 70,
+      "Aroma": 60,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Aroma",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Quorum Maduro is widely appreciated as a solid, affordable cigar with pleasant pepper and cedar notes, decent construction and burn, and excellent value, though some note minor inconsistencies and a lack of strong aroma.",
+    "positioning": "Lead with Value; set expectations on Aroma."
+  },
+  {
+    "cigar": "Quorum Shade",
+    "holts_price": [
+      2.2475,
+      3.2975
+    ],
+    "holts_rating": 4.023809523809524,
+    "holts_reviews": 21,
+    "market_overall": 72,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 65,
+      "Draw": 70,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Quorum Shade is widely appreciated for its enjoyable flavor and excellent value, with generally positive remarks on construction and draw, though burn quality is seen as average.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Rocky Patel Ocean Club",
+    "holts_price": [
+      6.495,
+      13.75
+    ],
+    "holts_rating": 4.394736842105263,
+    "holts_reviews": 38,
+    "market_overall": 70,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 70,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 65,
+      "Aroma": 60,
+      "Value": 80
+    },
+    "lead_strength": "Value",
+    "lead_value": 80,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 20,
+    "consensus": "The community generally views Rocky Patel cigars positively, especially for value and consistency, with strong appreciation for specific lines like the Vintage 1999, Edge, and Sixty, though opinions on flavor and construction are mixed, with some calling certain blends unsmokable.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Romeo y Julieta 1875",
+    "holts_price": [
+      7.01,
+      12.28
+    ],
+    "holts_rating": 4.49468085106383,
+    "holts_reviews": 94,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 65,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 65,
+    "spread": 23,
+    "consensus": "The community overwhelmingly praises the Romeo y Julieta Connecticut for its rich, creamy, and complex flavor profile with notes of vanilla, cinnamon, wood, and subtle spice, though some note a tight draw and inconsistent burn; overall, it's seen as excellent value and a top-tier Connecticut with st",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Rosa Cuba",
+    "holts_price": [
+      1.6995,
+      2.2495
+    ],
+    "holts_rating": 4.378787878787879,
+    "holts_reviews": 33,
+    "market_overall": 70,
+    "market_n_comments": 5,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 85
+    },
+    "lead_strength": "Value",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally views the Rosa Cuba as a solid, affordable cigar with good flavor and value, though construction and burn are seen as average.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "San Cristobal Elegancia",
+    "holts_price": [
+      8.318,
+      10.45
+    ],
+    "holts_rating": 4.848684210526316,
+    "holts_reviews": 76,
+    "market_overall": 72,
+    "market_n_comments": 39,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 65,
+      "Aroma": 80,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Value",
+    "watch_value": 60,
+    "spread": 25,
+    "consensus": "The community generally enjoys the San Cristobal's flavor and aroma, particularly the Elegancia and original lines, though opinions on construction and value are mixed, with some noting issues and others calling it worth the price.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "San Lotano Requiem Habano by AJ Fernandez",
+    "holts_price": [
+      7.7495,
+      10.5
+    ],
+    "holts_rating": 4.357142857142857,
+    "holts_reviews": 14,
+    "market_overall": 82,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 86,
+      "Draw": 75,
+      "Burn": 84,
+      "Aroma": 82,
+      "Value": 78
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 75,
+    "spread": 13,
+    "consensus": "The community overwhelmingly praises the San Lotano line for its rich, complex flavor profile, excellent construction, and consistent burn, with many calling it a top-tier value and a favorite among fans of AJ Fernandez's blends.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Southern Draw Cedrus",
+    "holts_price": [
+      10.5475,
+      13.47
+    ],
+    "holts_rating": 4.0,
+    "holts_reviews": 2,
+    "market_overall": 83,
+    "market_n_comments": 30,
+    "radar": {
+      "Flavor": 90,
+      "Construction": 85,
+      "Draw": 80,
+      "Burn": 85,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 90,
+    "watch_out": "Aroma",
+    "watch_value": 75,
+    "spread": 15,
+    "consensus": "The community holds the Southern Draw Cedrus in high regard, praising its rich flavor, excellent construction, and enjoyable draw, with many calling it a standout in the brand's lineup.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  },
+  {
+    "cigar": "Southern Draw Firethorn",
+    "holts_price": [
+      10.5475,
+      13.47
+    ],
+    "holts_rating": 3.0,
+    "holts_reviews": 1,
+    "market_overall": 70,
+    "market_n_comments": 15,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 60,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The Southern Draw Firethorn is well-liked for its flavor and is a favorite among the community, though feedback on construction, draw, and burn is limited or neutral, with moderate sentiment on aroma and value.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Southern Draw Jacob's Ladder",
+    "holts_price": [
+      10.5475,
+      13.47
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 6,
+    "market_overall": 89,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 94,
+      "Construction": 90,
+      "Draw": 85,
+      "Burn": 92,
+      "Aroma": 88,
+      "Value": 82
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 94,
+    "watch_out": "Value",
+    "watch_value": 82,
+    "spread": 12,
+    "consensus": "The community overwhelmingly praises the Southern Draw Jacob's Ladder for its rich, complex flavor profile, excellent burn and construction, and strong value, calling it a top-tier favorite and a must-try for fans of bold, well-balanced maduro cigars.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Southern Draw Kudzu",
+    "holts_price": [
+      12.0975,
+      13.47
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 76,
+    "market_n_comments": 28,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally views the Southern Draw Kudzu positively, especially for its flavor and value, though some note inconsistencies in aging and minor issues with draw and aroma, with overall sentiment leaning favorable but not universally enthusiastic.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Southern Draw Rose of Sharon",
+    "holts_price": [
+      10.5475,
+      13.47
+    ],
+    "holts_rating": 4.7,
+    "holts_reviews": 10,
+    "market_overall": 80,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 88,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 72,
+      "Aroma": 76,
+      "Value": 85
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 88,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 18,
+    "consensus": "The community overwhelmingly praises the Southern Draw Rose of Sharon for its balanced, smooth flavor and excellent value, with many calling it a top-tier Connecticut shade cigar, though some note minor inconsistencies in construction and draw.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Tabacos Baez Serie SF",
+    "holts_price": [
+      3.4975,
+      3.4975
+    ],
+    "holts_rating": 4.7272727272727275,
+    "holts_reviews": 11,
+    "market_overall": 65,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views the Tabacos Baez Serie SF positively, with appreciation for its flavor and aroma, though construction and burn are seen as inconsistent, and value is moderately rated.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Tabak Especial by Drew Estate",
+    "holts_price": [
+      1.804,
+      12.7
+    ],
+    "holts_rating": 4.545454545454546,
+    "holts_reviews": 33,
+    "market_overall": 68,
+    "market_n_comments": 43,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The community generally views Tabak Especial positively for flavor and aroma, especially the infused profiles like Negra and Dulce, though construction and burn are seen as average, with mixed opinions on value due to the infused nature.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Tatuaje 10th Anniversary",
+    "holts_price": [
+      9.8975,
+      11.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 4,
+    "market_overall": 63,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 55,
+      "Burn": 65,
+      "Aroma": 70,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Draw",
+    "watch_value": 55,
+    "spread": 20,
+    "consensus": "The Tatuaje 10th Anniversary Belle Encre is generally well-liked for its flavor and aroma, though construction and draw issues are noted, resulting in a mixed but leaning-positive sentiment.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Tatuaje Black",
+    "holts_price": [
+      7.8475,
+      12.0
+    ],
+    "holts_rating": 4.166666666666667,
+    "holts_reviews": 3,
+    "market_overall": 75,
+    "market_n_comments": 33,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 80,
+      "Burn": 70,
+      "Aroma": 75,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Burn",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Tatuaje Black is generally well-liked for its rich, earthy, and complex flavor profile, with strong positive sentiment on draw and aroma, though construction and burn receive mixed feedback, and value is seen as moderate.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Tatuaje Corojo",
+    "holts_price": [
+      8.998,
+      13.0
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 76,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 70,
+      "Draw": 75,
+      "Burn": 70,
+      "Aroma": 80,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Tatuaje T110 Corojo is praised for its bold, complex flavor and strong aroma, with mixed but generally positive remarks on construction and burn, and seen as a solid value for its intensity and performance.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Tatuaje Havana VI Verocu",
+    "holts_price": [
+      4.499,
+      11.0
+    ],
+    "holts_rating": 3.5,
+    "holts_reviews": 4,
+    "market_overall": 75,
+    "market_n_comments": 16,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 75,
+      "Draw": 70,
+      "Burn": 75,
+      "Aroma": 80,
+      "Value": 70
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The Tatuaje Havana VI is generally well-received for its rich, habano-forward flavor and enjoyable aroma, with mixed but mostly positive remarks on construction and burn, though draw and value are seen as average.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Tatuaje HCS Maduro",
+    "holts_price": [
+      8.9975,
+      10.0
+    ],
+    "holts_rating": 4.875,
+    "holts_reviews": 8,
+    "market_overall": 55,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 60,
+      "Draw": 55,
+      "Burn": 50,
+      "Aroma": 55,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 65,
+    "watch_out": "Burn",
+    "watch_value": 50,
+    "spread": 15,
+    "consensus": "The community has mixed but generally neutral-to-slightly-positive sentiment toward the Tatuaje HCS, with varied opinions on flavor and construction, and little discussion on burn, aroma, and value.",
+    "positioning": "Lead with Flavor; set expectations on Burn."
+  },
+  {
+    "cigar": "Tatuaje Monster Series",
+    "holts_price": [
+      13.0,
+      19.54
+    ],
+    "holts_rating": 4.666666666666667,
+    "holts_reviews": 3,
+    "market_overall": 63,
+    "market_n_comments": 12,
+    "radar": {
+      "Flavor": 70,
+      "Construction": 65,
+      "Draw": 60,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 60
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 70,
+    "watch_out": "Draw",
+    "watch_value": 60,
+    "spread": 10,
+    "consensus": "The community has mixed but generally positive sentiment toward the Tatuaje Series P, with appreciation for its flavor complexity and aroma, though construction and burn consistency are noted as average.",
+    "positioning": "Lead with Flavor; set expectations on Draw."
+  },
+  {
+    "cigar": "Tatuaje Nuevitas Jibaro",
+    "holts_price": [
+      8.518,
+      10.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 67,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 60,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 70,
+      "Value": 65
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 75,
+    "watch_out": "Construction",
+    "watch_value": 60,
+    "spread": 15,
+    "consensus": "The Tatuaje Nuevitas is generally well-regarded for its flavor and aroma, with mixed but mostly positive remarks on construction and burn, and moderate value perception.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Tatuaje Tattoo",
+    "holts_price": [
+      5.159,
+      5.75
+    ],
+    "holts_rating": 4.333333333333333,
+    "holts_reviews": 3,
+    "market_overall": 70,
+    "market_n_comments": 13,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 70,
+      "Draw": 65,
+      "Burn": 60,
+      "Aroma": 65,
+      "Value": 90
+    },
+    "lead_strength": "Value",
+    "lead_value": 90,
+    "watch_out": "Burn",
+    "watch_value": 60,
+    "spread": 30,
+    "consensus": "The Tatuaje Tattoo is generally well-regarded as a solid, flavorful, and affordable daily smoke with strong value, though some variation in construction and burn quality is noted.",
+    "positioning": "Lead with Value; set expectations on Burn."
+  },
+  {
+    "cigar": "Tatuaje Tuxtla",
+    "holts_price": [
+      10.7975,
+      12.0
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 2,
+    "market_overall": 62,
+    "market_n_comments": 8,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 70,
+      "Draw": 60,
+      "Burn": 65,
+      "Aroma": 60,
+      "Value": 55
+    },
+    "lead_strength": "Construction",
+    "lead_value": 70,
+    "watch_out": "Value",
+    "watch_value": 55,
+    "spread": 15,
+    "consensus": "The Tatuaje T110 Tuxtla receives generally mixed to moderately positive feedback, with appreciation for its flavor complexity and construction, though draw and value are seen as average or slightly below.",
+    "positioning": "Lead with Construction; set expectations on Value."
+  },
+  {
+    "cigar": "The Tabernacle Havana Seed CT 142 ",
+    "holts_price": [
+      12.9958,
+      16.12
+    ],
+    "holts_rating": 4.375,
+    "holts_reviews": 8,
+    "market_overall": 88,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 92,
+      "Construction": 88,
+      "Draw": 85,
+      "Burn": 87,
+      "Aroma": 90,
+      "Value": 83
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 92,
+    "watch_out": "Value",
+    "watch_value": 83,
+    "spread": 9,
+    "consensus": "The community overwhelmingly praises The Tabernacle for its bold, complex flavor profile, excellent aroma, and strong construction, with many calling it a top-tier cigar and a personal favorite.",
+    "positioning": "Lead with Flavor; set expectations on Value."
+  },
+  {
+    "cigar": "Vega Fina",
+    "holts_price": [
+      8.5,
+      9.44
+    ],
+    "holts_rating": 4.5,
+    "holts_reviews": 10,
+    "market_overall": 75,
+    "market_n_comments": 11,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 70,
+      "Value": 80
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The community generally enjoys the Vega Fina for its light, vegetal, and woody flavor profile, easy smoking experience, and good value, though construction and burn are not specifically discussed or praised.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Villiger Cuellar Kreme",
+    "holts_price": [
+      5.7475,
+      6.2475
+    ],
+    "holts_rating": 4.428571428571429,
+    "holts_reviews": 84,
+    "market_overall": 75,
+    "market_n_comments": 9,
+    "radar": {
+      "Flavor": 75,
+      "Construction": 85,
+      "Draw": 50,
+      "Burn": 80,
+      "Aroma": 65,
+      "Value": 85
+    },
+    "lead_strength": "Construction",
+    "lead_value": 85,
+    "watch_out": "Draw",
+    "watch_value": 50,
+    "spread": 35,
+    "consensus": "The Villiger Cuellar Connecticut Kreme is generally well-liked for its smooth, mild flavor, excellent construction, and good value, though some find it too light and lack strong aroma or draw.",
+    "positioning": "Lead with Construction; set expectations on Draw."
+  },
+  {
+    "cigar": "Villiger La Capitana",
+    "holts_price": [
+      2.7475,
+      3.4975
+    ],
+    "holts_rating": 3.6307692307692307,
+    "holts_reviews": 65,
+    "market_overall": 55,
+    "market_n_comments": 4,
+    "radar": {
+      "Flavor": 60,
+      "Construction": 50,
+      "Draw": 50,
+      "Burn": 50,
+      "Aroma": 50,
+      "Value": 50
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 60,
+    "watch_out": "Construction",
+    "watch_value": 50,
+    "spread": 10,
+    "consensus": "The community finds the Villiger La Capitana to be a mild, morning-friendly cigar with mixed impressions on flavor, but no strong opinions on construction, draw, burn, aroma, or value.",
+    "positioning": "Lead with Flavor; set expectations on Construction."
+  },
+  {
+    "cigar": "Wise Man Corojo",
+    "holts_price": [
+      10.908,
+      14.18
+    ],
+    "holts_rating": null,
+    "holts_reviews": 0,
+    "market_overall": 70,
+    "market_n_comments": 20,
+    "radar": {
+      "Flavor": 65,
+      "Construction": 70,
+      "Draw": 55,
+      "Burn": 60,
+      "Aroma": 75,
+      "Value": 80
+    },
+    "lead_strength": "Value",
+    "lead_value": 80,
+    "watch_out": "Draw",
+    "watch_value": 55,
+    "spread": 25,
+    "consensus": "The community generally views The Wise Man Corojo positively, especially for its aroma and value, though opinions on flavor and draw are mixed, with some noting a decline from the original blend.",
+    "positioning": "Lead with Value; set expectations on Draw."
+  },
+  {
+    "cigar": "Wise Man Maduro",
+    "holts_price": [
+      10.908,
+      14.18
+    ],
+    "holts_rating": 5.0,
+    "holts_reviews": 3,
+    "market_overall": 78,
+    "market_n_comments": 45,
+    "radar": {
+      "Flavor": 85,
+      "Construction": 80,
+      "Draw": 75,
+      "Burn": 80,
+      "Aroma": 70,
+      "Value": 75
+    },
+    "lead_strength": "Flavor",
+    "lead_value": 85,
+    "watch_out": "Aroma",
+    "watch_value": 70,
+    "spread": 15,
+    "consensus": "The community generally holds The Wise Man Maduro in high regard, praising its rich, full-bodied flavor and smooth complexity, though some note it falls short of expectations in certain aspects, resulting in a generally positive but not universally ecstatic sentiment.",
+    "positioning": "Lead with Flavor; set expectations on Aroma."
+  }
+]
