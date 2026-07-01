@@ -1,3 +1,4 @@
 *.log
 __pycache__/
 artifact/trends_preview.png
+artifact/preview_*.png
