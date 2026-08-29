@@ -249,6 +249,20 @@ def api_prescriptive():
     return _cs.prescriptive_cached()
 
 
+# ── Manufacturer Demand Intelligence — the per-company demand board for outreach ──
+from webapp import demand as _demand
+
+
+@app.get("/api/analytics/demand")
+def api_manufacturer_demand():
+    return _demand.cached()
+
+
+@app.get("/demand")
+def demand_page():
+    return FileResponse(os.path.join(STATIC, "demand.html"))
+
+
 @app.get("/analytics")
 def analytics_page():
     from fastapi.responses import FileResponse

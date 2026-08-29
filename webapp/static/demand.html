@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturer Demand Intelligence · CigarBase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#15100b;--surf:#1c1611;--surf2:#120d08;--line:#3a2e20;--cream:#efe6d6;--muted:#9a8053;--gold:#c9a35a;--up:#6fae6f;--down:#cf6f4a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:"Inter",system-ui,-apple-system,sans-serif;line-height:1.5}
+  header{padding:22px 24px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:31px;margin:0;color:var(--gold);font-weight:600}
+  .sub{color:var(--muted);font-size:13px}
+  a.back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:7px 13px;border-radius:20px}
+  a.back:hover{color:var(--gold);border-color:var(--gold)}
+  main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+  .disclaimer{background:#1a1409;border:1px solid #4a3a1e;border-radius:12px;padding:12px 15px;margin-bottom:18px;font-size:12.5px;color:#cdbb95}
+  .disclaimer b{color:var(--gold)}
+  .layout{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:20px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .panel h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;margin:0 0 3px;color:var(--cream);font-weight:600}
+  .panel .note{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .sortbar{display:flex;gap:6px;margin-bottom:10px}
+  .sortbar button{background:var(--surf2);color:var(--muted);border:1px solid var(--line);border-radius:16px;font-size:11.5px;padding:5px 11px;cursor:pointer;font-family:inherit}
+  .sortbar button.on{color:var(--gold);border-color:var(--gold)}
+  /* leaderboard rows */
+  .lb{display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow:auto}
+  .lbrow{display:grid;grid-template-columns:20px 1fr 62px 54px;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .lbrow:hover{background:var(--surf2)}
+  .lbrow.sel{background:var(--surf2);border-color:var(--gold)}
+  .rk{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+  .mname{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .msov{font-size:11px;color:var(--muted)}
+  .spark{width:100%;height:22px;display:block}
+  .trend{font-size:12px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+  /* detail */
+  .dhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+  .dhead h2{font-size:24px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 18px}
+  .tile{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .tile .k{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+  .tile .v{font-size:22px;font-variant-numeric:tabular-nums;margin-top:2px}
+  .tile .v small{font-size:12px;color:var(--muted)}
+  .chartwrap{background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:14px 8px 6px}
+  .chartttl{font-size:12px;color:var(--muted);padding:0 8px 6px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .sect{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+  .clist div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+  .clist .c{color:var(--muted);font-variant-numeric:tabular-nums}
+  .mv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}
+  .mv .d{font-variant-numeric:tabular-nums;font-size:12px}
+  .loading{color:var(--muted);padding:50px;text-align:center}
+  .pitch{margin-top:8px;font-size:12.5px;color:#cdbb95;background:#1a1409;border:1px solid #4a3a1e;border-radius:10px;padding:11px 13px}
+  .pitch b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Manufacturer Demand Intelligence</h1>
+  <span class="sub" id="summary"></span>
+  <a class="back" href="/">‹ back to CigarBase</a>
+</header>
+<main>
+  <div class="disclaimer">
+    <b>What this is — and isn't.</b> <b>Demand</b> = dated community activity (social posts + likes + comments)
+    on each manufacturer's cigars on the Neptune enthusiast platform, attributed by product/line ID
+    (~130k posts across 111 makers, 2024→now). It's an <i>attention</i> proxy, <b>not sales data</b>.
+    Absolute post counts rise partly because the platform itself grew — so read <b>share-of-voice</b> and
+    <b>relative</b> trends between makers, not raw totals. This is the board behind each outreach teardown.
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>The demand board</h2>
+      <div class="note">163 tracked manufacturers ranked by share of the conversation. Click one for its full profile.</div>
+      <div class="sortbar" id="sortbar">
+        <button data-sort="posts" class="on">Share of voice</button>
+        <button data-sort="trend">Momentum</button>
+        <button data-sort="eng_per_post">Engagement</button>
+      </div>
+      <div class="lb" id="lb"><div class="loading">loading…</div></div>
+    </div>
+
+    <div class="panel" id="detail"><div class="loading">select a manufacturer…</div></div>
+  </div>
+</main>
+<script>
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":(""+n);
+let DATA=null, SORT="posts", SEL=null;
+
+function sparkline(series,w,h,color){
+  const n=series.length; if(!n) return "";
+  const max=Math.max(...series,1);
+  const pts=series.map((v,i)=>[i/(n-1)*(w-2)+1, h-2-(v/max)*(h-4)]);
+  const d="M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L");
+  const area=d+` L${(w-1).toFixed(1)},${h-1} L1,${h-1} Z`;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path d="${area}" fill="${color}22"/><path d="${d}" fill="none" stroke="${color}" stroke-width="1.5"/></svg>`;
+}
+function trendCls(t){return t>2?"up":t<-2?"down":"flat";}
+function trendStr(t){const a=Math.abs(t).toFixed(0);return (t>2?"▲":t<-2?"▼":"—")+a+"%";}
+
+function renderBoard(){
+  const rows=[...DATA.leaderboard].sort((a,b)=>b[SORT]-a[SORT]);
+  document.getElementById("lb").innerHTML=rows.map((r,i)=>`
+    <div class="lbrow ${r.manufacturer===SEL?'sel':''}" data-m="${esc(r.manufacturer)}">
+      <div class="rk">${i+1}</div>
+      <div><div class="mname">${esc(r.manufacturer)}</div>
+        <div class="msov">${r.sov}% share · ${fmt(r.posts)} posts</div></div>
+      <div>${sparkline(r.series,60,22,"#c9a35a")}</div>
+      <div class="trend ${trendCls(r.trend)}">${trendStr(r.trend)}</div>
+    </div>`).join("");
+  document.querySelectorAll(".lbrow").forEach(el=>el.onclick=()=>{SEL=el.dataset.m;renderBoard();renderDetail();});
+}
+
+function bigChart(series,months){
+  const w=560,h=190,pl=6,pr=6,pt=10,pb=22;
+  const n=series.length,max=Math.max(...series,1);
+  const X=i=>pl+i/(n-1)*(w-pl-pr), Y=v=>h-pb-(v/max)*(h-pt-pb);
+  const pts=series.map((v,i)=>[X(i),Y(v)]);
+  const line="M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L");
+  const area=line+` L${X(n-1).toFixed(1)},${h-pb} L${X(0).toFixed(1)},${h-pb} Z`;
+  let ticks="";
+  for(let i=0;i<n;i+=6){ticks+=`<text x="${X(i)}" y="${h-6}" fill="#9a8053" font-size="10" text-anchor="middle">${months[i].slice(2)}</text>`;}
+  const last=pts[n-1];
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+    <path d="${area}" fill="#c9a35a1f"/><path d="${line}" fill="none" stroke="#c9a35a" stroke-width="2"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="#efe6d6"/>${ticks}</svg>`;
+}
+
+function renderDetail(){
+  const r=DATA.leaderboard.find(x=>x.manufacturer===SEL); if(!r)return;
+  const rising=r.rising.map(x=>`<div class="mv"><span>${esc(x.name)}</span><span class="d up">${x.prior}→${x.recent}</span></div>`).join("")||`<div class="mv"><span style="color:#9a8053">no clear risers</span></div>`;
+  const fading=r.fading.map(x=>`<div class="mv"><span>${esc(x.name)}</span><span class="d down">${x.prior}→${x.recent}</span></div>`).join("")||`<div class="mv"><span style="color:#9a8053">no clear fades</span></div>`;
+  const top=r.top_cigars.map(x=>`<div><span>${esc(x.name)}</span><span class="c">${fmt(x.posts)}</span></div>`).join("");
+  document.getElementById("detail").innerHTML=`
+    <div class="dhead"><h2>${esc(r.manufacturer)}</h2>
+      <span class="trend ${trendCls(r.trend)}" style="font-size:15px">${trendStr(r.trend)} <span style="color:#9a8053;font-size:12px">6-mo momentum</span></span></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Share of voice</div><div class="v">${r.sov}<small>%</small></div></div>
+      <div class="tile"><div class="k">Total posts</div><div class="v">${fmt(r.posts)}</div></div>
+      <div class="tile"><div class="k">Engagement / post</div><div class="v">${r.eng_per_post}</div></div>
+      <div class="tile"><div class="k">Avg CA rating</div><div class="v">${r.avg_ca??"—"}</div></div>
+      <div class="tile"><div class="k">Catalog size</div><div class="v">${r.n_products}</div></div>
+    </div>
+    <div class="chartwrap"><div class="chartttl">Monthly demand — social posts on their cigars, last 24 months</div>
+      ${bigChart(r.series,DATA.months)}</div>
+    <div class="cols">
+      <div><div class="sect">▲ Heating up</div>${rising}</div>
+      <div><div class="sect">▼ Cooling</div>${fading}</div>
+    </div>
+    <div style="margin-top:16px"><div class="sect">Most-discussed cigars</div><div class="clist">${top}</div></div>
+    <div class="pitch"><b>Outreach hook:</b> ${esc(r.manufacturer)} holds <b>${r.sov}% share of voice</b>
+      (#${DATA.leaderboard.findIndex(x=>x.manufacturer===r.manufacturer)+1} of ${DATA.n_manufacturers}), momentum
+      <b>${trendStr(r.trend)}</b> over 6 months${r.rising[0]?`, led by <b>${esc(r.rising[0].name)}</b>`:""}. This is the
+      sample board behind their demand-intelligence video.</div>`;
+}
+
+document.querySelectorAll("#sortbar button").forEach(b=>b.onclick=()=>{
+  SORT=b.dataset.sort;
+  document.querySelectorAll("#sortbar button").forEach(x=>x.classList.toggle("on",x===b));
+  renderBoard();
+});
+
+fetch("/api/analytics/demand").then(r=>r.json()).then(d=>{
+  DATA=d; SEL=d.leaderboard[0]?.manufacturer||null;
+  document.getElementById("summary").textContent=
+    `${d.n_manufacturers} manufacturers · ${fmt(d.total_attributed)} attributed posts · built ${new Date(d.built_at).toLocaleDateString()}`;
+  renderBoard(); renderDetail();
+}).catch(e=>{document.getElementById("lb").innerHTML='<div class="loading">failed to load — is the demand cache built?</div>';});
+</script>
+</body>
+</html>
